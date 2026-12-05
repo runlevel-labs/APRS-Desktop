@@ -1,0 +1,37 @@
+RUNLEVEL LABS Packet Monitor
+Copyright 2026 Runlevel Labs · DH9RAM
+
+The original RUNLEVEL LABS Packet Monitor application and decoder are licensed under
+the Apache License, Version 2.0. See LICENSE.
+
+Third-party components retain their applicable licenses and notices.
+See THIRD_PARTY_LICENSES and the original license files under licenses/.
+
+Leaflet 1.9.4 is distributed under the BSD 2-Clause License.
+Copyright (c) 2010-2023, Volodymyr Agafonkin.
+Copyright (c) 2010-2011, CloudMade.
+The complete text accompanies the Leaflet files.
+
+The application includes Kotlin software by JetBrains and contributors.
+The Kotlin JVM standard library includes portions derived from GWT
+(Copyright 2007-2008 Google Inc.), Guava (Copyright 2011 The Guava Authors),
+ThreeTenBP (Copyright 2007-present Stephen Colebourne and Michael Nascimento
+Santos) and Boost special math functions (Copyright 2001 Eric Ford and Hubert
+Holin). Kotlin Reflect includes portions derived from Google Protocol Buffers.
+The respective original license texts are provided in licenses/.
+
+The bundled place directory is adapted from GeoNames and contributors
+under CC BY 4.0. The attribution, sources and changes are recorded in
+licenses/geonames-NOTICE.md.
+
+The default map displays OpenStreetMap data © OpenStreetMap contributors
+under ODbL 1.0. See https://www.openstreetmap.org/copyright and the attribution
+on the map. The public tile service has a separate usage policy.
+
+The historical project concept PDF embeds Lato and DejaVu Sans Mono subsets.
+Their licenses are provided in licenses/lato-OFL.txt and
+licenses/dejavu-LICENSE.txt.
+
+APRS is a U.S. registered trademark of Tucson Amateur Packet Radio
+Corporation (registration 2,058,846). Trademark rights are separate
+from the project's software license.

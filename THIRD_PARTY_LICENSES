@@ -1,0 +1,371 @@
+# Fremdlizenzinventar für RUNLEVEL LABS Packet Monitor 0.9.1
+
+Stand 4. Dezember 2026. Hinweise zum Prüfstand und offene Weitergabebedingungen stehen im [Lizenzbericht](docs/lizenzbericht-0.9.1.md). Der eigene Projektcode einschließlich `aprs-decoder` verwendet [Apache-2.0](LICENSE). Die [NOTICE](NOTICE) und die unten verlinkten Originaldateien gehören zu den jeweiligen Lieferbestandteilen.
+
+## Mitgelieferte Originalhinweise und Fremddaten
+
+| Bestandteil | Version oder Stand | Lizenz und lokale Hinweise |
+| --- | --- | --- |
+| Kotlin Standard Library | 2.4.21 | Apache-2.0 mit separat lizenzierten Anteilen. [JetBrains](licenses/kotlin-NOTICE.txt) · [GWT/Apache-2.0](licenses/kotlin-gwt-LICENSE.txt) · [Guava/Apache-2.0](licenses/kotlin-guava-LICENSE.txt) · [ThreeTenBP/BSD-3-Clause](licenses/kotlin-threetenbp-LICENSE.txt) · [Boost/BSL-1.0](licenses/kotlin-boost-LICENSE.txt) |
+| Kotlin Reflect | 2.3.21 | Apache-2.0 und [eingebettetes Protocol Buffers/BSD-3-Clause](licenses/kotlin-protobuf-LICENSE.txt). JetBrains verwendet für die umbenannte Protobuf-Bibliothek Upstream 2.6.1, Build 2.6.1-2. [Protobuf-Builddeklaration](https://github.com/JetBrains/kotlin/blob/v2.3.21/dependencies/protobuf/build.gradle.kts) |
+| Kotlinx Coroutines, Serialization und I/O | 1.11.0, 1.13.0 und 0.9.3 | Apache-2.0. [Coroutines](licenses/kotlinx-coroutines-NOTICE.txt) · [Serialization](licenses/kotlinx-serialization-NOTICE.txt) · [I/O](licenses/kotlinx-io-NOTICE.txt) |
+| Ktor CIO | 3.6.2 | Apache-2.0. [Ktor-Originalhinweise](licenses/ktor-THIRDPARTY.md) |
+| Typesafe Config und JetBrains Annotations | 1.4.10 und 23.0.0 | Apache-2.0. [Lizenztext](LICENSE) |
+| SLF4J API und JDK14-Binding | 2.0.20 | MIT. Der vollständige Originaltext ist in beiden JARs gleich. [Lizenztext](licenses/slf4j-LICENSE.txt) |
+| Leaflet JavaScript, CSS und fünf PNGs | 1.9.4 | BSD-2-Clause. Der JavaScript-Datei wurde der Verweis auf die ausgelassene Debug-Source-Map entnommen. [Original-Lizenz](src/main/resources/web/vendor/leaflet/LICENSE) · [Paketmetadaten und Tarball-Integrität](https://registry.npmjs.org/leaflet/1.9.4) |
+| Bearbeitetes GeoNames-Ortsverzeichnis | 01.12.2026 | CC BY 4.0. [Attribution, Importänderungen und Prüfsummen](licenses/geonames-NOTICE.md) |
+| Lato Regular und Bold in der Produktdokumentation 0.9.1 | Eingebettete Schrift-Teilmengen | SIL OFL 1.1 mit Reserved Font Name Lato. [Original-Lizenz](licenses/lato-OFL.txt) |
+| OpenStreetMap | Laufender Datenstand, historische Kartenbilder | ODbL 1.0. Der Kartenservice hat eigene Nutzungsbedingungen. [Copyright und Datenlizenz](https://www.openstreetmap.org/copyright) · [Tile Usage Policy](https://operations.osmfoundation.org/policies/tiles/) |
+| APRS-IS | Live-Feed | Technische Betriebsbedingungen des Anbieters. Empfangsinhalte fallen nicht unter die Projektlizenz. [APRS-IS](https://www.aprs-is.net/Connecting.aspx) · [Tier 2](https://aprs2.net/) |
+
+Für ein Binary den vollständigen Apache-Lizenztext, `NOTICE`, das vorliegende Inventar und die zugehörigen Originaltexte mitliefern. Der bestehende Windows-Paketierungsentwurf kopiert die Leaflet-Lizenz nach `licenses/leaflet-LICENSE.txt`. Das später freigegebene Temurin-Abbild trägt eigene Texte unter `runtime/legal/`. Die Original-Lizenztexte in den Fremd-JARs bleiben erhalten.
+
+## Aufgelöster Gradle-Graph
+
+Laufzeit und Test beziehen sich auf die Vereinigungsmenge aus jeweiligem Compile- und Runtime-Classpath des Hauptprojekts. Build umfasst die Plugin- und Kotlin-Compiler-Konfigurationen. **Direkt** bezeichnet eine Deklaration im Projekt oder die vom Kotlin-Plugin automatisch hinzugefügte Standardbibliothek. Die übrigen Einträge sind transitiv oder Varianten-/Plattformmetadaten. Die Zuordnung von BOMs und plattformneutralen Kotlin-Metadaten führt keine zusätzlichen JARs in das Windows-Paket ein.
+
+| Maven-Koordinate mit Version | Verwendung | Auflösung | Lizenz | Nachweis |
+| --- | --- | --- | --- | --- | --- |
+| `com.google.code.gson:gson:2.11.0` | Build | Transitiv | Apache-2.0 | [POM](https://repo.maven.apache.org/maven2/com/google/code/gson/gson/2.11.0/gson-2.11.0.pom) |
+| `com.google.errorprone:error_prone_annotations:2.27.0` | Build | Transitiv | Apache-2.0 | [POM](https://repo.maven.apache.org/maven2/com/google/errorprone/error_prone_annotations/2.27.0/error_prone_annotations-2.27.0.pom) |
+| `com.typesafe:config:1.4.10` | Laufzeit, Test | Transitiv | Apache-2.0 | [POM](https://repo.maven.apache.org/maven2/com/typesafe/config/1.4.10/config-1.4.10.pom) |
+| `io.ktor:ktor-events-jvm:3.6.2` | Laufzeit, Test | Transitiv | Apache-2.0 | [POM](https://repo.maven.apache.org/maven2/io/ktor/ktor-events-jvm/3.6.2/ktor-events-jvm-3.6.2.pom) |
+| `io.ktor:ktor-events:3.6.2` | Laufzeit, Test | Transitiv | Apache-2.0 | [POM](https://repo.maven.apache.org/maven2/io/ktor/ktor-events/3.6.2/ktor-events-3.6.2.pom) |
+| `io.ktor:ktor-http-cio-jvm:3.6.2` | Laufzeit, Test | Transitiv | Apache-2.0 | [POM](https://repo.maven.apache.org/maven2/io/ktor/ktor-http-cio-jvm/3.6.2/ktor-http-cio-jvm-3.6.2.pom) |
+| `io.ktor:ktor-http-cio:3.6.2` | Laufzeit, Test | Transitiv | Apache-2.0 | [POM](https://repo.maven.apache.org/maven2/io/ktor/ktor-http-cio/3.6.2/ktor-http-cio-3.6.2.pom) |
+| `io.ktor:ktor-http-jvm:3.6.2` | Laufzeit, Test | Transitiv | Apache-2.0 | [POM](https://repo.maven.apache.org/maven2/io/ktor/ktor-http-jvm/3.6.2/ktor-http-jvm-3.6.2.pom) |
+| `io.ktor:ktor-http:3.6.2` | Laufzeit, Test | Transitiv | Apache-2.0 | [POM](https://repo.maven.apache.org/maven2/io/ktor/ktor-http/3.6.2/ktor-http-3.6.2.pom) |
+| `io.ktor:ktor-io-jvm:3.6.2` | Laufzeit, Test | Transitiv | Apache-2.0 | [POM](https://repo.maven.apache.org/maven2/io/ktor/ktor-io-jvm/3.6.2/ktor-io-jvm-3.6.2.pom) |
+| `io.ktor:ktor-io:3.6.2` | Laufzeit, Test | Transitiv | Apache-2.0 | [POM](https://repo.maven.apache.org/maven2/io/ktor/ktor-io/3.6.2/ktor-io-3.6.2.pom) |
+| `io.ktor:ktor-network-jvm:3.6.2` | Laufzeit, Test | Transitiv | Apache-2.0 | [POM](https://repo.maven.apache.org/maven2/io/ktor/ktor-network-jvm/3.6.2/ktor-network-jvm-3.6.2.pom) |
+| `io.ktor:ktor-network:3.6.2` | Laufzeit, Test | Transitiv | Apache-2.0 | [POM](https://repo.maven.apache.org/maven2/io/ktor/ktor-network/3.6.2/ktor-network-3.6.2.pom) |
+| `io.ktor:ktor-serialization-jvm:3.6.2` | Laufzeit, Test | Transitiv | Apache-2.0 | [POM](https://repo.maven.apache.org/maven2/io/ktor/ktor-serialization-jvm/3.6.2/ktor-serialization-jvm-3.6.2.pom) |
+| `io.ktor:ktor-serialization:3.6.2` | Laufzeit, Test | Transitiv | Apache-2.0 | [POM](https://repo.maven.apache.org/maven2/io/ktor/ktor-serialization/3.6.2/ktor-serialization-3.6.2.pom) |
+| `io.ktor:ktor-server-cio-jvm:3.6.2` | Laufzeit, Test | Direkt | Apache-2.0 | [POM](https://repo.maven.apache.org/maven2/io/ktor/ktor-server-cio-jvm/3.6.2/ktor-server-cio-jvm-3.6.2.pom) |
+| `io.ktor:ktor-server-core-jvm:3.6.2` | Laufzeit, Test | Transitiv | Apache-2.0 | [POM](https://repo.maven.apache.org/maven2/io/ktor/ktor-server-core-jvm/3.6.2/ktor-server-core-jvm-3.6.2.pom) |
+| `io.ktor:ktor-server-core:3.6.2` | Laufzeit, Test | Transitiv | Apache-2.0 | [POM](https://repo.maven.apache.org/maven2/io/ktor/ktor-server-core/3.6.2/ktor-server-core-3.6.2.pom) |
+| `io.ktor:ktor-utils-jvm:3.6.2` | Laufzeit, Test | Transitiv | Apache-2.0 | [POM](https://repo.maven.apache.org/maven2/io/ktor/ktor-utils-jvm/3.6.2/ktor-utils-jvm-3.6.2.pom) |
+| `io.ktor:ktor-utils:3.6.2` | Laufzeit, Test | Transitiv | Apache-2.0 | [POM](https://repo.maven.apache.org/maven2/io/ktor/ktor-utils/3.6.2/ktor-utils-3.6.2.pom) |
+| `io.ktor:ktor-websockets-jvm:3.6.2` | Laufzeit, Test | Transitiv | Apache-2.0 | [POM](https://repo.maven.apache.org/maven2/io/ktor/ktor-websockets-jvm/3.6.2/ktor-websockets-jvm-3.6.2.pom) |
+| `io.ktor:ktor-websockets:3.6.2` | Laufzeit, Test | Transitiv | Apache-2.0 | [POM](https://repo.maven.apache.org/maven2/io/ktor/ktor-websockets/3.6.2/ktor-websockets-3.6.2.pom) |
+| `org.apiguardian:apiguardian-api:1.1.2` | Test | Transitiv | Apache-2.0 | [POM](https://repo.maven.apache.org/maven2/org/apiguardian/apiguardian-api/1.1.2/apiguardian-api-1.1.2.pom) |
+| `org.jetbrains.kotlin.jvm:org.jetbrains.kotlin.jvm.gradle.plugin:2.4.21` | Build | Direkt | Apache-2.0 | [POM](https://plugins.gradle.org/m2/org/jetbrains/kotlin/jvm/org.jetbrains.kotlin.jvm.gradle.plugin/2.4.21/org.jetbrains.kotlin.jvm.gradle.plugin-2.4.21.pom) |
+| `org.jetbrains.kotlin:fus-statistics-gradle-plugin:2.4.21` | Build | Transitiv | Apache-2.0 | [POM](https://repo.maven.apache.org/maven2/org/jetbrains/kotlin/fus-statistics-gradle-plugin/2.4.21/fus-statistics-gradle-plugin-2.4.21.pom) |
+| `org.jetbrains.kotlin:kotlin-build-statistics:2.4.21` | Build | Transitiv | Apache-2.0 | [POM](https://repo.maven.apache.org/maven2/org/jetbrains/kotlin/kotlin-build-statistics/2.4.21/kotlin-build-statistics-2.4.21.pom) |
+| `org.jetbrains.kotlin:kotlin-build-tools-api:2.4.21` | Build | Transitiv | Apache-2.0 | [POM](https://repo.maven.apache.org/maven2/org/jetbrains/kotlin/kotlin-build-tools-api/2.4.21/kotlin-build-tools-api-2.4.21.pom) |
+| `org.jetbrains.kotlin:kotlin-build-tools-compat:2.4.21` | Build | Transitiv | Apache-2.0 | [POM](https://repo.maven.apache.org/maven2/org/jetbrains/kotlin/kotlin-build-tools-compat/2.4.21/kotlin-build-tools-compat-2.4.21.pom) |
+| `org.jetbrains.kotlin:kotlin-build-tools-cri-impl:2.4.21` | Build | Transitiv | Apache-2.0 | [POM](https://repo.maven.apache.org/maven2/org/jetbrains/kotlin/kotlin-build-tools-cri-impl/2.4.21/kotlin-build-tools-cri-impl-2.4.21.pom) |
+| `org.jetbrains.kotlin:kotlin-build-tools-impl:2.4.21` | Build | Transitiv | Apache-2.0 | [POM](https://repo.maven.apache.org/maven2/org/jetbrains/kotlin/kotlin-build-tools-impl/2.4.21/kotlin-build-tools-impl-2.4.21.pom) |
+| `org.jetbrains.kotlin:kotlin-compiler-embeddable:2.4.21` | Build | Transitiv | Apache-2.0 | [POM](https://repo.maven.apache.org/maven2/org/jetbrains/kotlin/kotlin-compiler-embeddable/2.4.21/kotlin-compiler-embeddable-2.4.21.pom) |
+| `org.jetbrains.kotlin:kotlin-compiler-runner:2.4.21` | Build | Transitiv | Apache-2.0 | [POM](https://repo.maven.apache.org/maven2/org/jetbrains/kotlin/kotlin-compiler-runner/2.4.21/kotlin-compiler-runner-2.4.21.pom) |
+| `org.jetbrains.kotlin:kotlin-daemon-client:2.4.21` | Build | Transitiv | Apache-2.0 | [POM](https://repo.maven.apache.org/maven2/org/jetbrains/kotlin/kotlin-daemon-client/2.4.21/kotlin-daemon-client-2.4.21.pom) |
+| `org.jetbrains.kotlin:kotlin-daemon-embeddable:2.4.21` | Build | Transitiv | Apache-2.0 | [POM](https://repo.maven.apache.org/maven2/org/jetbrains/kotlin/kotlin-daemon-embeddable/2.4.21/kotlin-daemon-embeddable-2.4.21.pom) |
+| `org.jetbrains.kotlin:kotlin-gradle-plugin-annotations:2.4.21` | Build | Transitiv | Apache-2.0 | [POM](https://repo.maven.apache.org/maven2/org/jetbrains/kotlin/kotlin-gradle-plugin-annotations/2.4.21/kotlin-gradle-plugin-annotations-2.4.21.pom) |
+| `org.jetbrains.kotlin:kotlin-gradle-plugin-api:2.4.21` | Build | Transitiv | Apache-2.0 | [POM](https://repo.maven.apache.org/maven2/org/jetbrains/kotlin/kotlin-gradle-plugin-api/2.4.21/kotlin-gradle-plugin-api-2.4.21.pom) |
+| `org.jetbrains.kotlin:kotlin-gradle-plugin-idea-proto:2.4.21` | Build | Transitiv | Apache-2.0 | [POM](https://repo.maven.apache.org/maven2/org/jetbrains/kotlin/kotlin-gradle-plugin-idea-proto/2.4.21/kotlin-gradle-plugin-idea-proto-2.4.21.pom) |
+| `org.jetbrains.kotlin:kotlin-gradle-plugin-idea:2.4.21` | Build | Transitiv | Apache-2.0 | [POM](https://repo.maven.apache.org/maven2/org/jetbrains/kotlin/kotlin-gradle-plugin-idea/2.4.21/kotlin-gradle-plugin-idea-2.4.21.pom) |
+| `org.jetbrains.kotlin:kotlin-gradle-plugin:2.4.21` | Build | Transitiv | Apache-2.0 | [POM](https://repo.maven.apache.org/maven2/org/jetbrains/kotlin/kotlin-gradle-plugin/2.4.21/kotlin-gradle-plugin-2.4.21.pom) |
+| `org.jetbrains.kotlin:kotlin-gradle-plugins-bom:2.4.21` | Build | Transitiv | Apache-2.0 | [POM](https://repo.maven.apache.org/maven2/org/jetbrains/kotlin/kotlin-gradle-plugins-bom/2.4.21/kotlin-gradle-plugins-bom-2.4.21.pom) |
+| `org.jetbrains.kotlin:kotlin-klib-commonizer-api:2.4.21` | Build | Transitiv | Apache-2.0 | [POM](https://repo.maven.apache.org/maven2/org/jetbrains/kotlin/kotlin-klib-commonizer-api/2.4.21/kotlin-klib-commonizer-api-2.4.21.pom) |
+| `org.jetbrains.kotlin:kotlin-native-utils:2.4.21` | Build | Transitiv | Apache-2.0 | [POM](https://repo.maven.apache.org/maven2/org/jetbrains/kotlin/kotlin-native-utils/2.4.21/kotlin-native-utils-2.4.21.pom) |
+| `org.jetbrains.kotlin:kotlin-reflect:1.6.10` | Build | Transitiv | Apache-2.0 | [POM](https://repo.maven.apache.org/maven2/org/jetbrains/kotlin/kotlin-reflect/1.6.10/kotlin-reflect-1.6.10.pom) |
+| `org.jetbrains.kotlin:kotlin-reflect:2.3.21` | Laufzeit, Test | Transitiv | Apache-2.0 plus BSD-3-Clause für Protobuf-Anteile | [POM](https://repo.maven.apache.org/maven2/org/jetbrains/kotlin/kotlin-reflect/2.3.21/kotlin-reflect-2.3.21.pom) |
+| `org.jetbrains.kotlin:kotlin-script-runtime:2.4.21` | Build | Transitiv | Apache-2.0 | [POM](https://repo.maven.apache.org/maven2/org/jetbrains/kotlin/kotlin-script-runtime/2.4.21/kotlin-script-runtime-2.4.21.pom) |
+| `org.jetbrains.kotlin:kotlin-scripting-common:2.4.21` | Build | Transitiv | Apache-2.0 | [POM](https://repo.maven.apache.org/maven2/org/jetbrains/kotlin/kotlin-scripting-common/2.4.21/kotlin-scripting-common-2.4.21.pom) |
+| `org.jetbrains.kotlin:kotlin-scripting-compiler-embeddable:2.4.21` | Build | Transitiv | Apache-2.0 | [POM](https://repo.maven.apache.org/maven2/org/jetbrains/kotlin/kotlin-scripting-compiler-embeddable/2.4.21/kotlin-scripting-compiler-embeddable-2.4.21.pom) |
+| `org.jetbrains.kotlin:kotlin-scripting-compiler-impl-embeddable:2.4.21` | Build | Transitiv | Apache-2.0 | [POM](https://repo.maven.apache.org/maven2/org/jetbrains/kotlin/kotlin-scripting-compiler-impl-embeddable/2.4.21/kotlin-scripting-compiler-impl-embeddable-2.4.21.pom) |
+| `org.jetbrains.kotlin:kotlin-scripting-jvm:2.4.21` | Build | Transitiv | Apache-2.0 | [POM](https://repo.maven.apache.org/maven2/org/jetbrains/kotlin/kotlin-scripting-jvm/2.4.21/kotlin-scripting-jvm-2.4.21.pom) |
+| `org.jetbrains.kotlin:kotlin-stdlib:2.4.21` | Laufzeit, Test, Build | Automatisch direkt | Apache-2.0 plus BSD-3-Clause und BSL-1.0 für Teile | [POM](https://repo.maven.apache.org/maven2/org/jetbrains/kotlin/kotlin-stdlib/2.4.21/kotlin-stdlib-2.4.21.pom) |
+| `org.jetbrains.kotlin:kotlin-tooling-core:2.4.21` | Build | Transitiv | Apache-2.0 | [POM](https://repo.maven.apache.org/maven2/org/jetbrains/kotlin/kotlin-tooling-core/2.4.21/kotlin-tooling-core-2.4.21.pom) |
+| `org.jetbrains.kotlin:kotlin-util-io:2.4.21` | Build | Transitiv | Apache-2.0 | [POM](https://repo.maven.apache.org/maven2/org/jetbrains/kotlin/kotlin-util-io/2.4.21/kotlin-util-io-2.4.21.pom) |
+| `org.jetbrains.kotlin:kotlin-util-klib-metadata:2.4.21` | Build | Transitiv | Apache-2.0 | [POM](https://repo.maven.apache.org/maven2/org/jetbrains/kotlin/kotlin-util-klib-metadata/2.4.21/kotlin-util-klib-metadata-2.4.21.pom) |
+| `org.jetbrains.kotlin:kotlin-util-klib:2.4.21` | Build | Transitiv | Apache-2.0 | [POM](https://repo.maven.apache.org/maven2/org/jetbrains/kotlin/kotlin-util-klib/2.4.21/kotlin-util-klib-2.4.21.pom) |
+| `org.jetbrains.kotlinx:kotlinx-coroutines-bom:1.11.0` | Laufzeit, Test | Transitiv | Apache-2.0 | [POM](https://repo.maven.apache.org/maven2/org/jetbrains/kotlinx/kotlinx-coroutines-bom/1.11.0/kotlinx-coroutines-bom-1.11.0.pom) |
+| `org.jetbrains.kotlinx:kotlinx-coroutines-core-jvm:1.11.0` | Laufzeit, Test | Transitiv | Apache-2.0 | [POM](https://repo.maven.apache.org/maven2/org/jetbrains/kotlinx/kotlinx-coroutines-core-jvm/1.11.0/kotlinx-coroutines-core-jvm-1.11.0.pom) |
+| `org.jetbrains.kotlinx:kotlinx-coroutines-core-jvm:1.8.0` | Build | Transitiv | Apache-2.0 | [POM](https://repo.maven.apache.org/maven2/org/jetbrains/kotlinx/kotlinx-coroutines-core-jvm/1.8.0/kotlinx-coroutines-core-jvm-1.8.0.pom) |
+| `org.jetbrains.kotlinx:kotlinx-coroutines-core:1.11.0` | Laufzeit, Test | Transitiv | Apache-2.0 | [POM](https://repo.maven.apache.org/maven2/org/jetbrains/kotlinx/kotlinx-coroutines-core/1.11.0/kotlinx-coroutines-core-1.11.0.pom) |
+| `org.jetbrains.kotlinx:kotlinx-io-bytestring-jvm:0.9.3` | Laufzeit, Test | Transitiv | Apache-2.0 | [POM](https://repo.maven.apache.org/maven2/org/jetbrains/kotlinx/kotlinx-io-bytestring-jvm/0.9.3/kotlinx-io-bytestring-jvm-0.9.3.pom) |
+| `org.jetbrains.kotlinx:kotlinx-io-bytestring:0.9.3` | Laufzeit, Test | Transitiv | Apache-2.0 | [POM](https://repo.maven.apache.org/maven2/org/jetbrains/kotlinx/kotlinx-io-bytestring/0.9.3/kotlinx-io-bytestring-0.9.3.pom) |
+| `org.jetbrains.kotlinx:kotlinx-io-core-jvm:0.9.3` | Laufzeit, Test | Transitiv | Apache-2.0 | [POM](https://repo.maven.apache.org/maven2/org/jetbrains/kotlinx/kotlinx-io-core-jvm/0.9.3/kotlinx-io-core-jvm-0.9.3.pom) |
+| `org.jetbrains.kotlinx:kotlinx-io-core:0.9.3` | Laufzeit, Test | Transitiv | Apache-2.0 | [POM](https://repo.maven.apache.org/maven2/org/jetbrains/kotlinx/kotlinx-io-core/0.9.3/kotlinx-io-core-0.9.3.pom) |
+| `org.jetbrains.kotlinx:kotlinx-serialization-bom:1.13.0` | Laufzeit, Test | Transitiv | Apache-2.0 | [POM](https://repo.maven.apache.org/maven2/org/jetbrains/kotlinx/kotlinx-serialization-bom/1.13.0/kotlinx-serialization-bom-1.13.0.pom) |
+| `org.jetbrains.kotlinx:kotlinx-serialization-core-jvm:1.13.0` | Laufzeit, Test | Transitiv | Apache-2.0 | [POM](https://repo.maven.apache.org/maven2/org/jetbrains/kotlinx/kotlinx-serialization-core-jvm/1.13.0/kotlinx-serialization-core-jvm-1.13.0.pom) |
+| `org.jetbrains.kotlinx:kotlinx-serialization-core:1.13.0` | Laufzeit, Test | Transitiv | Apache-2.0 | [POM](https://repo.maven.apache.org/maven2/org/jetbrains/kotlinx/kotlinx-serialization-core/1.13.0/kotlinx-serialization-core-1.13.0.pom) |
+| `org.jetbrains.kotlinx:kotlinx-serialization-json-jvm:1.13.0` | Laufzeit, Test | Transitiv | Apache-2.0 | [POM](https://repo.maven.apache.org/maven2/org/jetbrains/kotlinx/kotlinx-serialization-json-jvm/1.13.0/kotlinx-serialization-json-jvm-1.13.0.pom) |
+| `org.jetbrains.kotlinx:kotlinx-serialization-json:1.13.0` | Laufzeit, Test | Direkt | Apache-2.0 | [POM](https://repo.maven.apache.org/maven2/org/jetbrains/kotlinx/kotlinx-serialization-json/1.13.0/kotlinx-serialization-json-1.13.0.pom) |
+| `org.jetbrains:annotations:13.0` | Build | Transitiv | Apache-2.0 | [POM](https://repo.maven.apache.org/maven2/org/jetbrains/annotations/13.0/annotations-13.0.pom) |
+| `org.jetbrains:annotations:23.0.0` | Laufzeit, Test | Transitiv | Apache-2.0 | [POM](https://repo.maven.apache.org/maven2/org/jetbrains/annotations/23.0.0/annotations-23.0.0.pom) |
+| `org.junit.jupiter:junit-jupiter-api:5.14.4` | Test | Direkt | EPL-2.0 | [POM](https://repo.maven.apache.org/maven2/org/junit/jupiter/junit-jupiter-api/5.14.4/junit-jupiter-api-5.14.4.pom) |
+| `org.junit.jupiter:junit-jupiter-engine:5.14.4` | Test | Direkt | EPL-2.0 | [POM](https://repo.maven.apache.org/maven2/org/junit/jupiter/junit-jupiter-engine/5.14.4/junit-jupiter-engine-5.14.4.pom) |
+| `org.junit.platform:junit-platform-commons:1.14.4` | Test | Transitiv | EPL-2.0 | [POM](https://repo.maven.apache.org/maven2/org/junit/platform/junit-platform-commons/1.14.4/junit-platform-commons-1.14.4.pom) |
+| `org.junit.platform:junit-platform-engine:1.14.4` | Test | Transitiv | EPL-2.0 | [POM](https://repo.maven.apache.org/maven2/org/junit/platform/junit-platform-engine/1.14.4/junit-platform-engine-1.14.4.pom) |
+| `org.junit.platform:junit-platform-launcher:1.14.4` | Test | Direkt | EPL-2.0 | [POM](https://repo.maven.apache.org/maven2/org/junit/platform/junit-platform-launcher/1.14.4/junit-platform-launcher-1.14.4.pom) |
+| `org.junit:junit-bom:5.14.4` | Test | Transitiv | EPL-2.0 | [POM](https://repo.maven.apache.org/maven2/org/junit/junit-bom/5.14.4/junit-bom-5.14.4.pom) |
+| `org.opentest4j:opentest4j:1.3.0` | Test | Transitiv | Apache-2.0 | [POM](https://repo.maven.apache.org/maven2/org/opentest4j/opentest4j/1.3.0/opentest4j-1.3.0.pom) |
+| `org.slf4j:slf4j-api:2.0.20` | Laufzeit, Test | Transitiv | MIT | [Modul-POM](https://repo.maven.apache.org/maven2/org/slf4j/slf4j-api/2.0.20/slf4j-api-2.0.20.pom) · [JAR-Lizenz](licenses/slf4j-LICENSE.txt) |
+| `org.slf4j:slf4j-jdk14:2.0.20` | Laufzeit, Test | Direkt | MIT | [Modul-POM](https://repo.maven.apache.org/maven2/org/slf4j/slf4j-jdk14/2.0.20/slf4j-jdk14-2.0.20.pom) · [JAR-Lizenz](licenses/slf4j-LICENSE.txt) |
+
+## Im Kotlin-Buildwerkzeug integrierte Komponenten
+
+Das gewählte Kotlin-Gradle-Plugin-JAR ist `kotlin-gradle-plugin-2.4.21-gradle96.jar`. Es enthält zusätzliche Maven-Metadaten, Playwright-Sidecars und Apache-Notices. Der Kotlin-Compiler enthält außerdem umbenannten ASM-Code und vom JetBrains-Quellbaum bezeichnete Fremdanteile. Diese Buildwerkzeuge werden separat bezogen. Ihre mitgelieferten Lizenztexte und Quellhinweise sind maßgeblich, falls sie einmal selbst weitergegeben werden. [JetBrains-Fremdlizenzen](https://github.com/JetBrains/kotlin/blob/v2.4.21/license/README.md)
+
+| Nachgewiesene Maven-Koordinate im Plugin-JAR | Lizenz | Nachweis |
+| --- | --- | --- |
+| `com.github.gundy:semver4j:0.16.4` | MIT | [POM](https://repo.maven.apache.org/maven2/com/github/gundy/semver4j/0.16.4/semver4j-0.16.4.pom) |
+| `com.google.code.gson:gson:2.14.0` | Apache-2.0 | [POM](https://repo.maven.apache.org/maven2/com/google/code/gson/gson/2.14.0/gson-2.14.0.pom) |
+| `com.google.errorprone:error_prone_annotations:2.48.0` | Apache-2.0 | [POM](https://repo.maven.apache.org/maven2/com/google/errorprone/error_prone_annotations/2.48.0/error_prone_annotations-2.48.0.pom) |
+| `com.google.guava:failureaccess:1.0.2` | Apache-2.0 | [POM](https://repo.maven.apache.org/maven2/com/google/guava/failureaccess/1.0.2/failureaccess-1.0.2.pom) |
+| `com.google.guava:guava:33.3.1-jre` | Apache-2.0 | [POM](https://repo.maven.apache.org/maven2/com/google/guava/guava/33.3.1-jre/guava-33.3.1-jre.pom) |
+| `com.microsoft.playwright:driver:1.61.0` | Apache-2.0 | [POM](https://repo.maven.apache.org/maven2/com/microsoft/playwright/driver/1.61.0/driver-1.61.0.pom) |
+| `com.microsoft.playwright:playwright:1.61.0` | Apache-2.0 | [POM](https://repo.maven.apache.org/maven2/com/microsoft/playwright/playwright/1.61.0/playwright-1.61.0.pom) |
+| `commons-codec:commons-codec:1.17.1` | Apache-2.0 | [POM](https://repo.maven.apache.org/maven2/commons-codec/commons-codec/1.17.1/commons-codec-1.17.1.pom) |
+| `commons-io:commons-io:2.18.0` | Apache-2.0 | [POM](https://repo.maven.apache.org/maven2/commons-io/commons-io/2.18.0/commons-io-2.18.0.pom) |
+| `org.antlr:antlr4-runtime:4.5.2-1` | BSD-3-Clause | [POM](https://repo.maven.apache.org/maven2/org/antlr/antlr4-runtime/4.5.2-1/antlr4-runtime-4.5.2-1.pom) |
+| `org.apache.commons:commons-compress:1.27.1` | Apache-2.0 | [POM](https://repo.maven.apache.org/maven2/org/apache/commons/commons-compress/1.27.1/commons-compress-1.27.1.pom) |
+| `org.apache.commons:commons-lang3:3.18.0` | Apache-2.0 | [POM](https://repo.maven.apache.org/maven2/org/apache/commons/commons-lang3/3.18.0/commons-lang3-3.18.0.pom) |
+
+Weitere identifizierte Bestandteile im Build:
+
+- Im Kotlin-Compiler und Gradle-Plugin liegen umbenannte ASM-Klassen. Der Kotlin-Versionskatalog 2.4.21 nennt IntelliJ ASM 9.6.1 unter BSD-3-Clause. Zusätzliche von ASM abgeleitete Codeabschnitte stehen im JetBrains-Lizenzindex. [Versionskatalog](https://github.com/JetBrains/kotlin/blob/v2.4.21/gradle/libs.versions.toml) · [ASM-Hinweis](https://github.com/JetBrains/kotlin/blob/v2.4.21/license/third_party/asm_license.txt)
+- Der Kotlin-Lizenzindex benennt außerdem Protobuf-Anteile und den aus GWT/Rhino abgeleiteten JS-Parser unter Netscape Public License 1.1 sowie MIT- und weitere BSD-Anteile. Der eigenständige Versionsstand abgeleiteter Codeausschnitte ist dort nicht durchgängig spezifiziert. Diese Hinweise betreffen das Compiler-/Buildwerkzeug. [JetBrains-Fremdlizenzen](https://github.com/JetBrains/kotlin/blob/v2.4.21/license/README.md)
+- Kotlin-Gradle-Plugin 2.4.21 bringt den Playwright Java Driver mit Maven-Version 1.61.0 mit. Sein eingebettetes `driver/package/package.json` nennt Playwright Core 1.61.1 unter Apache-2.0. [Playwright Java](https://github.com/microsoft/playwright-java/tree/v1.61.0)
+- Die Gradle-Wrapper-Dateien 9.6.0 unter Apache-2.0 liegen im Repository. Der heruntergeladene Gradle-9.6.0-Buildwerkzeug-Bundle verfügt über eigene Originaldateien `LICENSE` und `NOTICE`. [Gradle-Lizenzdokumentation](https://docs.gradle.org/9.6.0/userguide/licenses.html)
+
+## JavaScript-Pakete in den Browser-Werkzeugen
+
+Die folgende Liste stammt aus den kompilierten NPM-Sidecars der beiden untersuchten Playwright-Core-Versionen. Sie dient der Prüfung der Werkzeugkette. Der Browser der Anwendung erhält davon nur die separat erfasste Leaflet-Bibliothek als Projektressource. Playwright 1.62.1 deklariert außerdem `playwright-core` 1.62.1 und optional `fsevents` 2.3.2 (MIT) für macOS. Die projektseitigen Browser-Tests fixieren keine Version. [Playwright 1.62.1](https://github.com/microsoft/playwright/tree/v1.62.1) · [FSEvents 2.3.2](https://registry.npmjs.org/fsevents/2.3.2)
+
+| Inkompilierte NPM-Koordinate | Playwright Core 1.61.1 im Kotlin-Plugin | Playwright Core 1.62.1 im lokalen Browser-Test |
+| --- | --- | --- |
+| `@hono/node-server@1.19.11` | MIT | – |
+| `@hono/node-server@1.19.14` | – | MIT |
+| `@modelcontextprotocol/sdk@1.29.0` | MIT | MIT |
+| `@sec-ant/readable-stream@0.4.1` | – | MIT |
+| `agent-base@7.1.4` | MIT | – |
+| `agent-base@9.0.0` | – | MIT |
+| `ajv-formats@3.0.1` | MIT | MIT |
+| `ajv@8.18.0` | MIT | – |
+| `ajv@8.20.0` | – | MIT |
+| `ansi-colors@4.1.3` | MIT | MIT |
+| `ansi-regex@5.0.1` | – | MIT |
+| `anymatch@3.1.3` | ISC | ISC |
+| `balanced-match@1.0.2` | MIT | – |
+| `balanced-match@4.0.4` | – | MIT |
+| `binary-extensions@2.3.0` | MIT | MIT |
+| `brace-expansion@1.1.12` | MIT | – |
+| `brace-expansion@5.0.7` | – | MIT |
+| `braces@3.0.3` | MIT | MIT |
+| `buffer-crc32@0.2.13` | MIT | – |
+| `buffer-crc32@1.0.0` | – | MIT |
+| `buffer-from@1.1.2` | MIT | MIT |
+| `bundle-name@4.1.0` | – | MIT |
+| `bytes@3.1.2` | MIT | MIT |
+| `chokidar@3.6.0` | MIT | MIT |
+| `colors@1.4.0` | MIT | MIT |
+| `commander@13.1.0` | MIT | – |
+| `commander@15.0.0` | – | MIT |
+| `concat-map@0.0.1` | MIT | – |
+| `content-type@1.0.5` | MIT | MIT |
+| `cross-spawn@7.0.6` | MIT | MIT |
+| `debug@4.4.3` | MIT | MIT |
+| `default-browser-id@5.0.1` | – | MIT |
+| `default-browser@5.5.0` | – | MIT |
+| `define-lazy-prop@2.0.0` | MIT | – |
+| `define-lazy-prop@3.0.0` | – | MIT |
+| `diff@8.0.4` | BSD-3-Clause | – |
+| `diff@9.0.0` | – | BSD-3-Clause |
+| `dotenv@16.6.1` | BSD-2-Clause | – |
+| `dotenv@17.4.2` | – | BSD-2-Clause |
+| `end-of-stream@1.4.5` | MIT | – |
+| `enquirer@2.3.6` | MIT | – |
+| `enquirer@2.4.1` | – | MIT |
+| `eventsource-parser@3.0.6` | MIT | – |
+| `eventsource-parser@3.1.0` | – | MIT |
+| `eventsource@3.0.7` | MIT | MIT |
+| `fast-deep-equal@3.1.3` | MIT | MIT |
+| `fast-uri@3.1.2` | BSD-2-Clause | – |
+| `fast-uri@3.1.3` | – | BSD-2-Clause |
+| `fill-range@7.1.1` | MIT | MIT |
+| `get-east-asian-width@1.3.0` | MIT | – |
+| `get-east-asian-width@1.6.0` | – | MIT |
+| `get-stream@5.2.0` | MIT | – |
+| `get-stream@9.0.1` | – | MIT |
+| `glob-parent@5.1.2` | ISC | ISC |
+| `graceful-fs@4.2.10` | ISC | – |
+| `graceful-fs@4.2.11` | – | ISC |
+| `has-flag@4.0.0` | MIT | MIT |
+| `https-proxy-agent@7.0.6` | MIT | – |
+| `https-proxy-agent@9.1.0` | – | MIT |
+| `ini@6.0.0` | ISC | – |
+| `ini@7.0.0` | – | ISC |
+| `ip-address@10.2.0` | MIT | MIT |
+| `is-binary-path@2.1.0` | MIT | MIT |
+| `is-docker@2.2.1` | MIT | – |
+| `is-docker@3.0.0` | – | MIT |
+| `is-extglob@2.1.1` | MIT | MIT |
+| `is-glob@4.0.3` | MIT | MIT |
+| `is-in-ssh@1.0.0` | – | MIT |
+| `is-inside-container@1.0.0` | – | MIT |
+| `is-number@7.0.0` | MIT | MIT |
+| `is-stream@4.0.1` | – | MIT |
+| `is-wsl@2.2.0` | MIT | – |
+| `is-wsl@3.1.1` | – | MIT |
+| `isexe@2.0.0` | ISC | ISC |
+| `jpeg-js@0.4.4` | BSD-3-Clause | BSD-3-Clause |
+| `json-schema-traverse@1.0.0` | MIT | MIT |
+| `json5@2.2.3` | MIT | MIT |
+| `mime@3.0.0` | MIT | – |
+| `mime@4.1.0` | – | MIT |
+| `minimatch@10.2.5` | – | BlueOak-1.0.0 |
+| `minimatch@3.1.5` | ISC | – |
+| `ms@2.1.3` | MIT | MIT |
+| `normalize-path@3.0.0` | MIT | MIT |
+| `once@1.4.0` | ISC | – |
+| `open@11.0.0` | – | MIT |
+| `open@8.4.0` | MIT | – |
+| `path-key@3.1.1` | MIT | MIT |
+| `pend@1.2.0` | MIT | MIT |
+| `picomatch@2.3.2` | MIT | MIT |
+| `pkce-challenge@5.0.0` | MIT | – |
+| `pkce-challenge@5.0.1` | – | MIT |
+| `pngjs@6.0.0` | MIT | – |
+| `pngjs@7.0.0` | – | MIT |
+| `powershell-utils@0.1.0` | – | MIT |
+| `progress@2.0.3` | MIT | MIT |
+| `proxy-agent-negotiate@1.1.0` | – | MIT laut Paketmetadaten |
+| `proxy-from-env@2.0.0` | MIT | – |
+| `proxy-from-env@2.1.0` | – | MIT |
+| `pump@3.0.3` | MIT | – |
+| `readdirp@3.6.0` | MIT | MIT |
+| `retry@0.12.0` | MIT | – |
+| `retry@0.13.1` | – | MIT |
+| `run-applescript@7.1.0` | – | MIT |
+| `shebang-command@2.0.0` | MIT | MIT |
+| `shebang-regex@3.0.0` | MIT | MIT |
+| `signal-exit@3.0.7` | ISC | – |
+| `signal-exit@4.1.0` | – | ISC |
+| `smart-buffer@4.2.0` | MIT | MIT |
+| `socks-proxy-agent@10.1.0` | – | MIT |
+| `socks-proxy-agent@8.0.5` | MIT | – |
+| `socks@2.8.7` | MIT | – |
+| `socks@2.8.9` | – | MIT |
+| `source-map-support@0.5.21` | MIT | MIT |
+| `source-map@0.6.1` | BSD-3-Clause | BSD-3-Clause |
+| `strip-ansi@6.0.1` | – | MIT |
+| `supports-color@7.2.0` | – | MIT |
+| `supports-color@8.1.1` | MIT | – |
+| `to-regex-range@5.0.1` | MIT | MIT |
+| `which@2.0.2` | ISC | ISC |
+| `wrappy@1.0.2` | ISC | – |
+| `ws@8.17.1` | MIT | – |
+| `ws@8.21.0` | – | MIT |
+| `wsl-utils@0.3.1` | – | MIT |
+| `yaml@2.8.3` | ISC | – |
+| `yaml@2.9.0` | – | ISC |
+| `yauzl@3.3.2` | MIT | – |
+| `yauzl@3.4.0` | – | MIT |
+| `yazl@2.5.1` | MIT | – |
+| `yazl@3.3.1` | – | MIT |
+| `zod-to-json-schema@3.25.1` | ISC | – |
+| `zod-to-json-schema@3.25.2` | – | ISC |
+| `zod@4.3.6` | MIT | – |
+| `zod@4.4.3` | – | MIT |
+
+Beim lokalen Testwerkzeug fehlt der vollständige Lizenztext zu `proxy-agent-negotiate@1.1.0` im Playwright-Sidecar. Das Paketmanifest nennt MIT. Vor einer eigenständigen Weitergabe dieses Testwerkzeugs den ursprünglichen Copyright- und Lizenztext ermitteln und ergänzen. Das APRS-Paket enthält dieses Tool nicht. [NPM-Metadaten](https://registry.npmjs.org/proxy-agent-negotiate/1.1.0)
+
+## Windows-Referenz und Java-Bestandteile
+
+Vorgesehen ist Eclipse Temurin 21.0.13.1+2 x64 für Windows. Die Versionen unten stammen aus dem Lizenzverzeichnis des internen 0.9.0-Referenzpakets. Komponentendateien ohne separate Angabe werden durch die Temurin-Version identifiziert. Die Originaltexte in `runtime/legal/` sind für den späteren Lieferumfang maßgeblich. Der native Windows-Launcher der Referenz entstammt der Temurin-`jpackage`-Vorlage unter GPL-2.0-only mit Classpath Exception für die nachweislich so gekennzeichneten Teile. [Temurin-Release](https://github.com/adoptium/temurin21-binaries/releases/tag/jdk-21.0.13.1%2B2) · [Runtime-Quellnachweis](packaging/windows/TEMURIN-RUNTIME.md) · [OpenJDK](https://openjdk.org/legal/)
+
+| Herstellerdatei | Bestandteil und Version | Eigene Lizenz bzw. Anbieterhinweis |
+| --- | --- | --- |
+| `aes.md` | Cryptix AES 3.2.0 | Cryptix General License |
+| `asm.md` | ASM 9.3 | BSD-3-Clause |
+| `bcel.md` | Apache Commons BCEL 6.10.0 | Apache-2.0 und NOTICE |
+| `c-libutl.md` | c-libutl 20160225 | BSD gemäß Herstellertext |
+| `cldr.md` | Unicode CLDR 43 | Unicode Data Files and Software License |
+| `colorimaging.md` | Eastman Kodak Farbmanagement-Anteile 1991–2003 | Kodak-Copyrightnachweis in OpenJDK |
+| `dom.md` | DOM Level 3 Core 1.0 | W3C Software Notice and License |
+| `dynalink.md` | Dynalink 5 | BSD-3-Clause |
+| `freetype.md` | FreeType 2.15.0 | FreeType License oder GPL-2.0 gemäß Herstellerhinweis |
+| `giflib.md` | GIFLIB 6.1.3 | MIT |
+| `harfbuzz.md` | HarfBuzz 14.2.0 | Old MIT und MIT-Varianten gemäß Teilkomponente |
+| `icu.md` | ICU4J 72.1 | Unicode/ICU-Permission-Notice und benannte Drittanteile |
+| `jcup.md` | CUP Parser Generator 0.11b | CUP-Permission-Notice |
+| `jline.md` | JLine 3.29.0 | BSD-3-Clause |
+| `jopt-simple.md` | jopt-simple 5.0.4 | MIT |
+| `jpeg.md` | Independent JPEG Group 6b | IJG-Lizenz mit Attributionsbedingungen |
+| `jquery.md` | jQuery 3.7.1 | MIT |
+| `jqueryUI.md` | jQuery UI 1.14.1 | MIT und vermerkte Ausnahmen |
+| `lcms.md` | Little CMS 2.19.1 | MIT |
+| `libpng.md` | libpng 1.6.59 | PNG Reference Library License Version 2 |
+| `mesa3d.md` | Mesa 3-D 21.0.3 | MIT gemäß Herstellertext |
+| `pkcs11cryptotoken.md` | OASIS PKCS #11 3.1 | OASIS-Spezifikationsbedingungen gemäß Herstellertext |
+| `pkcs11wrapper.md` | IAIK PKCS #11 Wrapper 1 | IAIK BSD-artige Lizenz |
+| `public_suffix.md` | Mozilla Public Suffix List, Revision `823beb1425def931c8b0b170a6bc33b424c3f9b0` | MPL-2.0. [Passende Quelle laut OpenJDK](https://raw.githubusercontent.com/publicsuffix/list/823beb1425def931c8b0b170a6bc33b424c3f9b0/public_suffix_list.dat) |
+| `santuario.md` | Apache Santuario 3.0.5 | Apache-2.0 |
+| `siphash.md` | SipHash 1.0-68c8a7c | CC0-1.0 |
+| `thaidict.md` | Thai Dictionary ohne separate Version | Eigene freizügige Bedingungen gemäß Herstellertext |
+| `unicode.md` | Unicode Character Database 15.0.0 | Unicode Data Files and Software License |
+| `wepoll.md` | wepoll 1.5.8 | BSD-2-Clause |
+| `xalan.md` | Apache Xalan 2.7.2 | Apache-2.0 und NOTICE |
+| `xerces.md` | Apache Xerces 2.12.2 | Apache-2.0 und NOTICE |
+| `zlib.md` | zlib 1.3.2 | Zlib-Lizenz |
+
+### Microsoft-Dateien im 0.9.0-Referenzpaket
+
+Alle folgenden Dateinamen bezeichnen Pfade unter `runtime/bin/`. Windows SDK und Microsoft Visual Studio haben eigene Weitergabebedingungen. Der [Lizenzbericht](docs/lizenzbericht-0.9.1.md#windows-launcher-und-java-runtime) dokumentiert die fehlenden Nachweise. [Microsoft REDIST](https://learn.microsoft.com/en-us/visualstudio/releases/2022/redistribution) · [Universal CRT](https://learn.microsoft.com/en-us/cpp/windows/universal-crt-deployment)
+
+Die Tabelle beschreibt den **historischen Referenzinhalt**. Der vorbereitete Windows-Paketierungsschritt entfernt alle hier aufgeführten Dateien aus dem künftigen App-Image. Für die drei nachweislich benötigten MSVC-Bibliotheken ist die zentral installierte Microsoft Visual C++ v14-Laufzeit für x64 vorgesehen. Nutzer beziehen sie bei Bedarf direkt bei Microsoft. [Offizieller VC++-Download](https://learn.microsoft.com/en-us/cpp/windows/latest-supported-vc-redist)
+
+| Datei | Version | Gruppe |
+| --- | --- | --- |
+| `api-ms-win-core-console-l1-1-0.dll` | 10.0.26100.1742 | Windows API-Set Core |
+| `api-ms-win-core-console-l1-2-0.dll` | 10.0.26100.1742 | Windows API-Set Core |
+| `api-ms-win-core-datetime-l1-1-0.dll` | 10.0.26100.1742 | Windows API-Set Core |
+| `api-ms-win-core-debug-l1-1-0.dll` | 10.0.26100.1742 | Windows API-Set Core |
+| `api-ms-win-core-errorhandling-l1-1-0.dll` | 10.0.26100.1742 | Windows API-Set Core |
+| `api-ms-win-core-fibers-l1-1-0.dll` | 10.0.26100.1742 | Windows API-Set Core |
+| `api-ms-win-core-fibers-l1-1-1.dll` | 10.0.26100.1742 | Windows API-Set Core |
+| `api-ms-win-core-file-l1-1-0.dll` | 10.0.26100.1742 | Windows API-Set Core |
+| `api-ms-win-core-file-l1-2-0.dll` | 10.0.26100.1742 | Windows API-Set Core |
+| `api-ms-win-core-file-l2-1-0.dll` | 10.0.26100.1742 | Windows API-Set Core |
+| `api-ms-win-core-handle-l1-1-0.dll` | 10.0.26100.1742 | Windows API-Set Core |
+| `api-ms-win-core-heap-l1-1-0.dll` | 10.0.26100.1742 | Windows API-Set Core |
+| `api-ms-win-core-interlocked-l1-1-0.dll` | 10.0.26100.1742 | Windows API-Set Core |
+| `api-ms-win-core-kernel32-legacy-l1-1-1.dll` | 10.0.26100.1742 | Windows API-Set Core |
+| `api-ms-win-core-libraryloader-l1-1-0.dll` | 10.0.26100.1742 | Windows API-Set Core |
+| `api-ms-win-core-localization-l1-2-0.dll` | 10.0.26100.1742 | Windows API-Set Core |
+| `api-ms-win-core-memory-l1-1-0.dll` | 10.0.26100.1742 | Windows API-Set Core |
+| `api-ms-win-core-namedpipe-l1-1-0.dll` | 10.0.26100.1742 | Windows API-Set Core |
+| `api-ms-win-core-processenvironment-l1-1-0.dll` | 10.0.26100.1742 | Windows API-Set Core |
+| `api-ms-win-core-processthreads-l1-1-0.dll` | 10.0.26100.1742 | Windows API-Set Core |
+| `api-ms-win-core-processthreads-l1-1-1.dll` | 10.0.26100.1742 | Windows API-Set Core |
+| `api-ms-win-core-profile-l1-1-0.dll` | 10.0.26100.1742 | Windows API-Set Core |
+| `api-ms-win-core-rtlsupport-l1-1-0.dll` | 10.0.26100.1742 | Windows API-Set Core |
+| `api-ms-win-core-string-l1-1-0.dll` | 10.0.26100.1742 | Windows API-Set Core |
+| `api-ms-win-core-synch-l1-1-0.dll` | 10.0.26100.1742 | Windows API-Set Core |
+| `api-ms-win-core-synch-l1-2-0.dll` | 10.0.26100.1742 | Windows API-Set Core |
+| `api-ms-win-core-sysinfo-l1-1-0.dll` | 10.0.26100.1742 | Windows API-Set Core |
+| `api-ms-win-core-sysinfo-l1-2-0.dll` | 10.0.26100.1742 | Windows API-Set Core |
+| `api-ms-win-core-timezone-l1-1-0.dll` | 10.0.26100.1742 | Windows API-Set Core |
+| `api-ms-win-core-util-l1-1-0.dll` | 10.0.26100.1742 | Windows API-Set Core |
+| `api-ms-win-crt-conio-l1-1-0.dll` | 10.0.26100.1742 | Universal CRT API-Set |
+| `api-ms-win-crt-convert-l1-1-0.dll` | 10.0.26100.1742 | Universal CRT API-Set |
+| `api-ms-win-crt-environment-l1-1-0.dll` | 10.0.26100.1742 | Universal CRT API-Set |
+| `api-ms-win-crt-filesystem-l1-1-0.dll` | 10.0.26100.1742 | Universal CRT API-Set |
+| `api-ms-win-crt-heap-l1-1-0.dll` | 10.0.26100.1742 | Universal CRT API-Set |
+| `api-ms-win-crt-locale-l1-1-0.dll` | 10.0.26100.1742 | Universal CRT API-Set |
+| `api-ms-win-crt-math-l1-1-0.dll` | 10.0.26100.1742 | Universal CRT API-Set |
+| `api-ms-win-crt-multibyte-l1-1-0.dll` | 10.0.26100.1742 | Universal CRT API-Set |
+| `api-ms-win-crt-private-l1-1-0.dll` | 10.0.26100.1742 | Universal CRT API-Set |
+| `api-ms-win-crt-process-l1-1-0.dll` | 10.0.26100.1742 | Universal CRT API-Set |
+| `api-ms-win-crt-runtime-l1-1-0.dll` | 10.0.26100.1742 | Universal CRT API-Set |
+| `api-ms-win-crt-stdio-l1-1-0.dll` | 10.0.26100.1742 | Universal CRT API-Set |
+| `api-ms-win-crt-string-l1-1-0.dll` | 10.0.26100.1742 | Universal CRT API-Set |
+| `api-ms-win-crt-time-l1-1-0.dll` | 10.0.26100.1742 | Universal CRT API-Set |
+| `api-ms-win-crt-utility-l1-1-0.dll` | 10.0.26100.1742 | Universal CRT API-Set |
+| `msvcp140.dll` | 14.40.33810.0 | MSVC Redistributable |
+| `ucrtbase.dll` | 10.0.26100.1742 | Universal CRT |
+| `vcruntime140.dll` | 14.40.33810.0 | MSVC Redistributable |
+| `vcruntime140_1.dll` | 14.40.33810.0 | MSVC Redistributable |
