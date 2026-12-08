@@ -37,7 +37,7 @@ internal fun Application.monitorRoutes(
     onQuit: () -> Unit,
 ) {
     intercept(ApplicationCallPipeline.Plugins) {
-        call.response.header(APP_ID_HEADER, APP_ID)
+        call.response.header(APP_ID_HEADER, monitorAppId)
         call.response.header("Content-Security-Policy", map.contentSecurityPolicy)
         call.response.header("Referrer-Policy", "strict-origin-when-cross-origin")
     }

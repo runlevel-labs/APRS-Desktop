@@ -4,6 +4,22 @@
 )
 
 $ErrorActionPreference = 'Stop'
+Add-Type -AssemblyName System.IO.Compression.FileSystem
+
+function Assert-ReleaseJar([string] $Path, [string] $Module, [string[]] $Resources = @()) {
+    $jar = [IO.Compression.ZipFile]::OpenRead($Path)
+    try {
+        foreach ($entry in $jar.Entries) {
+            $name = $entry.FullName
+            if ($name.EndsWith('/') -or $name -cmatch '^runlevel/aprs/(?:[^/]+/)*[^/]+\.class$') { continue }
+            if ($name -cin @('META-INF/MANIFEST.MF', "META-INF/runlevel.aprs_$Module.kotlin_module") -or $name -cin $Resources) { continue }
+            throw "Unexpected release JAR entry in $Module`: $name"
+        }
+    } finally {
+        $jar.Dispose()
+    }
+}
+
 $appName = 'RUNLEVEL LABS Packet Monitor'
 $runtimeVersion = '21.0.13.1+2'
 $sourceName = 'OpenJDK21U-jdk-sources_21.0.13.1_2.tar.gz'
@@ -23,6 +39,8 @@ if ($release -notmatch ('(?m)^IMPLEMENTOR_VERSION="Temurin-' + [regex]::Escape($
 }
 
 $project = (Resolve-Path -LiteralPath (Join-Path $PSScriptRoot '../..')).Path
+$licenseCheck = Join-Path $PSScriptRoot 'Test-PortableLicenses.ps1'
+& (Join-Path $PSScriptRoot 'tests/PortableLicenses.Tests.ps1')
 Push-Location -LiteralPath $project
 try {
     $gradleArgs = @('--console=plain', '--warning-mode', 'all', 'clean', 'build', 'stageWindowsApp')
@@ -30,20 +48,40 @@ try {
     & (Join-Path $project 'gradlew.bat') @gradleArgs
     if ($LASTEXITCODE -ne 0) { throw "Gradle-Build fehlgeschlagen (Exitcode $LASTEXITCODE)." }
 
-    $input = Join-Path $project 'build/windows/app-input'
-    $jar = Get-ChildItem -LiteralPath $input -Filter 'runlevel-aprs-desktop-*.jar' | Select-Object -First 1
+    $staging = Join-Path $project 'build/windows/staging'
+    $appInput = Join-Path $staging 'app-input'
+    $unexpectedInput = Get-ChildItem -LiteralPath $appInput -Force | Where-Object { $_.PSIsContainer -or $_.Extension -ne '.jar' }
+    if ($unexpectedInput) { throw ('jpackage-Eingabe enthaelt Dateien ausserhalb des JAR-Klassenpfads: ' + ($unexpectedInput.Name -join ', ')) }
+    $jar = Get-ChildItem -LiteralPath $appInput -Filter 'runlevel-aprs-desktop-*.jar' | Select-Object -First 1
     if ($jar.Name -notmatch '^runlevel-aprs-desktop-([0-9]+\.[0-9]+\.[0-9]+)\.jar$') {
         throw 'Die Versionsnummer konnte nicht aus der Anwendungs-JAR gelesen werden.'
     }
     $version = $Matches[1]
+    # Only the app's public assets may accompany its compiled code in the portable distribution.
+    $releaseResources = @(
+        'geo/places.tsv.gz'
+        'web/app.js', 'web/desktop-controls.js', 'web/i18n.js', 'web/index.html'
+        'web/map-preferences.js', 'web/map-view.js', 'web/messages-view.js', 'web/navigation.svg'
+        'web/place-search.js', 'web/station-details.js', 'web/station-format.js', 'web/station-sidebar.js', 'web/style.css'
+        'web/branding/runlevel-labs-logo.png', 'web/locales/de.js', 'web/locales/en.js'
+        'web/symbols/aircraft.svg', 'web/symbols/boat.svg', 'web/symbols/digipeater.svg', 'web/symbols/item.svg'
+        'web/symbols/object.svg', 'web/symbols/station.svg', 'web/symbols/vehicle.svg', 'web/symbols/weather.svg'
+        'web/vendor/leaflet/LICENSE', 'web/vendor/leaflet/leaflet.css', 'web/vendor/leaflet/leaflet.js'
+        'web/vendor/leaflet/images/layers-2x.png', 'web/vendor/leaflet/images/layers.png'
+        'web/vendor/leaflet/images/marker-icon-2x.png', 'web/vendor/leaflet/images/marker-icon.png', 'web/vendor/leaflet/images/marker-shadow.png'
+    )
+    Assert-ReleaseJar $jar.FullName 'runlevel-aprs-desktop' $releaseResources
+    Assert-ReleaseJar (Join-Path $appInput "aprs-decoder-$version.jar") 'aprs-decoder'
+
     $dest = Join-Path $project 'build/windows/image'
     $portable = (New-Item -ItemType Directory -Force -Path (Join-Path $project 'build/windows/portable')).FullName
     & (Join-Path $jdk 'bin/jpackage.exe') --type app-image --name $appName `
         --vendor 'RUNLEVEL LABS' --description 'Desktop-Leitstelle für APRS-Empfang' `
         --copyright '© 2026 Runlevel Labs · DH9RAM · Apache-2.0' `
         --icon (Join-Path $PSScriptRoot 'runlevel-labs.ico') `
-        --input $input --dest $dest --app-version $version `
-        --main-jar $jar.Name --main-class 'runlevel.aprs.MainKt'
+        --input $appInput --dest $dest --app-version $version `
+        --main-jar $jar.Name --main-class 'runlevel.aprs.MainKt' `
+        --java-options '-Drunlevel.aprs.portableDataDir=$BINDIR/data'
     if ($LASTEXITCODE -ne 0) { throw "jpackage fehlgeschlagen (Exitcode $LASTEXITCODE)." }
 
     $image = Join-Path $dest $appName
@@ -54,15 +92,19 @@ try {
         Where-Object { $_.Name -match $microsoftRuntime } |
         ForEach-Object { Remove-Item -LiteralPath $_.FullName }
 
-    foreach ($entry in @('LICENSE', 'NOTICE', 'THIRD_PARTY_LICENSES', 'THIRD-PARTY.md', 'licenses')) {
-        Copy-Item -LiteralPath (Join-Path $input $entry) -Destination $image -Recurse
-    }
+    $notices = Join-Path $staging 'notices'
+    Get-ChildItem -LiteralPath $notices | Copy-Item -Destination $image -Recurse
     Copy-Item -LiteralPath (Join-Path $PSScriptRoot 'README.txt') -Destination $image
-    Copy-Item -LiteralPath (Join-Path $PSScriptRoot 'TEMURIN-RUNTIME.md') -Destination (Join-Path $image 'licenses')
     $zipName = ($appName -replace ' ', '-') + "-$version-Windows-x64-Portable.zip"
     $zip = Join-Path $portable $zipName
-    Add-Type -AssemblyName System.IO.Compression.FileSystem
-    [IO.Compression.ZipFile]::CreateFromDirectory($image, $zip, [IO.Compression.CompressionLevel]::Optimal, $false)
+    $pendingZip = Join-Path $dest "$zipName.pending"
+    try {
+        [IO.Compression.ZipFile]::CreateFromDirectory($image, $pendingZip, [IO.Compression.CompressionLevel]::Optimal, $false)
+        & $licenseCheck -ArchivePath $pendingZip -StagingDirectory $staging -ImageDirectory $image
+        Move-Item -LiteralPath $pendingZip -Destination $zip
+    } finally {
+        if (Test-Path -LiteralPath $pendingZip) { Remove-Item -LiteralPath $pendingZip }
+    }
     $runtimeSource = Join-Path $portable $sourceName
     Copy-Item -LiteralPath $source -Destination $runtimeSource
     foreach ($file in @($zip, $runtimeSource)) {

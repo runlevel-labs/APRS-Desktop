@@ -20,14 +20,16 @@ $sourceArchive = Read-Host 'Vollständiger Pfad zum Temurin-Quellarchiv'
 .\packaging\windows\build-portable.ps1 -RuntimeSourceArchive $sourceArchive
 ```
 
-Das Skript prüft JDK-Zielplattform und Quellarchiv, führt den Gradle-Clean-Build einschließlich JUnit aus und verwendet `stageWindowsApp` für die jpackage-Eingabe. Es erstellt das App-Image ohne `--win-console` und kopiert `LICENSE`, `NOTICE`, `THIRD_PARTY_LICENSES` und die Startanleitung in das Wurzelverzeichnis. Zu ZIP und Runtime-Quellarchiv gehören je eine prüfbare `.sha256`-Datei. `-Offline` ist bei bereits vorliegenden Gradle-Abhängigkeiten verfügbar.
+Das Skript prüft JDK-Zielplattform und Quellarchiv und führt den Gradle-Clean-Build einschließlich JUnit aus. `stageWindowsApp` legt die JARs für jpackage und die Lizenzunterlagen getrennt ab. Das App-Image enthält die Startanleitung, `LICENSE`, `NOTICE`, `THIRD_PARTY_LICENSES` und `THIRD-PARTY.md` im Wurzelverzeichnis. Zusätzliche Lizenzunterlagen liegen in `licenses/`.
+
+Die Paketierung prüft das erzeugte ZIP per SHA-256 auf doppelte lose Lizenzdateien und gleicht die Lizenzunterlagen, die JARs und `runtime/legal/` mit ihren Eingaben ab. Kopien innerhalb der JARs und der Java-Runtime sind von der Duplikatprüfung ausgenommen. Erst nach bestandener Prüfung werden das Portable-ZIP und seine `.sha256`-Datei ausgegeben. Auch das Runtime-Quellarchiv erhält eine Prüfsummendatei. `-Offline` ist bei bereits vorliegenden Gradle-Abhängigkeiten verfügbar.
 
 Der Einstiegspunkt `runlevel.aprs.MainKt` wird von Quellcode und Launcher gemeinsam verwendet. `--no-browser` ist für automatisierte Prüfungen vorgesehen. Das [Programmsymbol](../packaging/windows/runlevel-labs.ico) stammt aus dem [Original-Logo](../src/main/resources/web/branding/runlevel-labs-logo.png).
 
 ## Speicherorte und Datenverbindungen
 
-- Der Windows-Kompatibilitätspfad für den lokalen Einstellungsordner lautet `%LOCALAPPDATA%\Runlevel\APRS Desktop`. Die Anwendung speichert die Empfangseinstellungen dort in `settings.json` und liest eine dort vorhandene `map-provider.json`.
-- Schriftgröße, Sprache, Favoriten, Kartenausschnitt und gegebenenfalls Kartenkacheln liegen im separaten Browserprofil der Anwendung. Die Java-Laufzeit und Windows können eigene temporäre Diagnosedaten im Benutzer-Temp-Verzeichnis oder Windows-Ereignisprotokoll führen.
+- Die portable Anwendung verwendet `data/` neben der EXE für Empfangseinstellungen, einen optionalen Kartenanbieter und das Browserprofil. Startskripte aus dem Quellcode verwenden weiterhin `%LOCALAPPDATA%\Runlevel\APRS Desktop`.
+- Darstellung, Favoriten, Kartenausschnitt und Kartenkacheln liegen im jeweiligen Browserprofil. Das Portable-ZIP enthält keine Benutzerdaten. Vor der Paketierung prüft das Skript die Dateien in den beiden Projekt-JARs gegen die vorgesehenen Programm- und Ressourcendateien.
 - Rufzeichen, APRS-Pakete, Stationsdaten und Meldungsliste sind flüchtig. Der Webserver bindet ausschließlich an Loopback. Die APRS-IS-Verbindung entsteht nach **Verbinden** und verwendet `pass -1`. Der Browser ruft sichtbare Kartenkacheln beim gewählten Anbieter ab. Die lokale GeoNames-Suche benötigt keine Netzverbindung.
 
 ## Runtime und Freigabe

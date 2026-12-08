@@ -18,7 +18,8 @@ The Kotlin JVM standard library includes portions derived from GWT
 ThreeTenBP (Copyright 2007-present Stephen Colebourne and Michael Nascimento
 Santos) and Boost special math functions (Copyright 2001 Eric Ford and Hubert
 Holin). Kotlin Reflect includes portions derived from Google Protocol Buffers.
-The respective original license texts are provided in licenses/.
+See LICENSE for the Apache 2.0 text covering GWT and Guava. The other
+license texts are provided in licenses/.
 
 The bundled place directory is adapted from GeoNames and contributors
 under CC BY 4.0. The attribution, sources and changes are recorded in

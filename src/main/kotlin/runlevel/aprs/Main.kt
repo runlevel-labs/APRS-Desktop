@@ -12,6 +12,8 @@ import java.net.BindException
 import java.net.HttpURLConnection
 import java.net.Proxy
 import java.net.URI
+import java.util.Locale
+import java.util.UUID
 import java.util.concurrent.atomic.AtomicBoolean
 import javax.swing.JOptionPane
 import kotlin.concurrent.thread
@@ -23,13 +25,19 @@ private val monitorUri = URI("http://$MONITOR_HOST:$MONITOR_PORT/")
 internal const val APP_ID_HEADER = "X-APRS-Desktop"
 internal const val APP_ID = "Runlevel-APRS-Desktop"
 internal const val APP_NAME = "RUNLEVEL LABS Packet Monitor"
+internal val monitorAppId = SettingsStore.portableDirectory?.let { directory ->
+    val installationId = UUID.nameUUIDFromBytes(directory.toString().lowercase(Locale.ROOT).toByteArray())
+    "$APP_ID-$installationId"
+} ?: APP_ID
 
 fun main(args: Array<String>) {
     val showBrowser = "--no-browser" !in args
     val useAppWindow = showBrowser && System.getProperty("os.name").startsWith("Windows", ignoreCase = true)
     var window: WindowsAppWindow? = null
     var browserStartupFailed = false
-    val legacy = runCatching { AprsConfig.fromEnvironment() }
+    val legacy = runCatching {
+        if (SettingsStore.portableDirectory == null) AprsConfig.fromEnvironment() else AprsConfig()
+    }
     val packets = PacketStore()
     val map = MapConfiguration.load(SettingsStore.userDirectory().resolve("map-provider.json"))
     ConnectionManager(
@@ -124,7 +132,7 @@ private fun isAprsDesktopRunning(): Boolean {
         connection.connectTimeout = 1000
         connection.readTimeout = 1000
         connection.instanceFollowRedirects = false
-        connection.responseCode == HttpURLConnection.HTTP_OK && connection.getHeaderField(APP_ID_HEADER) == APP_ID
+        connection.responseCode == HttpURLConnection.HTTP_OK && connection.getHeaderField(APP_ID_HEADER) == monitorAppId
     } catch (_: java.io.IOException) {
         false
     } finally {

@@ -35,31 +35,33 @@ tasks.check {
     dependsOn(":aprs-decoder:check")
 }
 
-distributions {
-    main {
-        contents {
-            from("LICENSE", "NOTICE", "THIRD_PARTY_LICENSES", "THIRD-PARTY.md")
-            from("licenses") { into("licenses") }
-            from("src/main/resources/web/vendor/leaflet/LICENSE") {
-                into("licenses")
-                rename { "leaflet-LICENSE.txt" }
-            }
-        }
-    }
-}
-
-tasks.register<Sync>("stageWindowsApp") {
-    group = "distribution"
-    description = "Prepares the application classpath and notices for Windows jpackage."
-    from(tasks.jar)
-    from(configurations.runtimeClasspath)
+val distributionNotices = copySpec {
     from("LICENSE", "NOTICE", "THIRD_PARTY_LICENSES", "THIRD-PARTY.md")
     from("licenses") { into("licenses") }
     from("src/main/resources/web/vendor/leaflet/LICENSE") {
         into("licenses")
         rename { "leaflet-LICENSE.txt" }
     }
-    into(layout.buildDirectory.dir("windows/app-input"))
+}
+
+distributions {
+    main {
+        contents { with(distributionNotices) }
+    }
+}
+
+tasks.register<Sync>("stageWindowsApp") {
+    group = "distribution"
+    description = "Prepares the application classpath and notices for the portable Windows package."
+    into(layout.buildDirectory.dir("windows/staging"))
+    into("app-input") {
+        from(tasks.jar)
+        from(configurations.runtimeClasspath)
+    }
+    into("notices") {
+        with(distributionNotices)
+        from("packaging/windows/TEMURIN-RUNTIME.md") { into("licenses") }
+    }
 }
 
 tasks.register("dependencyInventory") {

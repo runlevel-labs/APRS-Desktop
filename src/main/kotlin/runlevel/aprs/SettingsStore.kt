@@ -47,9 +47,13 @@ internal class SettingsStore(private val file: Path) {
     }
 
     companion object {
+        val portableDirectory: Path? = System.getProperty("runlevel.aprs.portableDataDir")
+            ?.let { Path.of(it).toAbsolutePath().normalize() }
+
         fun forCurrentUser() = SettingsStore(userDirectory().resolve("settings.json"))
 
         fun userDirectory(): Path {
+            portableDirectory?.let { return it }
             val home = Path.of(System.getProperty("user.home"))
             val directory = if (System.getProperty("os.name").startsWith("Windows", ignoreCase = true)) {
                 val local = System.getenv("LOCALAPPDATA")?.takeIf { it.isNotBlank() }?.let(Path::of)

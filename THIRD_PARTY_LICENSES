@@ -6,7 +6,7 @@ Stand 4. Dezember 2026. Hinweise zum Prüfstand und offene Weitergabebedingungen
 
 | Bestandteil | Version oder Stand | Lizenz und lokale Hinweise |
 | --- | --- | --- |
-| Kotlin Standard Library | 2.4.21 | Apache-2.0 mit separat lizenzierten Anteilen. [JetBrains](licenses/kotlin-NOTICE.txt) · [GWT/Apache-2.0](licenses/kotlin-gwt-LICENSE.txt) · [Guava/Apache-2.0](licenses/kotlin-guava-LICENSE.txt) · [ThreeTenBP/BSD-3-Clause](licenses/kotlin-threetenbp-LICENSE.txt) · [Boost/BSL-1.0](licenses/kotlin-boost-LICENSE.txt) |
+| Kotlin Standard Library | 2.4.21 | Apache-2.0 mit separat lizenzierten Anteilen. [JetBrains](licenses/kotlin-NOTICE.txt) · [GWT und Guava/Apache-2.0](LICENSE) · [ThreeTenBP/BSD-3-Clause](licenses/kotlin-threetenbp-LICENSE.txt) · [Boost/BSL-1.0](licenses/kotlin-boost-LICENSE.txt) |
 | Kotlin Reflect | 2.3.21 | Apache-2.0 und [eingebettetes Protocol Buffers/BSD-3-Clause](licenses/kotlin-protobuf-LICENSE.txt). JetBrains verwendet für die umbenannte Protobuf-Bibliothek Upstream 2.6.1, Build 2.6.1-2. [Protobuf-Builddeklaration](https://github.com/JetBrains/kotlin/blob/v2.3.21/dependencies/protobuf/build.gradle.kts) |
 | Kotlinx Coroutines, Serialization und I/O | 1.11.0, 1.13.0 und 0.9.3 | Apache-2.0. [Coroutines](licenses/kotlinx-coroutines-NOTICE.txt) · [Serialization](licenses/kotlinx-serialization-NOTICE.txt) · [I/O](licenses/kotlinx-io-NOTICE.txt) |
 | Ktor CIO | 3.6.2 | Apache-2.0. [Ktor-Originalhinweise](licenses/ktor-THIRDPARTY.md) |

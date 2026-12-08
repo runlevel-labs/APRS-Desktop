@@ -44,7 +44,11 @@ async function navigation(browser) {
     await nav(page, "map").click();
     assert.equal(await page.locator("#reception-diagnostics").getAttribute("open"), null);
     await nav(page, "info").click();
-    await page.getByRole("dialog", { name: "Info" }).getByText("v0.9.1").waitFor();
+    const info = page.getByRole("dialog", { name: "Info" });
+    await info.getByText("v0.9.1").waitFor();
+    const signature = info.locator('p:has(strong)').filter({ hasText: 'Powered by Heart ❤️' });
+    assert.ok(await signature.isVisible());
+    assert.equal(await signature.innerText(), "Powered by Heart ❤️\nTom + Gina + Sir Codi 👻");
     await page.keyboard.press("Escape");
     await page.locator('nav [data-view="map"][aria-current="page"]').waitFor();
     const toggle = page.getByRole("button", { name: "Navigation einklappen" });
