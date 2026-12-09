@@ -1,10 +1,10 @@
 # Lizenzübersicht für Version 0.9.1
 
-Die aktuelle Prüfung der Entwicklungsversion steht im [Lizenzbericht zu 0.9.1](docs/lizenzbericht-0.9.1.md) und im [Fremdlizenzinventar](THIRD_PARTY_LICENSES).
+Der Lizenzbericht umfasst den Quellstand und das lokal geprüfte Portable-ZIP 0.9.1. Das Inventar führt die Bestandteile und ihre Originalhinweise auf. [Lizenzbericht zu 0.9.1](docs/lizenzbericht-0.9.1.md) · [Fremdlizenzinventar](THIRD_PARTY_LICENSES)
 
 Für Laufzeit, Tests und Build wurden 78 eindeutige Maven-Modulkoordinaten geprüft. Die Lizenzdeklarationen stammen aus den jeweiligen veröffentlichten POMs. Die Prüfung umfasst direkte und transitive Abhängigkeiten sowie plattformspezifische Metadaten und BOMs im aufgelösten Graphen. `.\gradlew.bat -q dependencyInventory` gibt die vollständigen Koordinaten nach Verwendungsbereich aus.
 
-Version 0.9.1 verwendet die geprüften Bibliotheken und das lokale Ortsverzeichnis. Eclipse Temurin 21.0.13.1+2 ist für das geplante Windows-Abbild vorgesehen. [Runtime, Quellen und offene Prüfungen](packaging/windows/TEMURIN-RUNTIME.md)
+Version 0.9.1 verwendet die geprüften Bibliotheken und das lokale Ortsverzeichnis. Das Portable-ZIP enthält Eclipse Temurin 21.0.13.1+2 für Windows x64. [Runtime und zugehörige Quellen](packaging/windows/TEMURIN-RUNTIME.md)
 
 Das Projektmodul `aprs-decoder` verwendet die bereits erfasste Kotlin-Standardbibliothek und für Tests die erfassten JUnit-Bibliotheken. Der Decoder steht als Projektcode unter Apache-2.0.
 
@@ -12,7 +12,7 @@ Das Projektmodul `aprs-decoder` verwendet die bereits erfasste Kotlin-Standardbi
 
 | Bestandteil | Version | Lizenz und Bereitstellung |
 | --- | --- | --- |
-| Leaflet | 1.9.4 | BSD-2-Clause. Die Laufzeitdateien und der [Lizenztext](src/main/resources/web/vendor/leaflet/LICENSE) liegen im Ressourcenordner. Aus dem JavaScript wurde der Verweis auf die ausgelassene Debug-Source-Map entfernt. Für die Anwendungsdistribution und das geplante Windows-Abbild ist der Lizenztext auch unter `licenses/leaflet-LICENSE.txt` vorgesehen. [Offizielle Version](https://github.com/Leaflet/Leaflet/releases/tag/v1.9.4) |
+| Leaflet | 1.9.4 | BSD-2-Clause. Ressourcen und Lizenztext liegen im Quellbaum. Aus dem JavaScript wurde der Verweis auf die ausgelassene Debug-Source-Map entfernt. Im Portable-ZIP liegt der Lizenztext zusätzlich unter `licenses/leaflet-LICENSE.txt`. [Lizenztext im Quellbaum](src/main/resources/web/vendor/leaflet/LICENSE) · [Offizielle Version](https://github.com/Leaflet/Leaflet/releases/tag/v1.9.4) |
 | OpenStreetMap | Standard-Rasterkarte | Kartendaten unter ODbL 1.0. Der Browser bezieht sichtbare Kacheln nach den Bedingungen des Kartendienstes. Quellenangabe und Lizenzlink stehen direkt auf der Karte. [OpenStreetMap-Lizenz](https://www.openstreetmap.org/copyright), [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/), [Kachelrichtlinie](https://operations.osmfoundation.org/policies/tiles/) |
 | GeoNames | Datenstand 01.12.2026 | CC BY 4.0. Bearbeitetes lokales Verzeichnis aus `cities15000` und Postleitzahldaten für DE, AT und CH. Die Benennung in der Oberfläche und der mitgelieferte Hinweis nennen Quelle und Lizenz. [Quellen, Lizenz und Änderungen](licenses/geonames-NOTICE.md) |
 
@@ -57,6 +57,6 @@ Die SVGs für Stationen und Navigation sind Teil des Projekts und stehen unter A
 | `org.jetbrains.kotlinx:kotlinx-coroutines-core-jvm` | 1.8.0 | Apache-2.0. Transitiv im Build. [POM](https://repo.maven.apache.org/maven2/org/jetbrains/kotlinx/kotlinx-coroutines-core-jvm/1.8.0/kotlinx-coroutines-core-jvm-1.8.0.pom) |
 | `org.jetbrains:annotations` | 13.0 | Apache-2.0. Transitiv im Build. [POM](https://repo.maven.apache.org/maven2/org/jetbrains/annotations/13.0/annotations-13.0.pom) |
 | `com.google.code.gson:gson` und `com.google.errorprone:error_prone_annotations` | 2.11.0 bzw. 2.27.0 | Apache-2.0. Transitiv im Build. [Gson-POM](https://repo.maven.apache.org/maven2/com/google/code/gson/gson/2.11.0/gson-2.11.0.pom), [Error-Prone-POM](https://repo.maven.apache.org/maven2/com/google/errorprone/error_prone_annotations/2.27.0/error_prone_annotations-2.27.0.pom) |
-| Eclipse Temurin 21 für Windows x64 | 21.0.13.1+2 für das portable Abbild vorgesehen | GPL-2.0 mit Classpath Exception und den Lizenzhinweisen des JDK-Anbieters. Die Runtime-Lizenztexte sind für `runtime/legal` vorgesehen. [OpenJDK GPLv2 mit Classpath Exception](https://openjdk.org/legal/gplv2+ce.html) |
+| Eclipse Temurin 21 für Windows x64 | 21.0.13.1+2 im Portable-ZIP | GPL-2.0 mit Classpath Exception für die entsprechend gekennzeichneten Teile. Die Lizenztexte der Java-Laufzeit liegen in `runtime/legal/`. [OpenJDK GPLv2 mit Classpath Exception](https://openjdk.org/legal/gplv2+ce.html) |
 
-Die Anwendungsdistribution enthält die Laufzeit-JARs, den [Apache-2.0-Lizenztext](LICENSE), die [MIT-Lizenz von SLF4J](licenses/slf4j-LICENSE.txt) und die Originalhinweise in `licenses/`. Die Test- und Build-Abhängigkeiten und das JDK sind ausschließlich Werkzeuge der Entwicklungs- und Laufzeitumgebung. Die Browseroberfläche enthält lokale Projektdateien und verwendet Systemschriften.
+Die Anwendungsdistribution enthält Laufzeit-JARs und Lizenzunterlagen. Das Portable-ZIP bringt zusätzlich die Java-Laufzeit mit. Die Browseroberfläche verwendet Systemschriften. Die separat bereitgestellte Produkt-PDF bettet Lato Regular und Bold 2.015 unter SIL OFL 1.1 ein. [Projektlizenz](LICENSE) · [SLF4J-Lizenz](licenses/slf4j-LICENSE.txt) · [Schriftenprüfung](docs/lizenzbericht-0.9.1.md#javascript-icons-grafiken-und-schriften)

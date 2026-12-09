@@ -4,20 +4,30 @@
 
 **Desktop-Leitstelle für APRS-Empfang**
 
-RUNLEVEL LABS Packet Monitor ist eine lokale APRS-Leitstelle für Windows 10 und 11. Die Live-Karte zeigt empfangene Stationen, Objekte und Items mit auswertbarer Position. Die [Produktdokumentation der Weihnachtsedition 2026](docs/RUNLEVEL-LABS-Packet-Monitor-0.9.1.pdf) erklärt die Bedienung und zeigt die aktuelle Oberfläche.
+RUNLEVEL LABS Packet Monitor ist eine lokale APRS-Leitstelle für Windows 10 und 11 auf x64. Die Live-Karte zeigt empfangene Stationen, Objekte und Items mit auswertbarer Position. Die Produktdokumentation der Weihnachtsedition 2026 erklärt den Portable-Start und zeigt den Info-Dialog von 0.9.1. [Produktdokumentation (PDF)](docs/RUNLEVEL-LABS-Packet-Monitor-0.9.1.pdf)
 
 ## Unter Windows starten
 
-1. Für die Entwicklungsversion **`start.bat`** im Projektordner doppelklicken. Der Start sucht ein vorhandenes JDK 21 und verwendet den mitgelieferten Gradle Wrapper.
+### Portable-Version
+
+Das fertige Archiv `RUNLEVEL-LABS-Packet-Monitor-0.9.1-Windows-x64-Portable.zip` liegt zusammen mit seiner SHA-256-Datei lokal unter `build/windows/portable/`. Der Start ist unter Windows 10 x64 geprüft. Windows 11 x64 ist ebenfalls Zielplattform. Der Starttest dort steht noch aus. [Paketdetails und Prüfergebnisse](docs/windows-packaging.md#portable-paket-091)
+
+Java ist im Paket enthalten. Das App-Fenster verwendet den installierten Microsoft Edge oder Google Chrome. Auf dem Rechner muss die Microsoft Visual C++ v14-Laufzeit für x64 vorhanden sein. [Visual C++ Redistributable bei Microsoft](https://learn.microsoft.com/en-us/cpp/windows/latest-supported-vc-redist#visual-c-v14-redistributable)
+
+1. Das ZIP vollständig in einen neuen, beschreibbaren Ordner entpacken und **`RUNLEVEL LABS Packet Monitor.exe`** doppelklicken.
 2. Sobald der lokale Monitor bereitsteht, öffnet Microsoft Edge oder Google Chrome ein maximiertes App-Fenster. Windows-Taskleiste und Fenstersteuerung bleiben sichtbar. Die Darstellungsoptionen werden im eigenen APRS-Browserprofil gespeichert.
 3. **Empfang einstellen** wählen und das eigene Rufzeichen für diese Sitzung eingeben. Für den empfohlenen regionalen Empfang Ort oder Postleitzahl und Radius wählen. Sobald das Rufzeichen gültig ist, **Verbinden** wählen.
 4. **Trennen** stoppt den Empfang samt automatischer Wiederverbindung. **Beenden** in der linken Navigation schließt nach Bestätigung das Programmfenster und beendet Empfang und Webserver. Auch das Schließen des Fensters über **X** beendet Empfang und Webserver.
 
-Für die Portable-Version 0.9.1 sind die [Paketierung und die Abnahme](docs/windows-packaging.md) vorbereitet. Der Build und die Prüfung des fertigen Pakets stehen aus.
+Beim ersten Start ist der APRS-Empfang getrennt. Empfangsfilter und Favoriten sind leer. Das Paket legt seine Einstellungen und das separate Browserprofil bei Bedarf in `data/` neben der EXE an. [Speicherorte und Datenverbindungen](docs/windows-packaging.md#speicherorte-und-datenverbindungen)
+
+### Aus dem Quellcode starten
+
+Für den Entwicklungsstart **`start.bat`** im Projektordner doppelklicken. Der Start sucht ein vorhandenes JDK 21 und verwendet den mitgelieferten Gradle Wrapper. Die Entwicklungsinstallation verwendet ihren eigenen Einstellungsordner unter `%LOCALAPPDATA%\Runlevel\APRS Desktop`.
 
 ### Rufzeichen und Empfangsfilter
 
-Beim Verbinden werden die Empfangseinstellungen pro Windows-Benutzer im [lokalen Einstellungsordner](docs/windows-packaging.md#speicherorte-und-datenverbindungen) gespeichert. Das eigene Rufzeichen bleibt im Arbeitsspeicher der laufenden Sitzung und wird nach jedem Programmstart neu eingegeben. Beim Start entfernt das Programm den früher gespeicherten Eintrag aus der Einstellungsdatei. Zum Ändern der Eingaben zuerst **Trennen** wählen.
+Beim Verbinden werden die Empfangseinstellungen im jeweiligen Einstellungsordner gespeichert. Das eigene Rufzeichen bleibt im Arbeitsspeicher der laufenden Sitzung und wird nach jedem Programmstart neu eingegeben. Beim Laden älterer Einstellungen entfernt das Programm einen eventuell gespeicherten Rufzeicheneintrag aus der jeweiligen Einstellungsdatei. Zum Ändern der Eingaben zuerst **Trennen** wählen. [Speicherorte](docs/windows-packaging.md#speicherorte-und-datenverbindungen)
 
 Für den Empfang können Funkamateure ihr Rufzeichen und Kurzwellenhörer (SWLs) ihr persönliches DE-Kennzeichen eingeben. Der Monitor akzeptiert drei bis sechs Buchstaben oder Ziffern mit optionaler numerischer SSID bis 15. Die SSID 0 wird im Login weggelassen. Der Server meldet die Receive-Only-Anmeldung als `unverified`. Das Programm bestätigt damit den Empfangslogin. [DARC zu DE-Kennzeichen](https://www.darc.de/funkbetrieb/kurzwellenhoerer-swl/) · [APRS-IS-Loginformat](https://www.aprs-is.net/Connecting.aspx)
 
@@ -69,7 +79,7 @@ Unter **Meldungen** stehen persönliche APRS-Texte an die aktuelle Kennung samt 
 - Der Empfänger verbindet sich über unverschlüsseltes TCP mit `euro.aprs2.net:14580`. Er verwendet ausschließlich eine Loginzeile mit `pass -1`. Rufzeichen und Filter sind Teil dieses Logins. Eigene APRS-Positionen und Nachrichten werden nie gesendet. [APRS-IS-Verbindungsdokumentation](https://www.aprs-is.net/Connecting.aspx)
 - Der erste Reconnect beginnt nach fünf Sekunden. Bei weiteren Abbrüchen verdoppelt sich das Grundintervall mit bis zu 20 Prozent zufälliger Streuung. Die tatsächliche Wartezeit beträgt höchstens 300 Sekunden. Eine mindestens 60 Sekunden bestehende bestätigte Verbindung setzt das Intervall zurück. **Trennen** stoppt laufende Verbindungsversuche und Wartezeiten.
 - Der Monitor aktualisiert sich etwa alle zwei Sekunden. Nach den Favoriten folgen die jüngsten Einträge.
-- Falls der Webserver `Address already in use` meldet, den Dienst auf Port 8080 beenden und erneut starten.
+- Wenn Port 8080 belegt ist, die laufende Anwendung schließen und erneut starten. Der Start aus dem Quellcode und der Portable-Start verwenden denselben Port.
 
 Unter **Empfangsdiagnose** sind TCP-Status, bestätigtes Receive-Only-Login und APRS-Rohdaten getrennt sichtbar. **Empfangene Bytes** zählen auch Begrüßung und Serverkommentare. **Empfangene APRS-Pakete** zählt Rohpakete vor dem Dekodieren. Beide Zähler gelten ab **Verbinden** und laufen bei automatischen Wiederverbindungsversuchen weiter. Die Diagnose unterscheidet den gesendeten Filter von einem ausdrücklich als aktiv gemeldeten Serverfilter.
 
@@ -87,7 +97,7 @@ Mit bereits gesetzter Java-Umgebung stehen diese Gradle-Befehle zur Verfügung.
 .\gradlew.bat -q dependencyInventory
 ```
 
-`build` führt die Tests aus und erzeugt die Distributionsarchive in `build\distributions`. `installDist` legt eine Entwicklungsdistribution mit Startskripten im Unterordner `bin` unter `build\install` ab. Zum Start aus dem Projektordner siehe [Unter Windows starten](#unter-windows-starten).
+`build` führt die Tests aus und erzeugt die Gradle-Distributionsarchive in `build\distributions`. `installDist` legt eine Entwicklungsdistribution mit Startskripten im Unterordner `bin` unter `build\install` ab. [Start aus dem Quellcode](#aus-dem-quellcode-starten)
 
 Die JUnit-Berichte liegen im Projekt und im Modul `aprs-decoder` jeweils unter `build\reports\tests\test\index.html`. Die Tests verwenden APRS-Beispielpakete aus dem Testcode und einen simulierten TCP-Server auf Loopback. Geprüft werden unter anderem die Dekodierung, Sonderfälle ohne Messwerte, parallele Stationszugriffe, Radiusfilter und Einstellungen, Receive-Only und Wiederverbindung. [Decoder-Tests](aprs-decoder/src/test/kotlin/runlevel/aprs/decoder/)
 
@@ -104,7 +114,7 @@ java -version
 javac -version
 ```
 
-Für automatisierte Starts kann das Programm mit `--no-browser` ausgeführt werden. Das Windows-Paket kann denselben JVM-Einstiegspunkt verwenden. [Vorbereitung des Windows-Pakets](docs/windows-packaging.md)
+Der Portable-Launcher verwendet denselben JVM-Einstiegspunkt und akzeptiert für automatisierte Prüfungen `--no-browser`. Das Portable-ZIP entsteht über `packaging/windows/build-portable.ps1`. [Windows-Paket bauen](docs/windows-packaging.md#paket-aus-dem-quellcode-bauen)
 
 ## Projektstruktur
 

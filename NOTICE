@@ -29,9 +29,13 @@ The default map displays OpenStreetMap data © OpenStreetMap contributors
 under ODbL 1.0. See https://www.openstreetmap.org/copyright and the attribution
 on the map. The public tile service has a separate usage policy.
 
-The historical project concept PDF embeds Lato and DejaVu Sans Mono subsets.
-Their licenses are provided in licenses/lato-OFL.txt and
-licenses/dejavu-LICENSE.txt.
+The 0.9.1 product PDF embeds Lato Regular and Bold 2.015.
+Copyright (c) 2011-2015 by tyPoland Lukasz Dziedzic, with Reserved Font Name
+"Lato". See licenses/lato-OFL.txt for the SIL Open Font License 1.1.
+
+The historical project concept PDF used Lato and DejaVu Sans Mono subsets.
+The DejaVu font project provides its license and upstream notices at
+https://dejavu-fonts.github.io/License.html.
 
 APRS is a U.S. registered trademark of Tucson Amateur Packet Radio
 Corporation (registration 2,058,846). Trademark rights are separate

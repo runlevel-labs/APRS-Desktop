@@ -1,6 +1,6 @@
 # Fremdlizenzinventar für RUNLEVEL LABS Packet Monitor 0.9.1
 
-Stand 4. Dezember 2026. Hinweise zum Prüfstand und offene Weitergabebedingungen stehen im [Lizenzbericht](docs/lizenzbericht-0.9.1.md). Der eigene Projektcode einschließlich `aprs-decoder` verwendet [Apache-2.0](LICENSE). Die [NOTICE](NOTICE) und die unten verlinkten Originaldateien gehören zu den jeweiligen Lieferbestandteilen.
+Lizenzprüfung vom 4. Dezember 2026, Abgleich mit dem fertigen Portable-ZIP und der Produkt-PDF am 9. Dezember 2026. Der eigene Projektcode einschließlich `aprs-decoder` verwendet Apache-2.0. Der Lizenzbericht dokumentiert die geprüften Artefakte und offenen Freigabepunkte. [Lizenzbericht](docs/lizenzbericht-0.9.1.md) · [Apache-2.0](LICENSE) · [NOTICE](NOTICE)
 
 ## Mitgelieferte Originalhinweise und Fremddaten
 
@@ -14,11 +14,13 @@ Stand 4. Dezember 2026. Hinweise zum Prüfstand und offene Weitergabebedingungen
 | SLF4J API und JDK14-Binding | 2.0.20 | MIT. Der vollständige Originaltext ist in beiden JARs gleich. [Lizenztext](licenses/slf4j-LICENSE.txt) |
 | Leaflet JavaScript, CSS und fünf PNGs | 1.9.4 | BSD-2-Clause. Der JavaScript-Datei wurde der Verweis auf die ausgelassene Debug-Source-Map entnommen. [Original-Lizenz](src/main/resources/web/vendor/leaflet/LICENSE) · [Paketmetadaten und Tarball-Integrität](https://registry.npmjs.org/leaflet/1.9.4) |
 | Bearbeitetes GeoNames-Ortsverzeichnis | 01.12.2026 | CC BY 4.0. [Attribution, Importänderungen und Prüfsummen](licenses/geonames-NOTICE.md) |
-| Lato Regular und Bold in der Produktdokumentation 0.9.1 | Eingebettete Schrift-Teilmengen | SIL OFL 1.1 mit Reserved Font Name Lato. [Original-Lizenz](licenses/lato-OFL.txt) |
+| Lato Regular und Bold 2.015 | Eingebettete TrueType-Teilmengen in der separaten Produkt-PDF 0.9.1 | SIL OFL 1.1. Die eingebetteten Namensfelder nennen © 2011–2015 tyPoland/Łukasz Dziedzic und den Reserved Font Name „Lato“. [OFL-Originaltext](licenses/lato-OFL.txt) · [Upstream-Metadaten](https://github.com/google/fonts/blob/main/ofl/lato/METADATA.pb) |
 | OpenStreetMap | Laufender Datenstand, historische Kartenbilder | ODbL 1.0. Der Kartenservice hat eigene Nutzungsbedingungen. [Copyright und Datenlizenz](https://www.openstreetmap.org/copyright) · [Tile Usage Policy](https://operations.osmfoundation.org/policies/tiles/) |
 | APRS-IS | Live-Feed | Technische Betriebsbedingungen des Anbieters. Empfangsinhalte fallen nicht unter die Projektlizenz. [APRS-IS](https://www.aprs-is.net/Connecting.aspx) · [Tier 2](https://aprs2.net/) |
 
-Für ein Binary den vollständigen Apache-Lizenztext, `NOTICE`, das vorliegende Inventar und die zugehörigen Originaltexte mitliefern. Der bestehende Windows-Paketierungsentwurf kopiert die Leaflet-Lizenz nach `licenses/leaflet-LICENSE.txt`. Das später freigegebene Temurin-Abbild trägt eigene Texte unter `runtime/legal/`. Die Original-Lizenztexte in den Fremd-JARs bleiben erhalten.
+Das geprüfte Portable-ZIP enthält den Apache-Lizenztext und die zum Build gehörenden Fassungen von `NOTICE`, Inventar und Lizenzübersicht. Die Leaflet-Lizenz liegt unter `licenses/leaflet-LICENSE.txt`, die Originalhinweise der Java-Laufzeit stehen in `runtime/legal/`. Die Original-Lizenztexte sind in den Fremd-JARs enthalten. [ZIP-Prüfstand](docs/windows-packaging.md#portable-paket-091)
+
+Die portable Browseroberfläche verwendet die auf dem Rechner verfügbaren Systemschriften. Die Dateiprüfung des ZIPs, seiner JARs und der Java-Module ergab keine Schriftdateien. Die Produkt-PDF wird separat bereitgestellt. Der im historischen `NOTICE` genannte DejaVu Sans Mono betrifft den früheren Konzept-PDF-Entwurf. Für dessen gesonderte Weitergabe sind die zugehörigen DejaVu-Hinweise maßgeblich. [Schriftenprüfung](docs/lizenzbericht-0.9.1.md#javascript-icons-grafiken-und-schriften) · [DejaVu-Projektlizenz](https://dejavu-fonts.github.io/License.html)
 
 ## Aufgelöster Gradle-Graph
 
@@ -273,9 +275,9 @@ Die folgende Liste stammt aus den kompilierten NPM-Sidecars der beiden untersuch
 
 Beim lokalen Testwerkzeug fehlt der vollständige Lizenztext zu `proxy-agent-negotiate@1.1.0` im Playwright-Sidecar. Das Paketmanifest nennt MIT. Vor einer eigenständigen Weitergabe dieses Testwerkzeugs den ursprünglichen Copyright- und Lizenztext ermitteln und ergänzen. Das APRS-Paket enthält dieses Tool nicht. [NPM-Metadaten](https://registry.npmjs.org/proxy-agent-negotiate/1.1.0)
 
-## Windows-Referenz und Java-Bestandteile
+## Windows-Portable-Paket und Java-Bestandteile
 
-Vorgesehen ist Eclipse Temurin 21.0.13.1+2 x64 für Windows. Die Versionen unten stammen aus dem Lizenzverzeichnis des internen 0.9.0-Referenzpakets. Komponentendateien ohne separate Angabe werden durch die Temurin-Version identifiziert. Die Originaltexte in `runtime/legal/` sind für den späteren Lieferumfang maßgeblich. Der native Windows-Launcher der Referenz entstammt der Temurin-`jpackage`-Vorlage unter GPL-2.0-only mit Classpath Exception für die nachweislich so gekennzeichneten Teile. [Temurin-Release](https://github.com/adoptium/temurin21-binaries/releases/tag/jdk-21.0.13.1%2B2) · [Runtime-Quellnachweis](packaging/windows/TEMURIN-RUNTIME.md) · [OpenJDK](https://openjdk.org/legal/)
+Das Portable-ZIP enthält Eclipse Temurin 21.0.13.1+2 x64 für Windows. Die 225 Originaldateien unter `runtime/legal/` stimmen bytegenau mit der dokumentierten Referenz überein. Komponentendateien ohne separate Versionsangabe werden durch die Temurin-Version identifiziert. Der native Launcher stammt aus der Temurin-`jpackage`-Vorlage. Für die entsprechend gekennzeichneten Teile gilt GPL-2.0-only mit Classpath Exception. [Temurin-Release](https://github.com/adoptium/temurin21-binaries/releases/tag/jdk-21.0.13.1%2B2) · [Runtime-Quellnachweis](packaging/windows/TEMURIN-RUNTIME.md) · [OpenJDK](https://openjdk.org/legal/)
 
 | Herstellerdatei | Bestandteil und Version | Eigene Lizenz bzw. Anbieterhinweis |
 | --- | --- | --- |
@@ -316,7 +318,7 @@ Vorgesehen ist Eclipse Temurin 21.0.13.1+2 x64 für Windows. Die Versionen unten
 
 Alle folgenden Dateinamen bezeichnen Pfade unter `runtime/bin/`. Windows SDK und Microsoft Visual Studio haben eigene Weitergabebedingungen. Der [Lizenzbericht](docs/lizenzbericht-0.9.1.md#windows-launcher-und-java-runtime) dokumentiert die fehlenden Nachweise. [Microsoft REDIST](https://learn.microsoft.com/en-us/visualstudio/releases/2022/redistribution) · [Universal CRT](https://learn.microsoft.com/en-us/cpp/windows/universal-crt-deployment)
 
-Die Tabelle beschreibt den **historischen Referenzinhalt**. Der vorbereitete Windows-Paketierungsschritt entfernt alle hier aufgeführten Dateien aus dem künftigen App-Image. Für die drei nachweislich benötigten MSVC-Bibliotheken ist die zentral installierte Microsoft Visual C++ v14-Laufzeit für x64 vorgesehen. Nutzer beziehen sie bei Bedarf direkt bei Microsoft. [Offizieller VC++-Download](https://learn.microsoft.com/en-us/cpp/windows/latest-supported-vc-redist)
+Die Tabelle beschreibt den **historischen Referenzinhalt**. Der Abgleich des fertigen 0.9.1-ZIPs bestätigte, dass sämtliche aufgeführten App-local-Dateien aus der Paketierung ausgeschlossen sind. Die drei benötigten MSVC-Bibliotheken stammen aus der systemweit installierten Visual C++ v14-Laufzeit für x64. Nutzer beziehen sie bei Bedarf direkt bei Microsoft. [Offizieller VC++-Download](https://learn.microsoft.com/en-us/cpp/windows/latest-supported-vc-redist)
 
 | Datei | Version | Gruppe |
 | --- | --- | --- |

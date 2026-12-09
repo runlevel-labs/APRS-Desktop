@@ -50,7 +50,7 @@ node src/test/browser/messages-smoke.cjs
 
 `PLAYWRIGHT_MODULE` und `APRS_CHROME` können in der Testumgebung auf eine vorhandene Playwright-Installation und Chrome zeigen. Sie werden für den normalen Start nicht benötigt.
 
-Der Desktop-Test prüft die Navigation per Maus und Tastatur, die gespeicherte Sprache und Schriftgröße, einblendbare Rufzeichen, Entfernungen und die Beenden-Bestätigung. Er prüft mehrere Fenstergrößen und echte Chrome-Zoomstufen.
+Der Desktop-Test prüft die Navigation per Maus und Tastatur, die gespeicherte Sprache und Schriftgröße, einblendbare Rufzeichen, Entfernungen, die Signatur im Info-Dialog und die Beenden-Bestätigung. Er prüft mehrere Fenstergrößen und echte Chrome-Zoomstufen.
 
 Die Stationsdetail- und Wettertests prüfen die Auswahl per Karte und Liste, das Beibehalten der Auswahl beim Ansichtswechsel und die Darstellung mit und ohne empfangenen Wetterbericht. Die Detailansicht wird in drei Fenstergrößen und mit allen drei Schriftstufen geprüft.
 
