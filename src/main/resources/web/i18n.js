@@ -31,9 +31,13 @@ export function applyLanguage(language) {
     clock = new Intl.DateTimeFormat(locale, { timeStyle: "medium" });
     timestamp = new Intl.DateTimeFormat(locale, { dateStyle: "short", timeStyle: "medium" });
     document.documentElement.lang = language;
-    for (const element of document.querySelectorAll("[data-i18n]")) element.textContent = t(element.dataset.i18n);
+    translate(document);
+}
+
+export function translate(root) {
+    for (const element of root.querySelectorAll("[data-i18n]")) element.textContent = t(element.dataset.i18n);
     for (const [attribute, data] of [["aria-label", "label"], ["title", "title"], ["placeholder", "placeholder"]]) {
-        for (const element of document.querySelectorAll(`[data-${data}]`)) element.setAttribute(attribute, t(element.dataset[data]));
+        for (const element of root.querySelectorAll(`[data-${data}]`)) element.setAttribute(attribute, t(element.dataset[data]));
     }
 }
 

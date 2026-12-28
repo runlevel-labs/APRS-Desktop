@@ -2,8 +2,13 @@ package runlevel.aprs
 
 internal enum class AprsLoginState { NOT_SENT, SENT, RECEIVE_ONLY, REJECTED }
 internal enum class AprsFilterState { NOT_SENT, DEFAULT, REQUESTED, CONFIRMED, REJECTED }
+internal enum class AprsFailure { DNS, CONNECT, LOGIN_TIMEOUT, READ_TIMEOUT, LOGIN, INTERRUPTED }
+
+internal data class AprsConnectionError(val endpoint: String, val cause: AprsFailure)
 
 internal data class AprsDiagnostics(
+    val target: AprsTarget? = null,
+    val lastError: AprsConnectionError? = null,
     val tcpConnected: Boolean = false,
     val remoteEndpoint: String? = null,
     val serverName: String? = null,

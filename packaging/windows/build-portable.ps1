@@ -1,6 +1,7 @@
-﻿param(
+param(
     [Parameter(Mandatory = $true)] [string] $RuntimeSourceArchive,
-    [switch] $Offline
+    [switch] $Offline,
+    [ValidateRange(1, 999)] [int] $ReleaseCandidate
 )
 
 $ErrorActionPreference = 'Stop'
@@ -53,19 +54,29 @@ try {
     $unexpectedInput = Get-ChildItem -LiteralPath $appInput -Force | Where-Object { $_.PSIsContainer -or $_.Extension -ne '.jar' }
     if ($unexpectedInput) { throw ('jpackage-Eingabe enthaelt Dateien ausserhalb des JAR-Klassenpfads: ' + ($unexpectedInput.Name -join ', ')) }
     $jar = Get-ChildItem -LiteralPath $appInput -Filter 'runlevel-aprs-desktop-*.jar' | Select-Object -First 1
-    if ($jar.Name -notmatch '^runlevel-aprs-desktop-([0-9]+\.[0-9]+\.[0-9]+)\.jar$') {
+    if ($jar.Name -notmatch '^runlevel-aprs-desktop-(([0-9]+\.[0-9]+\.[0-9]+)(-RC[1-9][0-9]{0,2})?)\.jar$') {
         throw 'Die Versionsnummer konnte nicht aus der Anwendungs-JAR gelesen werden.'
     }
     $version = $Matches[1]
+    $windowsVersion = $Matches[2]
+    $candidate = $Matches[3]
+    if ($PSBoundParameters.ContainsKey('ReleaseCandidate')) {
+        if ($candidate -cne "-RC$ReleaseCandidate") {
+            throw 'ReleaseCandidate does not match gradle/version.properties.'
+        }
+        $candidate = "-RC$ReleaseCandidate"
+    }
+    $packageVersion = "$windowsVersion$candidate"
     # Only the app's public assets may accompany its compiled code in the portable distribution.
     $releaseResources = @(
-        'geo/places.tsv.gz'
-        'web/app.js', 'web/desktop-controls.js', 'web/i18n.js', 'web/index.html'
-        'web/map-preferences.js', 'web/map-view.js', 'web/messages-view.js', 'web/navigation.svg'
-        'web/place-search.js', 'web/station-details.js', 'web/station-format.js', 'web/station-sidebar.js', 'web/style.css'
+        'geo/places.tsv.gz', 'version.properties'
+        'web/app.js', 'web/desktop-controls.js', 'web/tool-windows.js', 'web/i18n.js', 'web/index.html'
+        'web/map-preferences.js', 'web/map-view.js', 'web/messages-view.js', 'web/navigation.svg', 'web/own-station.js'
+        'web/place-search.js', 'web/sonde-charts.js', 'web/sonde-map.js', 'web/sondes-view.js'
+        'web/station-details.js', 'web/station-format.js', 'web/station-sidebar.js', 'web/style.css'
         'web/branding/runlevel-labs-logo.png', 'web/locales/de.js', 'web/locales/en.js'
-        'web/symbols/aircraft.svg', 'web/symbols/boat.svg', 'web/symbols/digipeater.svg', 'web/symbols/item.svg'
-        'web/symbols/object.svg', 'web/symbols/station.svg', 'web/symbols/vehicle.svg', 'web/symbols/weather.svg'
+        'web/symbols/aircraft.svg', 'web/symbols/boat.svg', 'web/symbols/computer.svg', 'web/symbols/digipeater.svg', 'web/symbols/item.svg'
+        'web/symbols/object.svg', 'web/symbols/portable.svg', 'web/symbols/station.svg', 'web/symbols/vehicle.svg', 'web/symbols/weather.svg'
         'web/vendor/leaflet/LICENSE', 'web/vendor/leaflet/leaflet.css', 'web/vendor/leaflet/leaflet.js'
         'web/vendor/leaflet/images/layers-2x.png', 'web/vendor/leaflet/images/layers.png'
         'web/vendor/leaflet/images/marker-icon-2x.png', 'web/vendor/leaflet/images/marker-icon.png', 'web/vendor/leaflet/images/marker-shadow.png'
@@ -76,10 +87,10 @@ try {
     $dest = Join-Path $project 'build/windows/image'
     $portable = (New-Item -ItemType Directory -Force -Path (Join-Path $project 'build/windows/portable')).FullName
     & (Join-Path $jdk 'bin/jpackage.exe') --type app-image --name $appName `
-        --vendor 'RUNLEVEL LABS' --description 'Desktop-Leitstelle für APRS-Empfang' `
-        --copyright '© 2026 Runlevel Labs · DH9RAM · Apache-2.0' `
+        --vendor 'RUNLEVEL LABS' --description "Desktop-Leitstelle für APRS-IS $packageVersion" `
+        --copyright '© 2026 RUNLEVEL LABS · DH9RAM · Application Apache-2.0 · OpenJDK launcher see runtime/legal' `
         --icon (Join-Path $PSScriptRoot 'runlevel-labs.ico') `
-        --input $appInput --dest $dest --app-version $version `
+        --input $appInput --dest $dest --app-version $windowsVersion `
         --main-jar $jar.Name --main-class 'runlevel.aprs.MainKt' `
         --java-options '-Drunlevel.aprs.portableDataDir=$BINDIR/data'
     if ($LASTEXITCODE -ne 0) { throw "jpackage fehlgeschlagen (Exitcode $LASTEXITCODE)." }
@@ -95,7 +106,8 @@ try {
     $notices = Join-Path $staging 'notices'
     Get-ChildItem -LiteralPath $notices | Copy-Item -Destination $image -Recurse
     Copy-Item -LiteralPath (Join-Path $PSScriptRoot 'README.txt') -Destination $image
-    $zipName = ($appName -replace ' ', '-') + "-$version-Windows-x64-Portable.zip"
+    # Numeric Windows version, full candidate identifier in the archive name.
+    $zipName = ($appName -replace ' ', '-') + "-$packageVersion-Public-Windows-x64-Portable.zip"
     $zip = Join-Path $portable $zipName
     $pendingZip = Join-Path $dest "$zipName.pending"
     try {

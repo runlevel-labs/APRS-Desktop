@@ -32,6 +32,7 @@ export class StationDetails {
         this.empty.hidden = Boolean(station);
         this.body.hidden = !station;
         this.identity.hidden = !station;
+        const recipient = station && address(station);
         this.weatherSection.hidden = !station?.weather;
         if (!station) return;
 
@@ -46,7 +47,7 @@ export class StationDetails {
             ? `${station.symbol} · ${t("symbolTable")} ${station.symbolTable}${station.overlay ? ` · Overlay ${station.overlay}` : ""}`
             : "–";
         const information = [
-            [t("callsign"), address(station) || "–"],
+            [t("callsign"), recipient || "–"],
             [t("stationType"), kind === "station" ? stationKind(station) : t("stationType." + kind)],
             [t(station.retainedPosition ? "retainedPosition" : "stationCoordinates"), location],
             [t("distance"), unit(distance, " km")],

@@ -3,7 +3,7 @@ import { t } from "./i18n.js";
 const preferenceKey = "aprs-desktop.display";
 
 export class DesktopControls {
-    constructor({ onLanguage, onMarkerLabels, onNavigate }) {
+    constructor({ onLanguage, onFont, onMarkerLabels, onNavigate }) {
         this.buttons = [...document.querySelectorAll("[data-view]")];
         this.nav = document.getElementById("navigation-toggle");
         this.language = document.getElementById("ui-language");
@@ -18,7 +18,7 @@ export class DesktopControls {
             // The controls remain usable for the current page when browser storage is unavailable.
         }
         this.language.value = saved?.language === "en" ? "en" : "de";
-        this.font.value = ["large", "largest"].includes(saved?.font) ? saved.font : "normal";
+        this.font.value = ["small", "large", "largest"].includes(saved?.font) ? saved.font : "normal";
         this.labels.checked = saved?.labels === true;
         this.collapsed = saved?.collapsed === true;
         this.applyFont();
@@ -35,6 +35,7 @@ export class DesktopControls {
         });
         this.font.addEventListener("change", () => {
             this.applyFont();
+            onFont();
             this.save();
         });
         this.labels.addEventListener("change", () => {

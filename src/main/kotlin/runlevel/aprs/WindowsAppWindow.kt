@@ -15,7 +15,6 @@ internal class WindowsAppWindow private constructor(private val browser: Process
         if (!browser.isAlive) return
 
         // Let Chromium save the isolated profile before falling back to process termination.
-        val powershell = Path.of(System.getenv("SystemRoot"), "System32/WindowsPowerShell/v1.0/powershell.exe")
         try {
             val closeWindow = ProcessBuilder(
                 powershell.toString(), "-NoProfile", "-NonInteractive", "-Command",
@@ -35,6 +34,35 @@ internal class WindowsAppWindow private constructor(private val browser: Process
     }
 
     companion object {
+        private val powershell get() = Path.of(System.getenv("SystemRoot"), "System32/WindowsPowerShell/v1.0/powershell.exe")
+
+        // Chromium applies --start-maximized to every popup. Maximize only the
+        // main window of our dedicated profile via the Windows accessibility API.
+        private fun maximizeMainWindow(browser: Process) {
+            val command = $$"""
+                Add-Type -AssemblyName UIAutomationClient
+                $p = Get-Process -Id $${browser.pid()} -ErrorAction Stop
+                for ($i = 0; $i -lt 30 -and !$p.HasExited; $i++) {
+                    $p.Refresh()
+                    if ($p.MainWindowTitle.StartsWith('$$APP_NAME')) {
+                        $element = [System.Windows.Automation.AutomationElement]::FromHandle($p.MainWindowHandle)
+                        $pattern = $element.GetCurrentPattern([System.Windows.Automation.WindowPattern]::Pattern)
+                        $pattern.SetWindowVisualState('Maximized')
+                        break
+                    }
+                    Start-Sleep -Milliseconds 100
+                }
+            """.trimIndent()
+            try {
+                ProcessBuilder(powershell.toString(), "-NoProfile", "-NonInteractive", "-WindowStyle", "Hidden", "-Command", command)
+                    .redirectOutput(ProcessBuilder.Redirect.DISCARD)
+                    .redirectError(ProcessBuilder.Redirect.DISCARD)
+                    .start()
+            } catch (_: IOException) {
+                // A restricted Windows installation can still maximize the app manually.
+            }
+        }
+
         fun open(uri: URI, allowHandoff: Boolean = false): WindowsAppWindow? {
             val definitions = listOf(
                 Triple("Edge", "Microsoft/Edge/Application", "msedge.exe"),
@@ -49,7 +77,7 @@ internal class WindowsAppWindow private constructor(private val browser: Process
                     .firstOrNull(Files::isRegularFile) ?: continue
                 val process = try {
                     ProcessBuilder(
-                        binary.toString(), "--app=$uri", "--start-maximized",
+                        binary.toString(), "--app=$uri",
                         "--user-agent=RunlevelAPRSDesktop/$APP_CLIENT_VERSION (+https://www.runlevel-labs.com/)",
                         "--user-data-dir=${profileRoot.resolve(name)}", "--disable-background-mode",
                         "--no-first-run", "--no-default-browser-check",
@@ -60,6 +88,7 @@ internal class WindowsAppWindow private constructor(private val browser: Process
                     continue
                 }
                 if (!process.waitFor(1, TimeUnit.SECONDS) || (allowHandoff && process.exitValue() == 0)) {
+                    if (process.isAlive) maximizeMainWindow(process)
                     return WindowsAppWindow(process)
                 }
             }

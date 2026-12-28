@@ -1,0 +1,3522 @@
+{
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.6",
+  "version": 1,
+  "metadata": {
+    "component": {
+      "bom-ref": "app",
+      "type": "application",
+      "name": "RUNLEVEL LABS Packet Monitor Public",
+      "description": "Public 1.0.0, Windows x64, APRS-IS receive only. Component hash refers to the application JAR.",
+      "version": "1.0.0",
+      "licenses": [
+        {
+          "expression": "Apache-2.0"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "f9f60937ef3dc24590d16133b070befc82ce801ec4cf053e8c1e050a0739766f"
+        }
+      ]
+    },
+    "properties": [
+      {
+        "name": "runlevel:phase",
+        "value": "Public 1.0.0 Windows x64 portable"
+      },
+      {
+        "name": "runlevel:portableSHA256",
+        "value": "9d878a315f001b51cf2d08a08abeefc30778d62ab4c858d1d715c37faec9b9ab"
+      },
+      {
+        "name": "runlevel:temurinSBOMSHA256",
+        "value": "1cd82776e9c688b28e9b5a212935907d1f018114e793d3a42efb2ad5a41d3c19"
+      }
+    ],
+    "timestamp": "2026-12-28T14:57:19Z"
+  },
+  "components": [
+    {
+      "bom-ref": "decoder",
+      "type": "library",
+      "name": "aprs-decoder",
+      "version": "1.0.0",
+      "licenses": [
+        {
+          "expression": "Apache-2.0"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "a084551fa414a2754a8ca25b0c1385445234ea677246b27374a8e4e68f36adc6"
+        }
+      ]
+    },
+    {
+      "bom-ref": "com.typesafe:config:1.4.10",
+      "type": "library",
+      "name": "config",
+      "group": "com.typesafe",
+      "purl": "pkg:maven/com.typesafe/config@1.4.10",
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://repo.maven.apache.org/maven2/com/typesafe/config/1.4.10/config-1.4.10.pom"
+        }
+      ],
+      "properties": [
+        {
+          "name": "runlevel:artifact",
+          "value": "jar"
+        }
+      ],
+      "version": "1.4.10",
+      "licenses": [
+        {
+          "expression": "Apache-2.0"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "be03af55c9cba835e8afaf6eb0a39ba71ed3208d54b3919fb0bc95ce0bde0002"
+        }
+      ]
+    },
+    {
+      "bom-ref": "io.ktor:ktor-events-jvm:3.6.2",
+      "type": "library",
+      "name": "ktor-events-jvm",
+      "group": "io.ktor",
+      "purl": "pkg:maven/io.ktor/ktor-events-jvm@3.6.2",
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://repo.maven.apache.org/maven2/io/ktor/ktor-events-jvm/3.6.2/ktor-events-jvm-3.6.2.pom"
+        }
+      ],
+      "properties": [
+        {
+          "name": "runlevel:artifact",
+          "value": "jar"
+        }
+      ],
+      "version": "3.6.2",
+      "licenses": [
+        {
+          "expression": "Apache-2.0"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "ab538dc1d775579098bba4616e9d13d131af582dd50d3fbcaa011ab4bc4d6815"
+        }
+      ]
+    },
+    {
+      "bom-ref": "io.ktor:ktor-events:3.6.2",
+      "type": "library",
+      "name": "ktor-events",
+      "group": "io.ktor",
+      "purl": "pkg:maven/io.ktor/ktor-events@3.6.2",
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://repo.maven.apache.org/maven2/io/ktor/ktor-events/3.6.2/ktor-events-3.6.2.pom"
+        }
+      ],
+      "properties": [
+        {
+          "name": "runlevel:artifact",
+          "value": "metadata"
+        }
+      ],
+      "version": "3.6.2",
+      "licenses": [
+        {
+          "expression": "Apache-2.0"
+        }
+      ]
+    },
+    {
+      "bom-ref": "io.ktor:ktor-http-cio-jvm:3.6.2",
+      "type": "library",
+      "name": "ktor-http-cio-jvm",
+      "group": "io.ktor",
+      "purl": "pkg:maven/io.ktor/ktor-http-cio-jvm@3.6.2",
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://repo.maven.apache.org/maven2/io/ktor/ktor-http-cio-jvm/3.6.2/ktor-http-cio-jvm-3.6.2.pom"
+        }
+      ],
+      "properties": [
+        {
+          "name": "runlevel:artifact",
+          "value": "jar"
+        }
+      ],
+      "version": "3.6.2",
+      "licenses": [
+        {
+          "expression": "Apache-2.0"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "ae0e277aabdd8457339b174228b8a2ee6600fce0331929ee490da21a3a81cd5a"
+        }
+      ]
+    },
+    {
+      "bom-ref": "io.ktor:ktor-http-cio:3.6.2",
+      "type": "library",
+      "name": "ktor-http-cio",
+      "group": "io.ktor",
+      "purl": "pkg:maven/io.ktor/ktor-http-cio@3.6.2",
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://repo.maven.apache.org/maven2/io/ktor/ktor-http-cio/3.6.2/ktor-http-cio-3.6.2.pom"
+        }
+      ],
+      "properties": [
+        {
+          "name": "runlevel:artifact",
+          "value": "metadata"
+        }
+      ],
+      "version": "3.6.2",
+      "licenses": [
+        {
+          "expression": "Apache-2.0"
+        }
+      ]
+    },
+    {
+      "bom-ref": "io.ktor:ktor-http-jvm:3.6.2",
+      "type": "library",
+      "name": "ktor-http-jvm",
+      "group": "io.ktor",
+      "purl": "pkg:maven/io.ktor/ktor-http-jvm@3.6.2",
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://repo.maven.apache.org/maven2/io/ktor/ktor-http-jvm/3.6.2/ktor-http-jvm-3.6.2.pom"
+        }
+      ],
+      "properties": [
+        {
+          "name": "runlevel:artifact",
+          "value": "jar"
+        }
+      ],
+      "version": "3.6.2",
+      "licenses": [
+        {
+          "expression": "Apache-2.0"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "aa2b6bc999db1621e6ecd1eb3a3c6c0318e7c3e559df7e97d64ac80f9a29f9b0"
+        }
+      ]
+    },
+    {
+      "bom-ref": "io.ktor:ktor-http:3.6.2",
+      "type": "library",
+      "name": "ktor-http",
+      "group": "io.ktor",
+      "purl": "pkg:maven/io.ktor/ktor-http@3.6.2",
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://repo.maven.apache.org/maven2/io/ktor/ktor-http/3.6.2/ktor-http-3.6.2.pom"
+        }
+      ],
+      "properties": [
+        {
+          "name": "runlevel:artifact",
+          "value": "metadata"
+        }
+      ],
+      "version": "3.6.2",
+      "licenses": [
+        {
+          "expression": "Apache-2.0"
+        }
+      ]
+    },
+    {
+      "bom-ref": "io.ktor:ktor-io-jvm:3.6.2",
+      "type": "library",
+      "name": "ktor-io-jvm",
+      "group": "io.ktor",
+      "purl": "pkg:maven/io.ktor/ktor-io-jvm@3.6.2",
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://repo.maven.apache.org/maven2/io/ktor/ktor-io-jvm/3.6.2/ktor-io-jvm-3.6.2.pom"
+        }
+      ],
+      "properties": [
+        {
+          "name": "runlevel:artifact",
+          "value": "jar"
+        }
+      ],
+      "version": "3.6.2",
+      "licenses": [
+        {
+          "expression": "Apache-2.0"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "041be33ed29abe6fda729a79c1de580d78263df4d5b8d0f8b8695191679f289e"
+        }
+      ]
+    },
+    {
+      "bom-ref": "io.ktor:ktor-io:3.6.2",
+      "type": "library",
+      "name": "ktor-io",
+      "group": "io.ktor",
+      "purl": "pkg:maven/io.ktor/ktor-io@3.6.2",
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://repo.maven.apache.org/maven2/io/ktor/ktor-io/3.6.2/ktor-io-3.6.2.pom"
+        }
+      ],
+      "properties": [
+        {
+          "name": "runlevel:artifact",
+          "value": "metadata"
+        }
+      ],
+      "version": "3.6.2",
+      "licenses": [
+        {
+          "expression": "Apache-2.0"
+        }
+      ]
+    },
+    {
+      "bom-ref": "io.ktor:ktor-network-jvm:3.6.2",
+      "type": "library",
+      "name": "ktor-network-jvm",
+      "group": "io.ktor",
+      "purl": "pkg:maven/io.ktor/ktor-network-jvm@3.6.2",
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://repo.maven.apache.org/maven2/io/ktor/ktor-network-jvm/3.6.2/ktor-network-jvm-3.6.2.pom"
+        }
+      ],
+      "properties": [
+        {
+          "name": "runlevel:artifact",
+          "value": "jar"
+        }
+      ],
+      "version": "3.6.2",
+      "licenses": [
+        {
+          "expression": "Apache-2.0"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "9a76e41ed3d1c239cb75d3f7e3fb8e7820c022e5123aedea6a53a67c7b843b7e"
+        }
+      ]
+    },
+    {
+      "bom-ref": "io.ktor:ktor-network:3.6.2",
+      "type": "library",
+      "name": "ktor-network",
+      "group": "io.ktor",
+      "purl": "pkg:maven/io.ktor/ktor-network@3.6.2",
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://repo.maven.apache.org/maven2/io/ktor/ktor-network/3.6.2/ktor-network-3.6.2.pom"
+        }
+      ],
+      "properties": [
+        {
+          "name": "runlevel:artifact",
+          "value": "metadata"
+        }
+      ],
+      "version": "3.6.2",
+      "licenses": [
+        {
+          "expression": "Apache-2.0"
+        }
+      ]
+    },
+    {
+      "bom-ref": "io.ktor:ktor-serialization-jvm:3.6.2",
+      "type": "library",
+      "name": "ktor-serialization-jvm",
+      "group": "io.ktor",
+      "purl": "pkg:maven/io.ktor/ktor-serialization-jvm@3.6.2",
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://repo.maven.apache.org/maven2/io/ktor/ktor-serialization-jvm/3.6.2/ktor-serialization-jvm-3.6.2.pom"
+        }
+      ],
+      "properties": [
+        {
+          "name": "runlevel:artifact",
+          "value": "jar"
+        }
+      ],
+      "version": "3.6.2",
+      "licenses": [
+        {
+          "expression": "Apache-2.0"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "bb165cda3fd66a4fca26efbe81806f2cff75b20f83a645f785b29afc828efd05"
+        }
+      ]
+    },
+    {
+      "bom-ref": "io.ktor:ktor-serialization:3.6.2",
+      "type": "library",
+      "name": "ktor-serialization",
+      "group": "io.ktor",
+      "purl": "pkg:maven/io.ktor/ktor-serialization@3.6.2",
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://repo.maven.apache.org/maven2/io/ktor/ktor-serialization/3.6.2/ktor-serialization-3.6.2.pom"
+        }
+      ],
+      "properties": [
+        {
+          "name": "runlevel:artifact",
+          "value": "metadata"
+        }
+      ],
+      "version": "3.6.2",
+      "licenses": [
+        {
+          "expression": "Apache-2.0"
+        }
+      ]
+    },
+    {
+      "bom-ref": "io.ktor:ktor-server-cio-jvm:3.6.2",
+      "type": "library",
+      "name": "ktor-server-cio-jvm",
+      "group": "io.ktor",
+      "purl": "pkg:maven/io.ktor/ktor-server-cio-jvm@3.6.2",
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://repo.maven.apache.org/maven2/io/ktor/ktor-server-cio-jvm/3.6.2/ktor-server-cio-jvm-3.6.2.pom"
+        }
+      ],
+      "properties": [
+        {
+          "name": "runlevel:artifact",
+          "value": "jar"
+        }
+      ],
+      "version": "3.6.2",
+      "licenses": [
+        {
+          "expression": "Apache-2.0"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "5999dd6b60e0f788701dc879b4867258a195d7504549e8192605d15d357926da"
+        }
+      ]
+    },
+    {
+      "bom-ref": "io.ktor:ktor-server-core-jvm:3.6.2",
+      "type": "library",
+      "name": "ktor-server-core-jvm",
+      "group": "io.ktor",
+      "purl": "pkg:maven/io.ktor/ktor-server-core-jvm@3.6.2",
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://repo.maven.apache.org/maven2/io/ktor/ktor-server-core-jvm/3.6.2/ktor-server-core-jvm-3.6.2.pom"
+        }
+      ],
+      "properties": [
+        {
+          "name": "runlevel:artifact",
+          "value": "jar"
+        }
+      ],
+      "version": "3.6.2",
+      "licenses": [
+        {
+          "expression": "Apache-2.0"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "5ce465fe4710d0802844dddc05a94b7675c8d42fc1d76905d2358893c5a45866"
+        }
+      ]
+    },
+    {
+      "bom-ref": "io.ktor:ktor-server-core:3.6.2",
+      "type": "library",
+      "name": "ktor-server-core",
+      "group": "io.ktor",
+      "purl": "pkg:maven/io.ktor/ktor-server-core@3.6.2",
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://repo.maven.apache.org/maven2/io/ktor/ktor-server-core/3.6.2/ktor-server-core-3.6.2.pom"
+        }
+      ],
+      "properties": [
+        {
+          "name": "runlevel:artifact",
+          "value": "metadata"
+        }
+      ],
+      "version": "3.6.2",
+      "licenses": [
+        {
+          "expression": "Apache-2.0"
+        }
+      ]
+    },
+    {
+      "bom-ref": "io.ktor:ktor-utils-jvm:3.6.2",
+      "type": "library",
+      "name": "ktor-utils-jvm",
+      "group": "io.ktor",
+      "purl": "pkg:maven/io.ktor/ktor-utils-jvm@3.6.2",
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://repo.maven.apache.org/maven2/io/ktor/ktor-utils-jvm/3.6.2/ktor-utils-jvm-3.6.2.pom"
+        }
+      ],
+      "properties": [
+        {
+          "name": "runlevel:artifact",
+          "value": "jar"
+        }
+      ],
+      "version": "3.6.2",
+      "licenses": [
+        {
+          "expression": "Apache-2.0"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "3958f64c15fbb42fe89b9d1cc4497bc6d84c1c00ab6e4eed75c78f308c4f4d64"
+        }
+      ]
+    },
+    {
+      "bom-ref": "io.ktor:ktor-utils:3.6.2",
+      "type": "library",
+      "name": "ktor-utils",
+      "group": "io.ktor",
+      "purl": "pkg:maven/io.ktor/ktor-utils@3.6.2",
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://repo.maven.apache.org/maven2/io/ktor/ktor-utils/3.6.2/ktor-utils-3.6.2.pom"
+        }
+      ],
+      "properties": [
+        {
+          "name": "runlevel:artifact",
+          "value": "metadata"
+        }
+      ],
+      "version": "3.6.2",
+      "licenses": [
+        {
+          "expression": "Apache-2.0"
+        }
+      ]
+    },
+    {
+      "bom-ref": "io.ktor:ktor-websockets-jvm:3.6.2",
+      "type": "library",
+      "name": "ktor-websockets-jvm",
+      "group": "io.ktor",
+      "purl": "pkg:maven/io.ktor/ktor-websockets-jvm@3.6.2",
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://repo.maven.apache.org/maven2/io/ktor/ktor-websockets-jvm/3.6.2/ktor-websockets-jvm-3.6.2.pom"
+        }
+      ],
+      "properties": [
+        {
+          "name": "runlevel:artifact",
+          "value": "jar"
+        }
+      ],
+      "version": "3.6.2",
+      "licenses": [
+        {
+          "expression": "Apache-2.0"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "39fbbc87b49595b2dbf061ebfe2c42657dffa0958d243a81f87e7a7f0c21087f"
+        }
+      ]
+    },
+    {
+      "bom-ref": "io.ktor:ktor-websockets:3.6.2",
+      "type": "library",
+      "name": "ktor-websockets",
+      "group": "io.ktor",
+      "purl": "pkg:maven/io.ktor/ktor-websockets@3.6.2",
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://repo.maven.apache.org/maven2/io/ktor/ktor-websockets/3.6.2/ktor-websockets-3.6.2.pom"
+        }
+      ],
+      "properties": [
+        {
+          "name": "runlevel:artifact",
+          "value": "metadata"
+        }
+      ],
+      "version": "3.6.2",
+      "licenses": [
+        {
+          "expression": "Apache-2.0"
+        }
+      ]
+    },
+    {
+      "bom-ref": "org.jetbrains.kotlin:kotlin-reflect:2.3.21",
+      "type": "library",
+      "name": "kotlin-reflect",
+      "group": "org.jetbrains.kotlin",
+      "purl": "pkg:maven/org.jetbrains.kotlin/kotlin-reflect@2.3.21",
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://repo.maven.apache.org/maven2/org/jetbrains/kotlin/kotlin-reflect/2.3.21/kotlin-reflect-2.3.21.pom"
+        }
+      ],
+      "properties": [
+        {
+          "name": "runlevel:artifact",
+          "value": "jar"
+        }
+      ],
+      "version": "2.3.21",
+      "licenses": [
+        {
+          "expression": "Apache-2.0"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "33e37d9dfa86c7a29ab34e975b5f4a1287b458878611051f3485652220c1a2cb"
+        }
+      ]
+    },
+    {
+      "bom-ref": "org.jetbrains.kotlin:kotlin-stdlib:2.4.21",
+      "type": "library",
+      "name": "kotlin-stdlib",
+      "group": "org.jetbrains.kotlin",
+      "purl": "pkg:maven/org.jetbrains.kotlin/kotlin-stdlib@2.4.21",
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://repo.maven.apache.org/maven2/org/jetbrains/kotlin/kotlin-stdlib/2.4.21/kotlin-stdlib-2.4.21.pom"
+        }
+      ],
+      "properties": [
+        {
+          "name": "runlevel:artifact",
+          "value": "jar"
+        }
+      ],
+      "version": "2.4.21",
+      "licenses": [
+        {
+          "expression": "Apache-2.0"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "bd8250210584cb659847dce9cda660f8e9906e5def7fbebcea93dc6dcb6a88a3"
+        }
+      ]
+    },
+    {
+      "bom-ref": "org.jetbrains.kotlinx:kotlinx-coroutines-bom:1.11.0",
+      "type": "library",
+      "name": "kotlinx-coroutines-bom",
+      "group": "org.jetbrains.kotlinx",
+      "purl": "pkg:maven/org.jetbrains.kotlinx/kotlinx-coroutines-bom@1.11.0",
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://repo.maven.apache.org/maven2/org/jetbrains/kotlinx/kotlinx-coroutines-bom/1.11.0/kotlinx-coroutines-bom-1.11.0.pom"
+        }
+      ],
+      "properties": [
+        {
+          "name": "runlevel:artifact",
+          "value": "metadata"
+        }
+      ],
+      "version": "1.11.0",
+      "licenses": [
+        {
+          "expression": "Apache-2.0"
+        }
+      ]
+    },
+    {
+      "bom-ref": "org.jetbrains.kotlinx:kotlinx-coroutines-core-jvm:1.11.0",
+      "type": "library",
+      "name": "kotlinx-coroutines-core-jvm",
+      "group": "org.jetbrains.kotlinx",
+      "purl": "pkg:maven/org.jetbrains.kotlinx/kotlinx-coroutines-core-jvm@1.11.0",
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://repo.maven.apache.org/maven2/org/jetbrains/kotlinx/kotlinx-coroutines-core-jvm/1.11.0/kotlinx-coroutines-core-jvm-1.11.0.pom"
+        }
+      ],
+      "properties": [
+        {
+          "name": "runlevel:artifact",
+          "value": "jar"
+        }
+      ],
+      "version": "1.11.0",
+      "licenses": [
+        {
+          "expression": "Apache-2.0"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "d1d75aa01dffbb4d1c520e67e4c4e7f5f6174718e7cb4632412503f2f0e604fa"
+        }
+      ]
+    },
+    {
+      "bom-ref": "org.jetbrains.kotlinx:kotlinx-coroutines-core:1.11.0",
+      "type": "library",
+      "name": "kotlinx-coroutines-core",
+      "group": "org.jetbrains.kotlinx",
+      "purl": "pkg:maven/org.jetbrains.kotlinx/kotlinx-coroutines-core@1.11.0",
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://repo.maven.apache.org/maven2/org/jetbrains/kotlinx/kotlinx-coroutines-core/1.11.0/kotlinx-coroutines-core-1.11.0.pom"
+        }
+      ],
+      "properties": [
+        {
+          "name": "runlevel:artifact",
+          "value": "metadata"
+        }
+      ],
+      "version": "1.11.0",
+      "licenses": [
+        {
+          "expression": "Apache-2.0"
+        }
+      ]
+    },
+    {
+      "bom-ref": "org.jetbrains.kotlinx:kotlinx-io-bytestring-jvm:0.9.3",
+      "type": "library",
+      "name": "kotlinx-io-bytestring-jvm",
+      "group": "org.jetbrains.kotlinx",
+      "purl": "pkg:maven/org.jetbrains.kotlinx/kotlinx-io-bytestring-jvm@0.9.3",
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://repo.maven.apache.org/maven2/org/jetbrains/kotlinx/kotlinx-io-bytestring-jvm/0.9.3/kotlinx-io-bytestring-jvm-0.9.3.pom"
+        }
+      ],
+      "properties": [
+        {
+          "name": "runlevel:artifact",
+          "value": "jar"
+        }
+      ],
+      "version": "0.9.3",
+      "licenses": [
+        {
+          "expression": "Apache-2.0"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "1fbdd7ff70ea386a55846ce1fe3d8f6a80b315a9d75ab1098b5ee87e942b1a0c"
+        }
+      ]
+    },
+    {
+      "bom-ref": "org.jetbrains.kotlinx:kotlinx-io-bytestring:0.9.3",
+      "type": "library",
+      "name": "kotlinx-io-bytestring",
+      "group": "org.jetbrains.kotlinx",
+      "purl": "pkg:maven/org.jetbrains.kotlinx/kotlinx-io-bytestring@0.9.3",
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://repo.maven.apache.org/maven2/org/jetbrains/kotlinx/kotlinx-io-bytestring/0.9.3/kotlinx-io-bytestring-0.9.3.pom"
+        }
+      ],
+      "properties": [
+        {
+          "name": "runlevel:artifact",
+          "value": "metadata"
+        }
+      ],
+      "version": "0.9.3",
+      "licenses": [
+        {
+          "expression": "Apache-2.0"
+        }
+      ]
+    },
+    {
+      "bom-ref": "org.jetbrains.kotlinx:kotlinx-io-core-jvm:0.9.3",
+      "type": "library",
+      "name": "kotlinx-io-core-jvm",
+      "group": "org.jetbrains.kotlinx",
+      "purl": "pkg:maven/org.jetbrains.kotlinx/kotlinx-io-core-jvm@0.9.3",
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://repo.maven.apache.org/maven2/org/jetbrains/kotlinx/kotlinx-io-core-jvm/0.9.3/kotlinx-io-core-jvm-0.9.3.pom"
+        }
+      ],
+      "properties": [
+        {
+          "name": "runlevel:artifact",
+          "value": "jar"
+        }
+      ],
+      "version": "0.9.3",
+      "licenses": [
+        {
+          "expression": "Apache-2.0"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "a10e0a56aa4f0b3a1381d6747f493cd0fe0f1089a66175790f268c468327816e"
+        }
+      ]
+    },
+    {
+      "bom-ref": "org.jetbrains.kotlinx:kotlinx-io-core:0.9.3",
+      "type": "library",
+      "name": "kotlinx-io-core",
+      "group": "org.jetbrains.kotlinx",
+      "purl": "pkg:maven/org.jetbrains.kotlinx/kotlinx-io-core@0.9.3",
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://repo.maven.apache.org/maven2/org/jetbrains/kotlinx/kotlinx-io-core/0.9.3/kotlinx-io-core-0.9.3.pom"
+        }
+      ],
+      "properties": [
+        {
+          "name": "runlevel:artifact",
+          "value": "metadata"
+        }
+      ],
+      "version": "0.9.3",
+      "licenses": [
+        {
+          "expression": "Apache-2.0"
+        }
+      ]
+    },
+    {
+      "bom-ref": "org.jetbrains.kotlinx:kotlinx-serialization-bom:1.13.0",
+      "type": "library",
+      "name": "kotlinx-serialization-bom",
+      "group": "org.jetbrains.kotlinx",
+      "purl": "pkg:maven/org.jetbrains.kotlinx/kotlinx-serialization-bom@1.13.0",
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://repo.maven.apache.org/maven2/org/jetbrains/kotlinx/kotlinx-serialization-bom/1.13.0/kotlinx-serialization-bom-1.13.0.pom"
+        }
+      ],
+      "properties": [
+        {
+          "name": "runlevel:artifact",
+          "value": "metadata"
+        }
+      ],
+      "version": "1.13.0",
+      "licenses": [
+        {
+          "expression": "Apache-2.0"
+        }
+      ]
+    },
+    {
+      "bom-ref": "org.jetbrains.kotlinx:kotlinx-serialization-core-jvm:1.13.0",
+      "type": "library",
+      "name": "kotlinx-serialization-core-jvm",
+      "group": "org.jetbrains.kotlinx",
+      "purl": "pkg:maven/org.jetbrains.kotlinx/kotlinx-serialization-core-jvm@1.13.0",
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://repo.maven.apache.org/maven2/org/jetbrains/kotlinx/kotlinx-serialization-core-jvm/1.13.0/kotlinx-serialization-core-jvm-1.13.0.pom"
+        }
+      ],
+      "properties": [
+        {
+          "name": "runlevel:artifact",
+          "value": "jar"
+        }
+      ],
+      "version": "1.13.0",
+      "licenses": [
+        {
+          "expression": "Apache-2.0"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "db2eb98f585a408970ce726af9dfbaccbdfe5df498ccd9dba9918d208974302d"
+        }
+      ]
+    },
+    {
+      "bom-ref": "org.jetbrains.kotlinx:kotlinx-serialization-core:1.13.0",
+      "type": "library",
+      "name": "kotlinx-serialization-core",
+      "group": "org.jetbrains.kotlinx",
+      "purl": "pkg:maven/org.jetbrains.kotlinx/kotlinx-serialization-core@1.13.0",
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://repo.maven.apache.org/maven2/org/jetbrains/kotlinx/kotlinx-serialization-core/1.13.0/kotlinx-serialization-core-1.13.0.pom"
+        }
+      ],
+      "properties": [
+        {
+          "name": "runlevel:artifact",
+          "value": "metadata"
+        }
+      ],
+      "version": "1.13.0",
+      "licenses": [
+        {
+          "expression": "Apache-2.0"
+        }
+      ]
+    },
+    {
+      "bom-ref": "org.jetbrains.kotlinx:kotlinx-serialization-json-jvm:1.13.0",
+      "type": "library",
+      "name": "kotlinx-serialization-json-jvm",
+      "group": "org.jetbrains.kotlinx",
+      "purl": "pkg:maven/org.jetbrains.kotlinx/kotlinx-serialization-json-jvm@1.13.0",
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://repo.maven.apache.org/maven2/org/jetbrains/kotlinx/kotlinx-serialization-json-jvm/1.13.0/kotlinx-serialization-json-jvm-1.13.0.pom"
+        }
+      ],
+      "properties": [
+        {
+          "name": "runlevel:artifact",
+          "value": "jar"
+        }
+      ],
+      "version": "1.13.0",
+      "licenses": [
+        {
+          "expression": "Apache-2.0"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "389b0dd9b4b952db889c160a2478b1cbe54680804f5315756108389dbe9df251"
+        }
+      ]
+    },
+    {
+      "bom-ref": "org.jetbrains.kotlinx:kotlinx-serialization-json:1.13.0",
+      "type": "library",
+      "name": "kotlinx-serialization-json",
+      "group": "org.jetbrains.kotlinx",
+      "purl": "pkg:maven/org.jetbrains.kotlinx/kotlinx-serialization-json@1.13.0",
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://repo.maven.apache.org/maven2/org/jetbrains/kotlinx/kotlinx-serialization-json/1.13.0/kotlinx-serialization-json-1.13.0.pom"
+        }
+      ],
+      "properties": [
+        {
+          "name": "runlevel:artifact",
+          "value": "metadata"
+        }
+      ],
+      "version": "1.13.0",
+      "licenses": [
+        {
+          "expression": "Apache-2.0"
+        }
+      ]
+    },
+    {
+      "bom-ref": "org.jetbrains:annotations:23.0.0",
+      "type": "library",
+      "name": "annotations",
+      "group": "org.jetbrains",
+      "purl": "pkg:maven/org.jetbrains/annotations@23.0.0",
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://repo.maven.apache.org/maven2/org/jetbrains/annotations/23.0.0/annotations-23.0.0.pom"
+        }
+      ],
+      "properties": [
+        {
+          "name": "runlevel:artifact",
+          "value": "jar"
+        }
+      ],
+      "version": "23.0.0",
+      "licenses": [
+        {
+          "expression": "Apache-2.0"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "7b0f19724082cbfcbc66e5abea2b9bc92cf08a1ea11e191933ed43801eb3cd05"
+        }
+      ]
+    },
+    {
+      "bom-ref": "org.slf4j:slf4j-api:2.0.20",
+      "type": "library",
+      "name": "slf4j-api",
+      "group": "org.slf4j",
+      "purl": "pkg:maven/org.slf4j/slf4j-api@2.0.20",
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://repo.maven.apache.org/maven2/org/slf4j/slf4j-api/2.0.20/slf4j-api-2.0.20.pom"
+        }
+      ],
+      "properties": [
+        {
+          "name": "runlevel:artifact",
+          "value": "jar"
+        }
+      ],
+      "version": "2.0.20",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "7e1446499b359675d8aabe6af2de86b85e72ae8a2a932c0b40d0e5ba57097439"
+        }
+      ]
+    },
+    {
+      "bom-ref": "org.slf4j:slf4j-jdk14:2.0.20",
+      "type": "library",
+      "name": "slf4j-jdk14",
+      "group": "org.slf4j",
+      "purl": "pkg:maven/org.slf4j/slf4j-jdk14@2.0.20",
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://repo.maven.apache.org/maven2/org/slf4j/slf4j-jdk14/2.0.20/slf4j-jdk14-2.0.20.pom"
+        }
+      ],
+      "properties": [
+        {
+          "name": "runlevel:artifact",
+          "value": "jar"
+        }
+      ],
+      "version": "2.0.20",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "f02f2e6015daea6bac93ab68dfa1af0c6601b33f5a2bd934275626c55a0332c7"
+        }
+      ]
+    },
+    {
+      "bom-ref": "part:GWT",
+      "type": "library",
+      "name": "GWT",
+      "description": "Embedded portions",
+      "licenses": [
+        {
+          "expression": "Apache-2.0"
+        }
+      ]
+    },
+    {
+      "bom-ref": "part:Guava",
+      "type": "library",
+      "name": "Guava",
+      "description": "Embedded portions",
+      "licenses": [
+        {
+          "expression": "Apache-2.0"
+        }
+      ]
+    },
+    {
+      "bom-ref": "part:ThreeTenBP",
+      "type": "library",
+      "name": "ThreeTenBP",
+      "description": "Embedded portions",
+      "licenses": [
+        {
+          "expression": "BSD-3-Clause"
+        }
+      ]
+    },
+    {
+      "bom-ref": "part:BoostMath",
+      "type": "library",
+      "name": "Boost Math",
+      "description": "Embedded portions",
+      "licenses": [
+        {
+          "expression": "BSL-1.0"
+        }
+      ]
+    },
+    {
+      "bom-ref": "part:ProtocolBuffers",
+      "type": "library",
+      "name": "Protocol Buffers",
+      "description": "Embedded portions",
+      "version": "2.6.1-2",
+      "licenses": [
+        {
+          "expression": "BSD-3-Clause"
+        }
+      ]
+    },
+    {
+      "bom-ref": "leaflet",
+      "type": "library",
+      "name": "leaflet",
+      "purl": "pkg:npm/leaflet@1.9.4",
+      "description": "JS without source map reference, CSS and five icons",
+      "version": "1.9.4",
+      "licenses": [
+        {
+          "expression": "BSD-2-Clause"
+        }
+      ]
+    },
+    {
+      "bom-ref": "geo",
+      "type": "data",
+      "name": "GeoNames places.tsv.gz",
+      "version": "2026-12-01",
+      "licenses": [
+        {
+          "expression": "CC-BY-4.0"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "3cf9ee82e69a3a783ee3e4f1c09708f70499641368d9776ff8c15885269675be"
+        }
+      ]
+    },
+    {
+      "bom-ref": "asset:ico",
+      "type": "file",
+      "name": "runlevel-labs.ico",
+      "description": "Windows icon derived from original RUNLEVEL LABS logo",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "8a3dc75ff45ca54febb71a9a96e36235ce32f3c4d072abe39b69fe00e91bad1d"
+        }
+      ]
+    },
+    {
+      "bom-ref": "asset:branding/runlevel-labs-logo.png",
+      "type": "file",
+      "name": "branding/runlevel-labs-logo.png",
+      "description": "RUNLEVEL LABS original logo, confirmed by project owner 2026-12-16",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "6dfc9dfc7d6f0c0e263f38716f5efa08a08066d8e1dd6fcc1a10e26b1325faa8"
+        }
+      ]
+    },
+    {
+      "bom-ref": "asset:navigation.svg",
+      "type": "file",
+      "name": "navigation.svg",
+      "description": "Project asset, rights confirmation pending",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "11ffcd597fbb54da42d3b7665379a17174c1c19a3306085bf6dd4cd1d0a39348"
+        }
+      ]
+    },
+    {
+      "bom-ref": "asset:symbols/aircraft.svg",
+      "type": "file",
+      "name": "symbols/aircraft.svg",
+      "description": "Project asset, rights confirmation pending",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "8af374eaebe07106efd7e38a39df55c95c995b403ad0effe1bfc1aba14485411"
+        }
+      ]
+    },
+    {
+      "bom-ref": "asset:symbols/boat.svg",
+      "type": "file",
+      "name": "symbols/boat.svg",
+      "description": "Project asset, rights confirmation pending",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "094778f794e857460c68882eeddd6b18a76e034c23a852e6d1f7a6a4dcffaa39"
+        }
+      ]
+    },
+    {
+      "bom-ref": "asset:symbols/computer.svg",
+      "type": "file",
+      "name": "symbols/computer.svg",
+      "description": "Project asset, rights confirmation pending",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "8aef6125402c0a356502277b81d67f56fa7e1b716f4d8b7d05a86307fd791d01"
+        }
+      ]
+    },
+    {
+      "bom-ref": "asset:symbols/digipeater.svg",
+      "type": "file",
+      "name": "symbols/digipeater.svg",
+      "description": "Project asset, rights confirmation pending",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "68b087cfc7aae80b3e19b437e1c24d4c02fc700dca6ca4cd5685e250275bd76f"
+        }
+      ]
+    },
+    {
+      "bom-ref": "asset:symbols/item.svg",
+      "type": "file",
+      "name": "symbols/item.svg",
+      "description": "Project asset, rights confirmation pending",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "c38e60b5eb0ff987ddbd9438c8100a919f7a34dddedda1876dcdcb04dd5ddeeb"
+        }
+      ]
+    },
+    {
+      "bom-ref": "asset:symbols/object.svg",
+      "type": "file",
+      "name": "symbols/object.svg",
+      "description": "Project asset, rights confirmation pending",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "9d3532e141369b7a0c827c086e1c718a06826578ee7bb06cd3d1f1f059d61b47"
+        }
+      ]
+    },
+    {
+      "bom-ref": "asset:symbols/portable.svg",
+      "type": "file",
+      "name": "symbols/portable.svg",
+      "description": "Project asset, rights confirmation pending",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "737ab64ecd6795f99c984af08eb0b7eed463ca8d7d52ece8bc3b51932b19444b"
+        }
+      ]
+    },
+    {
+      "bom-ref": "asset:symbols/station.svg",
+      "type": "file",
+      "name": "symbols/station.svg",
+      "description": "Project asset, rights confirmation pending",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "507c4b298ed8cecaf2269989faa670efc4ba7d2222c97be3b9a90c3c4ede0693"
+        }
+      ]
+    },
+    {
+      "bom-ref": "asset:symbols/vehicle.svg",
+      "type": "file",
+      "name": "symbols/vehicle.svg",
+      "description": "Project asset, rights confirmation pending",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "f42d1ea7dd0b81af7269939aa71d846e914ddf8f65baf1b3e7d65617d5642c46"
+        }
+      ]
+    },
+    {
+      "bom-ref": "asset:symbols/weather.svg",
+      "type": "file",
+      "name": "symbols/weather.svg",
+      "description": "Project asset, rights confirmation pending",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "881bed9b28f38c8e50be9ef319975c53c36d00711bf081ac574e122698c0afbb"
+        }
+      ]
+    },
+    {
+      "bom-ref": "runtime",
+      "type": "platform",
+      "name": "Eclipse Temurin Windows x64 (jpackage runtime)",
+      "description": "Exception where designated. See runtime/legal for component terms.",
+      "version": "21.0.13.1+2",
+      "licenses": [
+        {
+          "expression": "GPL-2.0-only WITH Classpath-exception-2.0"
+        }
+      ]
+    },
+    {
+      "bom-ref": "launcher",
+      "type": "application",
+      "name": "OpenJDK jpackage launcher",
+      "version": "21.0.13.1+2",
+      "licenses": [
+        {
+          "expression": "GPL-2.0-only WITH Classpath-exception-2.0"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "80146e60b7629b0659a063e63d5fe9c6b55d0bbd9a289b0901bc21f56c83bab0"
+        }
+      ]
+    },
+    {
+      "bom-ref": "jrt-fs",
+      "type": "library",
+      "name": "jrt-fs.jar",
+      "version": "21.0.13.1+2",
+      "licenses": [
+        {
+          "expression": "GPL-2.0-only WITH Classpath-exception-2.0"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "99ee7a07e82f3bb4cda1ffb01f2d2178b2d234a5d5bf5d2bde2411201c276e74"
+        }
+      ]
+    },
+    {
+      "bom-ref": "jdk:java.base",
+      "type": "library",
+      "name": "java.base",
+      "group": "OpenJDK",
+      "version": "21.0.13.1+2",
+      "licenses": [
+        {
+          "expression": "GPL-2.0-only WITH Classpath-exception-2.0"
+        }
+      ]
+    },
+    {
+      "bom-ref": "jdk:java.compiler",
+      "type": "library",
+      "name": "java.compiler",
+      "group": "OpenJDK",
+      "version": "21.0.13.1+2",
+      "licenses": [
+        {
+          "expression": "GPL-2.0-only WITH Classpath-exception-2.0"
+        }
+      ]
+    },
+    {
+      "bom-ref": "jdk:java.datatransfer",
+      "type": "library",
+      "name": "java.datatransfer",
+      "group": "OpenJDK",
+      "version": "21.0.13.1+2",
+      "licenses": [
+        {
+          "expression": "GPL-2.0-only WITH Classpath-exception-2.0"
+        }
+      ]
+    },
+    {
+      "bom-ref": "jdk:java.xml",
+      "type": "library",
+      "name": "java.xml",
+      "group": "OpenJDK",
+      "version": "21.0.13.1+2",
+      "licenses": [
+        {
+          "expression": "GPL-2.0-only WITH Classpath-exception-2.0"
+        }
+      ]
+    },
+    {
+      "bom-ref": "jdk:java.prefs",
+      "type": "library",
+      "name": "java.prefs",
+      "group": "OpenJDK",
+      "version": "21.0.13.1+2",
+      "licenses": [
+        {
+          "expression": "GPL-2.0-only WITH Classpath-exception-2.0"
+        }
+      ]
+    },
+    {
+      "bom-ref": "jdk:java.desktop",
+      "type": "library",
+      "name": "java.desktop",
+      "group": "OpenJDK",
+      "version": "21.0.13.1+2",
+      "licenses": [
+        {
+          "expression": "GPL-2.0-only WITH Classpath-exception-2.0"
+        }
+      ]
+    },
+    {
+      "bom-ref": "jdk:java.instrument",
+      "type": "library",
+      "name": "java.instrument",
+      "group": "OpenJDK",
+      "version": "21.0.13.1+2",
+      "licenses": [
+        {
+          "expression": "GPL-2.0-only WITH Classpath-exception-2.0"
+        }
+      ]
+    },
+    {
+      "bom-ref": "jdk:java.logging",
+      "type": "library",
+      "name": "java.logging",
+      "group": "OpenJDK",
+      "version": "21.0.13.1+2",
+      "licenses": [
+        {
+          "expression": "GPL-2.0-only WITH Classpath-exception-2.0"
+        }
+      ]
+    },
+    {
+      "bom-ref": "jdk:java.management",
+      "type": "library",
+      "name": "java.management",
+      "group": "OpenJDK",
+      "version": "21.0.13.1+2",
+      "licenses": [
+        {
+          "expression": "GPL-2.0-only WITH Classpath-exception-2.0"
+        }
+      ]
+    },
+    {
+      "bom-ref": "jdk:java.security.sasl",
+      "type": "library",
+      "name": "java.security.sasl",
+      "group": "OpenJDK",
+      "version": "21.0.13.1+2",
+      "licenses": [
+        {
+          "expression": "GPL-2.0-only WITH Classpath-exception-2.0"
+        }
+      ]
+    },
+    {
+      "bom-ref": "jdk:java.naming",
+      "type": "library",
+      "name": "java.naming",
+      "group": "OpenJDK",
+      "version": "21.0.13.1+2",
+      "licenses": [
+        {
+          "expression": "GPL-2.0-only WITH Classpath-exception-2.0"
+        }
+      ]
+    },
+    {
+      "bom-ref": "jdk:java.rmi",
+      "type": "library",
+      "name": "java.rmi",
+      "group": "OpenJDK",
+      "version": "21.0.13.1+2",
+      "licenses": [
+        {
+          "expression": "GPL-2.0-only WITH Classpath-exception-2.0"
+        }
+      ]
+    },
+    {
+      "bom-ref": "jdk:java.management.rmi",
+      "type": "library",
+      "name": "java.management.rmi",
+      "group": "OpenJDK",
+      "version": "21.0.13.1+2",
+      "licenses": [
+        {
+          "expression": "GPL-2.0-only WITH Classpath-exception-2.0"
+        }
+      ]
+    },
+    {
+      "bom-ref": "jdk:java.net.http",
+      "type": "library",
+      "name": "java.net.http",
+      "group": "OpenJDK",
+      "version": "21.0.13.1+2",
+      "licenses": [
+        {
+          "expression": "GPL-2.0-only WITH Classpath-exception-2.0"
+        }
+      ]
+    },
+    {
+      "bom-ref": "jdk:java.scripting",
+      "type": "library",
+      "name": "java.scripting",
+      "group": "OpenJDK",
+      "version": "21.0.13.1+2",
+      "licenses": [
+        {
+          "expression": "GPL-2.0-only WITH Classpath-exception-2.0"
+        }
+      ]
+    },
+    {
+      "bom-ref": "jdk:java.security.jgss",
+      "type": "library",
+      "name": "java.security.jgss",
+      "group": "OpenJDK",
+      "version": "21.0.13.1+2",
+      "licenses": [
+        {
+          "expression": "GPL-2.0-only WITH Classpath-exception-2.0"
+        }
+      ]
+    },
+    {
+      "bom-ref": "jdk:java.smartcardio",
+      "type": "library",
+      "name": "java.smartcardio",
+      "group": "OpenJDK",
+      "version": "21.0.13.1+2",
+      "licenses": [
+        {
+          "expression": "GPL-2.0-only WITH Classpath-exception-2.0"
+        }
+      ]
+    },
+    {
+      "bom-ref": "jdk:java.transaction.xa",
+      "type": "library",
+      "name": "java.transaction.xa",
+      "group": "OpenJDK",
+      "version": "21.0.13.1+2",
+      "licenses": [
+        {
+          "expression": "GPL-2.0-only WITH Classpath-exception-2.0"
+        }
+      ]
+    },
+    {
+      "bom-ref": "jdk:java.sql",
+      "type": "library",
+      "name": "java.sql",
+      "group": "OpenJDK",
+      "version": "21.0.13.1+2",
+      "licenses": [
+        {
+          "expression": "GPL-2.0-only WITH Classpath-exception-2.0"
+        }
+      ]
+    },
+    {
+      "bom-ref": "jdk:java.sql.rowset",
+      "type": "library",
+      "name": "java.sql.rowset",
+      "group": "OpenJDK",
+      "version": "21.0.13.1+2",
+      "licenses": [
+        {
+          "expression": "GPL-2.0-only WITH Classpath-exception-2.0"
+        }
+      ]
+    },
+    {
+      "bom-ref": "jdk:java.xml.crypto",
+      "type": "library",
+      "name": "java.xml.crypto",
+      "group": "OpenJDK",
+      "version": "21.0.13.1+2",
+      "licenses": [
+        {
+          "expression": "GPL-2.0-only WITH Classpath-exception-2.0"
+        }
+      ]
+    },
+    {
+      "bom-ref": "jdk:jdk.accessibility",
+      "type": "library",
+      "name": "jdk.accessibility",
+      "group": "OpenJDK",
+      "version": "21.0.13.1+2",
+      "licenses": [
+        {
+          "expression": "GPL-2.0-only WITH Classpath-exception-2.0"
+        }
+      ]
+    },
+    {
+      "bom-ref": "jdk:jdk.internal.jvmstat",
+      "type": "library",
+      "name": "jdk.internal.jvmstat",
+      "group": "OpenJDK",
+      "version": "21.0.13.1+2",
+      "licenses": [
+        {
+          "expression": "GPL-2.0-only WITH Classpath-exception-2.0"
+        }
+      ]
+    },
+    {
+      "bom-ref": "jdk:jdk.attach",
+      "type": "library",
+      "name": "jdk.attach",
+      "group": "OpenJDK",
+      "version": "21.0.13.1+2",
+      "licenses": [
+        {
+          "expression": "GPL-2.0-only WITH Classpath-exception-2.0"
+        }
+      ]
+    },
+    {
+      "bom-ref": "jdk:jdk.charsets",
+      "type": "library",
+      "name": "jdk.charsets",
+      "group": "OpenJDK",
+      "version": "21.0.13.1+2",
+      "licenses": [
+        {
+          "expression": "GPL-2.0-only WITH Classpath-exception-2.0"
+        }
+      ]
+    },
+    {
+      "bom-ref": "jdk:jdk.internal.opt",
+      "type": "library",
+      "name": "jdk.internal.opt",
+      "group": "OpenJDK",
+      "version": "21.0.13.1+2",
+      "licenses": [
+        {
+          "expression": "GPL-2.0-only WITH Classpath-exception-2.0"
+        }
+      ]
+    },
+    {
+      "bom-ref": "jdk:jdk.zipfs",
+      "type": "library",
+      "name": "jdk.zipfs",
+      "group": "OpenJDK",
+      "version": "21.0.13.1+2",
+      "licenses": [
+        {
+          "expression": "GPL-2.0-only WITH Classpath-exception-2.0"
+        }
+      ]
+    },
+    {
+      "bom-ref": "jdk:jdk.compiler",
+      "type": "library",
+      "name": "jdk.compiler",
+      "group": "OpenJDK",
+      "version": "21.0.13.1+2",
+      "licenses": [
+        {
+          "expression": "GPL-2.0-only WITH Classpath-exception-2.0"
+        }
+      ]
+    },
+    {
+      "bom-ref": "jdk:jdk.crypto.ec",
+      "type": "library",
+      "name": "jdk.crypto.ec",
+      "group": "OpenJDK",
+      "version": "21.0.13.1+2",
+      "licenses": [
+        {
+          "expression": "GPL-2.0-only WITH Classpath-exception-2.0"
+        }
+      ]
+    },
+    {
+      "bom-ref": "jdk:jdk.crypto.cryptoki",
+      "type": "library",
+      "name": "jdk.crypto.cryptoki",
+      "group": "OpenJDK",
+      "version": "21.0.13.1+2",
+      "licenses": [
+        {
+          "expression": "GPL-2.0-only WITH Classpath-exception-2.0"
+        }
+      ]
+    },
+    {
+      "bom-ref": "jdk:jdk.crypto.mscapi",
+      "type": "library",
+      "name": "jdk.crypto.mscapi",
+      "group": "OpenJDK",
+      "version": "21.0.13.1+2",
+      "licenses": [
+        {
+          "expression": "GPL-2.0-only WITH Classpath-exception-2.0"
+        }
+      ]
+    },
+    {
+      "bom-ref": "jdk:jdk.dynalink",
+      "type": "library",
+      "name": "jdk.dynalink",
+      "group": "OpenJDK",
+      "version": "21.0.13.1+2",
+      "licenses": [
+        {
+          "expression": "GPL-2.0-only WITH Classpath-exception-2.0"
+        }
+      ]
+    },
+    {
+      "bom-ref": "jdk:jdk.internal.ed",
+      "type": "library",
+      "name": "jdk.internal.ed",
+      "group": "OpenJDK",
+      "version": "21.0.13.1+2",
+      "licenses": [
+        {
+          "expression": "GPL-2.0-only WITH Classpath-exception-2.0"
+        }
+      ]
+    },
+    {
+      "bom-ref": "jdk:jdk.editpad",
+      "type": "library",
+      "name": "jdk.editpad",
+      "group": "OpenJDK",
+      "version": "21.0.13.1+2",
+      "licenses": [
+        {
+          "expression": "GPL-2.0-only WITH Classpath-exception-2.0"
+        }
+      ]
+    },
+    {
+      "bom-ref": "jdk:jdk.httpserver",
+      "type": "library",
+      "name": "jdk.httpserver",
+      "group": "OpenJDK",
+      "version": "21.0.13.1+2",
+      "licenses": [
+        {
+          "expression": "GPL-2.0-only WITH Classpath-exception-2.0"
+        }
+      ]
+    },
+    {
+      "bom-ref": "jdk:jdk.incubator.vector",
+      "type": "library",
+      "name": "jdk.incubator.vector",
+      "group": "OpenJDK",
+      "version": "21.0.13.1+2",
+      "licenses": [
+        {
+          "expression": "GPL-2.0-only WITH Classpath-exception-2.0"
+        }
+      ]
+    },
+    {
+      "bom-ref": "jdk:jdk.internal.le",
+      "type": "library",
+      "name": "jdk.internal.le",
+      "group": "OpenJDK",
+      "version": "21.0.13.1+2",
+      "licenses": [
+        {
+          "expression": "GPL-2.0-only WITH Classpath-exception-2.0"
+        }
+      ]
+    },
+    {
+      "bom-ref": "jdk:jdk.jartool",
+      "type": "library",
+      "name": "jdk.jartool",
+      "group": "OpenJDK",
+      "version": "21.0.13.1+2",
+      "licenses": [
+        {
+          "expression": "GPL-2.0-only WITH Classpath-exception-2.0"
+        }
+      ]
+    },
+    {
+      "bom-ref": "jdk:jdk.javadoc",
+      "type": "library",
+      "name": "jdk.javadoc",
+      "group": "OpenJDK",
+      "version": "21.0.13.1+2",
+      "licenses": [
+        {
+          "expression": "GPL-2.0-only WITH Classpath-exception-2.0"
+        }
+      ]
+    },
+    {
+      "bom-ref": "jdk:jdk.management",
+      "type": "library",
+      "name": "jdk.management",
+      "group": "OpenJDK",
+      "version": "21.0.13.1+2",
+      "licenses": [
+        {
+          "expression": "GPL-2.0-only WITH Classpath-exception-2.0"
+        }
+      ]
+    },
+    {
+      "bom-ref": "jdk:jdk.management.agent",
+      "type": "library",
+      "name": "jdk.management.agent",
+      "group": "OpenJDK",
+      "version": "21.0.13.1+2",
+      "licenses": [
+        {
+          "expression": "GPL-2.0-only WITH Classpath-exception-2.0"
+        }
+      ]
+    },
+    {
+      "bom-ref": "jdk:jdk.jconsole",
+      "type": "library",
+      "name": "jdk.jconsole",
+      "group": "OpenJDK",
+      "version": "21.0.13.1+2",
+      "licenses": [
+        {
+          "expression": "GPL-2.0-only WITH Classpath-exception-2.0"
+        }
+      ]
+    },
+    {
+      "bom-ref": "jdk:jdk.jdeps",
+      "type": "library",
+      "name": "jdk.jdeps",
+      "group": "OpenJDK",
+      "version": "21.0.13.1+2",
+      "licenses": [
+        {
+          "expression": "GPL-2.0-only WITH Classpath-exception-2.0"
+        }
+      ]
+    },
+    {
+      "bom-ref": "jdk:jdk.jdwp.agent",
+      "type": "library",
+      "name": "jdk.jdwp.agent",
+      "group": "OpenJDK",
+      "version": "21.0.13.1+2",
+      "licenses": [
+        {
+          "expression": "GPL-2.0-only WITH Classpath-exception-2.0"
+        }
+      ]
+    },
+    {
+      "bom-ref": "jdk:jdk.jdi",
+      "type": "library",
+      "name": "jdk.jdi",
+      "group": "OpenJDK",
+      "version": "21.0.13.1+2",
+      "licenses": [
+        {
+          "expression": "GPL-2.0-only WITH Classpath-exception-2.0"
+        }
+      ]
+    },
+    {
+      "bom-ref": "jdk:jdk.jfr",
+      "type": "library",
+      "name": "jdk.jfr",
+      "group": "OpenJDK",
+      "version": "21.0.13.1+2",
+      "licenses": [
+        {
+          "expression": "GPL-2.0-only WITH Classpath-exception-2.0"
+        }
+      ]
+    },
+    {
+      "bom-ref": "jdk:jdk.jlink",
+      "type": "library",
+      "name": "jdk.jlink",
+      "group": "OpenJDK",
+      "version": "21.0.13.1+2",
+      "licenses": [
+        {
+          "expression": "GPL-2.0-only WITH Classpath-exception-2.0"
+        }
+      ]
+    },
+    {
+      "bom-ref": "jdk:jdk.jpackage",
+      "type": "library",
+      "name": "jdk.jpackage",
+      "group": "OpenJDK",
+      "version": "21.0.13.1+2",
+      "licenses": [
+        {
+          "expression": "GPL-2.0-only WITH Classpath-exception-2.0"
+        }
+      ]
+    },
+    {
+      "bom-ref": "jdk:jdk.jshell",
+      "type": "library",
+      "name": "jdk.jshell",
+      "group": "OpenJDK",
+      "version": "21.0.13.1+2",
+      "licenses": [
+        {
+          "expression": "GPL-2.0-only WITH Classpath-exception-2.0"
+        }
+      ]
+    },
+    {
+      "bom-ref": "jdk:jdk.jsobject",
+      "type": "library",
+      "name": "jdk.jsobject",
+      "group": "OpenJDK",
+      "version": "21.0.13.1+2",
+      "licenses": [
+        {
+          "expression": "GPL-2.0-only WITH Classpath-exception-2.0"
+        }
+      ]
+    },
+    {
+      "bom-ref": "jdk:jdk.jstatd",
+      "type": "library",
+      "name": "jdk.jstatd",
+      "group": "OpenJDK",
+      "version": "21.0.13.1+2",
+      "licenses": [
+        {
+          "expression": "GPL-2.0-only WITH Classpath-exception-2.0"
+        }
+      ]
+    },
+    {
+      "bom-ref": "jdk:jdk.localedata",
+      "type": "library",
+      "name": "jdk.localedata",
+      "group": "OpenJDK",
+      "version": "21.0.13.1+2",
+      "licenses": [
+        {
+          "expression": "GPL-2.0-only WITH Classpath-exception-2.0"
+        }
+      ]
+    },
+    {
+      "bom-ref": "jdk:jdk.management.jfr",
+      "type": "library",
+      "name": "jdk.management.jfr",
+      "group": "OpenJDK",
+      "version": "21.0.13.1+2",
+      "licenses": [
+        {
+          "expression": "GPL-2.0-only WITH Classpath-exception-2.0"
+        }
+      ]
+    },
+    {
+      "bom-ref": "jdk:jdk.naming.dns",
+      "type": "library",
+      "name": "jdk.naming.dns",
+      "group": "OpenJDK",
+      "version": "21.0.13.1+2",
+      "licenses": [
+        {
+          "expression": "GPL-2.0-only WITH Classpath-exception-2.0"
+        }
+      ]
+    },
+    {
+      "bom-ref": "jdk:jdk.naming.rmi",
+      "type": "library",
+      "name": "jdk.naming.rmi",
+      "group": "OpenJDK",
+      "version": "21.0.13.1+2",
+      "licenses": [
+        {
+          "expression": "GPL-2.0-only WITH Classpath-exception-2.0"
+        }
+      ]
+    },
+    {
+      "bom-ref": "jdk:jdk.net",
+      "type": "library",
+      "name": "jdk.net",
+      "group": "OpenJDK",
+      "version": "21.0.13.1+2",
+      "licenses": [
+        {
+          "expression": "GPL-2.0-only WITH Classpath-exception-2.0"
+        }
+      ]
+    },
+    {
+      "bom-ref": "jdk:jdk.nio.mapmode",
+      "type": "library",
+      "name": "jdk.nio.mapmode",
+      "group": "OpenJDK",
+      "version": "21.0.13.1+2",
+      "licenses": [
+        {
+          "expression": "GPL-2.0-only WITH Classpath-exception-2.0"
+        }
+      ]
+    },
+    {
+      "bom-ref": "jdk:jdk.random",
+      "type": "library",
+      "name": "jdk.random",
+      "group": "OpenJDK",
+      "version": "21.0.13.1+2",
+      "licenses": [
+        {
+          "expression": "GPL-2.0-only WITH Classpath-exception-2.0"
+        }
+      ]
+    },
+    {
+      "bom-ref": "jdk:jdk.sctp",
+      "type": "library",
+      "name": "jdk.sctp",
+      "group": "OpenJDK",
+      "version": "21.0.13.1+2",
+      "licenses": [
+        {
+          "expression": "GPL-2.0-only WITH Classpath-exception-2.0"
+        }
+      ]
+    },
+    {
+      "bom-ref": "jdk:jdk.security.auth",
+      "type": "library",
+      "name": "jdk.security.auth",
+      "group": "OpenJDK",
+      "version": "21.0.13.1+2",
+      "licenses": [
+        {
+          "expression": "GPL-2.0-only WITH Classpath-exception-2.0"
+        }
+      ]
+    },
+    {
+      "bom-ref": "jdk:jdk.security.jgss",
+      "type": "library",
+      "name": "jdk.security.jgss",
+      "group": "OpenJDK",
+      "version": "21.0.13.1+2",
+      "licenses": [
+        {
+          "expression": "GPL-2.0-only WITH Classpath-exception-2.0"
+        }
+      ]
+    },
+    {
+      "bom-ref": "jdk:jdk.unsupported",
+      "type": "library",
+      "name": "jdk.unsupported",
+      "group": "OpenJDK",
+      "version": "21.0.13.1+2",
+      "licenses": [
+        {
+          "expression": "GPL-2.0-only WITH Classpath-exception-2.0"
+        }
+      ]
+    },
+    {
+      "bom-ref": "jdk:jdk.unsupported.desktop",
+      "type": "library",
+      "name": "jdk.unsupported.desktop",
+      "group": "OpenJDK",
+      "version": "21.0.13.1+2",
+      "licenses": [
+        {
+          "expression": "GPL-2.0-only WITH Classpath-exception-2.0"
+        }
+      ]
+    },
+    {
+      "bom-ref": "jdk:jdk.xml.dom",
+      "type": "library",
+      "name": "jdk.xml.dom",
+      "group": "OpenJDK",
+      "version": "21.0.13.1+2",
+      "licenses": [
+        {
+          "expression": "GPL-2.0-only WITH Classpath-exception-2.0"
+        }
+      ]
+    },
+    {
+      "bom-ref": "legal:aes.md",
+      "type": "library",
+      "name": "Cryptix AES",
+      "description": "runtime/legal/*/aes.md",
+      "version": "3.2.0",
+      "licenses": [
+        {
+          "license": {
+            "name": "Cryptix General License"
+          }
+        }
+      ]
+    },
+    {
+      "bom-ref": "legal:asm.md",
+      "type": "library",
+      "name": "ASM",
+      "description": "runtime/legal/*/asm.md",
+      "version": "9.3",
+      "licenses": [
+        {
+          "expression": "BSD-3-Clause"
+        }
+      ]
+    },
+    {
+      "bom-ref": "legal:bcel.md",
+      "type": "library",
+      "name": "Apache Commons BCEL",
+      "description": "runtime/legal/*/bcel.md",
+      "version": "6.10.0",
+      "licenses": [
+        {
+          "expression": "Apache-2.0"
+        }
+      ]
+    },
+    {
+      "bom-ref": "legal:c-libutl.md",
+      "type": "library",
+      "name": "c-libutl",
+      "description": "runtime/legal/*/c-libutl.md",
+      "version": "20160225",
+      "licenses": [
+        {
+          "license": {
+            "name": "BSD gemäß Herstellertext"
+          }
+        }
+      ]
+    },
+    {
+      "bom-ref": "legal:cldr.md",
+      "type": "library",
+      "name": "Unicode CLDR",
+      "description": "runtime/legal/*/cldr.md",
+      "version": "43",
+      "licenses": [
+        {
+          "license": {
+            "name": "Unicode Data Files and Software License"
+          }
+        }
+      ]
+    },
+    {
+      "bom-ref": "legal:colorimaging.md",
+      "type": "library",
+      "name": "Eastman Kodak Farbmanagement-Anteile 1991–2003",
+      "description": "runtime/legal/*/colorimaging.md",
+      "licenses": [
+        {
+          "license": {
+            "name": "Kodak-Copyrightnachweis in OpenJDK"
+          }
+        }
+      ]
+    },
+    {
+      "bom-ref": "legal:dom.md",
+      "type": "library",
+      "name": "DOM Level 3 Core",
+      "description": "runtime/legal/*/dom.md",
+      "version": "1.0",
+      "licenses": [
+        {
+          "license": {
+            "name": "W3C Software Notice and License"
+          }
+        }
+      ]
+    },
+    {
+      "bom-ref": "legal:dynalink.md",
+      "type": "library",
+      "name": "Dynalink",
+      "description": "runtime/legal/*/dynalink.md",
+      "version": "5",
+      "licenses": [
+        {
+          "expression": "BSD-3-Clause"
+        }
+      ]
+    },
+    {
+      "bom-ref": "legal:freetype.md",
+      "type": "library",
+      "name": "FreeType",
+      "description": "runtime/legal/java.desktop/freetype.md | acknowledgment in NOTICE and README.txt",
+      "version": "2.15.0",
+      "licenses": [
+        {
+          "expression": "FTL OR GPL-2.0-only"
+        }
+      ]
+    },
+    {
+      "bom-ref": "legal:giflib.md",
+      "type": "library",
+      "name": "GIFLIB",
+      "description": "runtime/legal/*/giflib.md",
+      "version": "6.1.3",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ]
+    },
+    {
+      "bom-ref": "legal:harfbuzz.md",
+      "type": "library",
+      "name": "HarfBuzz",
+      "description": "runtime/legal/*/harfbuzz.md",
+      "version": "14.2.0",
+      "licenses": [
+        {
+          "license": {
+            "name": "Old MIT und MIT-Varianten gemäß Teilkomponente"
+          }
+        }
+      ]
+    },
+    {
+      "bom-ref": "legal:icu.md",
+      "type": "library",
+      "name": "ICU4J",
+      "description": "runtime/legal/*/icu.md",
+      "version": "72.1",
+      "licenses": [
+        {
+          "license": {
+            "name": "Unicode/ICU-Permission-Notice und benannte Drittanteile"
+          }
+        }
+      ]
+    },
+    {
+      "bom-ref": "legal:jcup.md",
+      "type": "library",
+      "name": "CUP Parser Generator",
+      "description": "runtime/legal/*/jcup.md",
+      "version": "0.11b",
+      "licenses": [
+        {
+          "license": {
+            "name": "CUP-Permission-Notice"
+          }
+        }
+      ]
+    },
+    {
+      "bom-ref": "legal:jline.md",
+      "type": "library",
+      "name": "JLine",
+      "description": "runtime/legal/*/jline.md",
+      "version": "3.29.0",
+      "licenses": [
+        {
+          "expression": "BSD-3-Clause"
+        }
+      ]
+    },
+    {
+      "bom-ref": "legal:jopt-simple.md",
+      "type": "library",
+      "name": "jopt-simple",
+      "description": "runtime/legal/*/jopt-simple.md",
+      "version": "5.0.4",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ]
+    },
+    {
+      "bom-ref": "legal:jpeg.md",
+      "type": "library",
+      "name": "Independent JPEG Group",
+      "description": "runtime/legal/java.desktop/jpeg.md | acknowledgment in NOTICE and README.txt",
+      "version": "6b",
+      "licenses": [
+        {
+          "expression": "IJG"
+        }
+      ]
+    },
+    {
+      "bom-ref": "legal:jquery.md",
+      "type": "library",
+      "name": "jQuery",
+      "description": "runtime/legal/*/jquery.md",
+      "version": "3.7.1",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ]
+    },
+    {
+      "bom-ref": "legal:jqueryUI.md",
+      "type": "library",
+      "name": "jQuery UI",
+      "description": "runtime/legal/*/jqueryUI.md",
+      "version": "1.14.1",
+      "licenses": [
+        {
+          "license": {
+            "name": "MIT und vermerkte Ausnahmen"
+          }
+        }
+      ]
+    },
+    {
+      "bom-ref": "legal:lcms.md",
+      "type": "library",
+      "name": "Little CMS",
+      "description": "runtime/legal/*/lcms.md",
+      "version": "2.19.1",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ]
+    },
+    {
+      "bom-ref": "legal:libpng.md",
+      "type": "library",
+      "name": "libpng",
+      "description": "runtime/legal/*/libpng.md",
+      "version": "1.6.59",
+      "licenses": [
+        {
+          "license": {
+            "name": "PNG Reference Library License Version 2"
+          }
+        }
+      ]
+    },
+    {
+      "bom-ref": "legal:mesa3d.md",
+      "type": "library",
+      "name": "Mesa 3-D",
+      "description": "runtime/legal/*/mesa3d.md",
+      "version": "21.0.3",
+      "licenses": [
+        {
+          "license": {
+            "name": "MIT gemäß Herstellertext"
+          }
+        }
+      ]
+    },
+    {
+      "bom-ref": "legal:pkcs11cryptotoken.md",
+      "type": "library",
+      "name": "OASIS PKCS #11",
+      "description": "runtime/legal/*/pkcs11cryptotoken.md",
+      "version": "3.1",
+      "licenses": [
+        {
+          "license": {
+            "name": "OASIS-Spezifikationsbedingungen gemäß Herstellertext"
+          }
+        }
+      ]
+    },
+    {
+      "bom-ref": "legal:pkcs11wrapper.md",
+      "type": "library",
+      "name": "IAIK PKCS #11 Wrapper",
+      "description": "runtime/legal/jdk.crypto.cryptoki/pkcs11wrapper.md | acknowledgment in NOTICE and README.txt",
+      "version": "1",
+      "licenses": [
+        {
+          "license": {
+            "name": "IAIK PKCS#11 Wrapper license (see pkcs11wrapper.md)"
+          }
+        }
+      ]
+    },
+    {
+      "bom-ref": "legal:public_suffix.md",
+      "type": "library",
+      "name": "Mozilla Public Suffix List",
+      "description": "runtime/legal/*/public_suffix.md",
+      "version": "823beb1425def931c8b0b170a6bc33b424c3f9b0",
+      "licenses": [
+        {
+          "expression": "MPL-2.0"
+        }
+      ]
+    },
+    {
+      "bom-ref": "legal:santuario.md",
+      "type": "library",
+      "name": "Apache Santuario",
+      "description": "runtime/legal/*/santuario.md",
+      "version": "3.0.5",
+      "licenses": [
+        {
+          "expression": "Apache-2.0"
+        }
+      ]
+    },
+    {
+      "bom-ref": "legal:siphash.md",
+      "type": "library",
+      "name": "SipHash",
+      "description": "runtime/legal/*/siphash.md",
+      "version": "1.0-68c8a7c",
+      "licenses": [
+        {
+          "expression": "CC0-1.0"
+        }
+      ]
+    },
+    {
+      "bom-ref": "legal:thaidict.md",
+      "type": "library",
+      "name": "Thai Dictionary ohne separate Version",
+      "description": "runtime/legal/*/thaidict.md",
+      "licenses": [
+        {
+          "license": {
+            "name": "Eigene freizügige Bedingungen gemäß Herstellertext"
+          }
+        }
+      ]
+    },
+    {
+      "bom-ref": "legal:unicode.md",
+      "type": "library",
+      "name": "Unicode Character Database",
+      "description": "runtime/legal/*/unicode.md",
+      "version": "15.0.0",
+      "licenses": [
+        {
+          "license": {
+            "name": "Unicode Data Files and Software License"
+          }
+        }
+      ]
+    },
+    {
+      "bom-ref": "legal:wepoll.md",
+      "type": "library",
+      "name": "wepoll",
+      "description": "runtime/legal/*/wepoll.md",
+      "version": "1.5.8",
+      "licenses": [
+        {
+          "expression": "BSD-2-Clause"
+        }
+      ]
+    },
+    {
+      "bom-ref": "legal:xalan.md",
+      "type": "library",
+      "name": "Apache Xalan",
+      "description": "runtime/legal/*/xalan.md",
+      "version": "2.7.2",
+      "licenses": [
+        {
+          "expression": "Apache-2.0"
+        }
+      ]
+    },
+    {
+      "bom-ref": "legal:xerces.md",
+      "type": "library",
+      "name": "Apache Xerces",
+      "description": "runtime/legal/*/xerces.md",
+      "version": "2.12.2",
+      "licenses": [
+        {
+          "expression": "Apache-2.0"
+        }
+      ]
+    },
+    {
+      "bom-ref": "legal:zlib.md",
+      "type": "library",
+      "name": "zlib",
+      "description": "runtime/legal/*/zlib.md",
+      "version": "1.3.2",
+      "licenses": [
+        {
+          "license": {
+            "name": "Zlib-Lizenz"
+          }
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "asset:sonde-map.js",
+      "name": "web/sonde-map.js",
+      "description": "Radiosonde rendering source, project code. Graphics provenance recorded separately.",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "644075f76967f14c046731f7813768e71999961543eb16b5243325c8dc9011ae"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "asset:sonde-charts.js",
+      "name": "web/sonde-charts.js",
+      "description": "Radiosonde rendering source, project code. Graphics provenance recorded separately.",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "abe575f30c0063c5d77228e0285a150b2de4fe63e9b4ec3d8dabe35c61163c10"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "asset:style.css",
+      "name": "web/style.css",
+      "description": "Radiosonde rendering source, project code. Graphics provenance recorded separately.",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "b8d88c19f70639e8f26e91c6f3299b5a4f908df2008cdf0420b3913f9fb41319"
+        }
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "ref": "app",
+      "dependsOn": [
+        "asset:branding/runlevel-labs-logo.png",
+        "asset:navigation.svg",
+        "asset:symbols/aircraft.svg",
+        "asset:symbols/boat.svg",
+        "asset:symbols/computer.svg",
+        "asset:symbols/digipeater.svg",
+        "asset:symbols/item.svg",
+        "asset:symbols/object.svg",
+        "asset:symbols/portable.svg",
+        "asset:symbols/station.svg",
+        "asset:symbols/vehicle.svg",
+        "asset:symbols/weather.svg",
+        "decoder",
+        "geo",
+        "io.ktor:ktor-server-cio-jvm:3.6.2",
+        "launcher",
+        "leaflet",
+        "org.jetbrains.kotlin:kotlin-stdlib:2.4.21",
+        "org.jetbrains.kotlinx:kotlinx-serialization-json:1.13.0",
+        "org.slf4j:slf4j-jdk14:2.0.20",
+        "runtime",
+        "asset:sonde-map.js",
+        "asset:sonde-charts.js",
+        "asset:style.css"
+      ]
+    },
+    {
+      "ref": "decoder",
+      "dependsOn": [
+        "org.jetbrains.kotlin:kotlin-stdlib:2.4.21"
+      ]
+    },
+    {
+      "ref": "com.typesafe:config:1.4.10",
+      "dependsOn": []
+    },
+    {
+      "ref": "io.ktor:ktor-events-jvm:3.6.2",
+      "dependsOn": [
+        "io.ktor:ktor-utils:3.6.2",
+        "org.jetbrains.kotlin:kotlin-stdlib:2.4.21",
+        "org.jetbrains.kotlinx:kotlinx-coroutines-core:1.11.0",
+        "org.slf4j:slf4j-api:2.0.20"
+      ]
+    },
+    {
+      "ref": "io.ktor:ktor-events:3.6.2",
+      "dependsOn": [
+        "io.ktor:ktor-events-jvm:3.6.2"
+      ]
+    },
+    {
+      "ref": "io.ktor:ktor-http-cio-jvm:3.6.2",
+      "dependsOn": [
+        "io.ktor:ktor-http:3.6.2",
+        "io.ktor:ktor-io:3.6.2",
+        "io.ktor:ktor-network:3.6.2",
+        "org.jetbrains.kotlin:kotlin-stdlib:2.4.21",
+        "org.jetbrains.kotlinx:kotlinx-coroutines-core:1.11.0",
+        "org.slf4j:slf4j-api:2.0.20"
+      ]
+    },
+    {
+      "ref": "io.ktor:ktor-http-cio:3.6.2",
+      "dependsOn": [
+        "io.ktor:ktor-http-cio-jvm:3.6.2"
+      ]
+    },
+    {
+      "ref": "io.ktor:ktor-http-jvm:3.6.2",
+      "dependsOn": [
+        "io.ktor:ktor-utils:3.6.2",
+        "org.jetbrains.kotlin:kotlin-stdlib:2.4.21",
+        "org.jetbrains.kotlinx:kotlinx-coroutines-core:1.11.0",
+        "org.jetbrains.kotlinx:kotlinx-serialization-core:1.13.0",
+        "org.slf4j:slf4j-api:2.0.20"
+      ]
+    },
+    {
+      "ref": "io.ktor:ktor-http:3.6.2",
+      "dependsOn": [
+        "io.ktor:ktor-http-jvm:3.6.2"
+      ]
+    },
+    {
+      "ref": "io.ktor:ktor-io-jvm:3.6.2",
+      "dependsOn": [
+        "org.jetbrains.kotlin:kotlin-stdlib:2.4.21",
+        "org.jetbrains.kotlinx:kotlinx-coroutines-core:1.11.0",
+        "org.jetbrains.kotlinx:kotlinx-io-core:0.9.3",
+        "org.slf4j:slf4j-api:2.0.20"
+      ]
+    },
+    {
+      "ref": "io.ktor:ktor-io:3.6.2",
+      "dependsOn": [
+        "io.ktor:ktor-io-jvm:3.6.2"
+      ]
+    },
+    {
+      "ref": "io.ktor:ktor-network-jvm:3.6.2",
+      "dependsOn": [
+        "io.ktor:ktor-utils:3.6.2",
+        "org.jetbrains.kotlin:kotlin-stdlib:2.4.21",
+        "org.jetbrains.kotlinx:kotlinx-coroutines-core:1.11.0",
+        "org.slf4j:slf4j-api:2.0.20"
+      ]
+    },
+    {
+      "ref": "io.ktor:ktor-network:3.6.2",
+      "dependsOn": [
+        "io.ktor:ktor-network-jvm:3.6.2"
+      ]
+    },
+    {
+      "ref": "io.ktor:ktor-serialization-jvm:3.6.2",
+      "dependsOn": [
+        "io.ktor:ktor-websockets:3.6.2",
+        "org.jetbrains.kotlin:kotlin-stdlib:2.4.21",
+        "org.jetbrains.kotlinx:kotlinx-coroutines-core:1.11.0",
+        "org.slf4j:slf4j-api:2.0.20"
+      ]
+    },
+    {
+      "ref": "io.ktor:ktor-serialization:3.6.2",
+      "dependsOn": [
+        "io.ktor:ktor-serialization-jvm:3.6.2"
+      ]
+    },
+    {
+      "ref": "io.ktor:ktor-server-cio-jvm:3.6.2",
+      "dependsOn": [
+        "io.ktor:ktor-http-cio:3.6.2",
+        "io.ktor:ktor-network:3.6.2",
+        "io.ktor:ktor-server-core:3.6.2",
+        "io.ktor:ktor-websockets:3.6.2",
+        "org.jetbrains.kotlin:kotlin-stdlib:2.4.21",
+        "org.jetbrains.kotlinx:kotlinx-coroutines-core:1.11.0",
+        "org.slf4j:slf4j-api:2.0.20"
+      ]
+    },
+    {
+      "ref": "io.ktor:ktor-server-core-jvm:3.6.2",
+      "dependsOn": [
+        "com.typesafe:config:1.4.10",
+        "io.ktor:ktor-events:3.6.2",
+        "io.ktor:ktor-http-cio:3.6.2",
+        "io.ktor:ktor-http:3.6.2",
+        "io.ktor:ktor-serialization:3.6.2",
+        "io.ktor:ktor-utils:3.6.2",
+        "io.ktor:ktor-websockets:3.6.2",
+        "org.jetbrains.kotlin:kotlin-reflect:2.3.21",
+        "org.jetbrains.kotlin:kotlin-stdlib:2.4.21",
+        "org.jetbrains.kotlinx:kotlinx-coroutines-core:1.11.0",
+        "org.slf4j:slf4j-api:2.0.20"
+      ]
+    },
+    {
+      "ref": "io.ktor:ktor-server-core:3.6.2",
+      "dependsOn": [
+        "io.ktor:ktor-server-core-jvm:3.6.2"
+      ]
+    },
+    {
+      "ref": "io.ktor:ktor-utils-jvm:3.6.2",
+      "dependsOn": [
+        "io.ktor:ktor-io:3.6.2",
+        "org.jetbrains.kotlin:kotlin-stdlib:2.4.21",
+        "org.jetbrains.kotlinx:kotlinx-coroutines-core:1.11.0",
+        "org.jetbrains.kotlinx:kotlinx-serialization-core:1.13.0",
+        "org.slf4j:slf4j-api:2.0.20"
+      ]
+    },
+    {
+      "ref": "io.ktor:ktor-utils:3.6.2",
+      "dependsOn": [
+        "io.ktor:ktor-utils-jvm:3.6.2"
+      ]
+    },
+    {
+      "ref": "io.ktor:ktor-websockets-jvm:3.6.2",
+      "dependsOn": [
+        "io.ktor:ktor-http:3.6.2",
+        "io.ktor:ktor-utils:3.6.2",
+        "org.jetbrains.kotlin:kotlin-stdlib:2.4.21",
+        "org.jetbrains.kotlinx:kotlinx-coroutines-core:1.11.0",
+        "org.slf4j:slf4j-api:2.0.20"
+      ]
+    },
+    {
+      "ref": "io.ktor:ktor-websockets:3.6.2",
+      "dependsOn": [
+        "io.ktor:ktor-websockets-jvm:3.6.2"
+      ]
+    },
+    {
+      "ref": "org.jetbrains.kotlin:kotlin-reflect:2.3.21",
+      "dependsOn": [
+        "org.jetbrains.kotlin:kotlin-stdlib:2.4.21",
+        "part:ProtocolBuffers"
+      ]
+    },
+    {
+      "ref": "org.jetbrains.kotlin:kotlin-stdlib:2.4.21",
+      "dependsOn": [
+        "org.jetbrains:annotations:23.0.0",
+        "part:BoostMath",
+        "part:GWT",
+        "part:Guava",
+        "part:ThreeTenBP"
+      ]
+    },
+    {
+      "ref": "org.jetbrains.kotlinx:kotlinx-coroutines-bom:1.11.0",
+      "dependsOn": []
+    },
+    {
+      "ref": "org.jetbrains.kotlinx:kotlinx-coroutines-core-jvm:1.11.0",
+      "dependsOn": [
+        "org.jetbrains.kotlin:kotlin-stdlib:2.4.21",
+        "org.jetbrains.kotlinx:kotlinx-coroutines-bom:1.11.0",
+        "org.jetbrains:annotations:23.0.0"
+      ]
+    },
+    {
+      "ref": "org.jetbrains.kotlinx:kotlinx-coroutines-core:1.11.0",
+      "dependsOn": [
+        "org.jetbrains.kotlinx:kotlinx-coroutines-core-jvm:1.11.0"
+      ]
+    },
+    {
+      "ref": "org.jetbrains.kotlinx:kotlinx-io-bytestring-jvm:0.9.3",
+      "dependsOn": [
+        "org.jetbrains.kotlin:kotlin-stdlib:2.4.21"
+      ]
+    },
+    {
+      "ref": "org.jetbrains.kotlinx:kotlinx-io-bytestring:0.9.3",
+      "dependsOn": [
+        "org.jetbrains.kotlinx:kotlinx-io-bytestring-jvm:0.9.3"
+      ]
+    },
+    {
+      "ref": "org.jetbrains.kotlinx:kotlinx-io-core-jvm:0.9.3",
+      "dependsOn": [
+        "org.jetbrains.kotlin:kotlin-stdlib:2.4.21",
+        "org.jetbrains.kotlinx:kotlinx-io-bytestring:0.9.3"
+      ]
+    },
+    {
+      "ref": "org.jetbrains.kotlinx:kotlinx-io-core:0.9.3",
+      "dependsOn": [
+        "org.jetbrains.kotlinx:kotlinx-io-core-jvm:0.9.3"
+      ]
+    },
+    {
+      "ref": "org.jetbrains.kotlinx:kotlinx-serialization-bom:1.13.0",
+      "dependsOn": []
+    },
+    {
+      "ref": "org.jetbrains.kotlinx:kotlinx-serialization-core-jvm:1.13.0",
+      "dependsOn": [
+        "org.jetbrains.kotlin:kotlin-stdlib:2.4.21",
+        "org.jetbrains.kotlinx:kotlinx-serialization-bom:1.13.0"
+      ]
+    },
+    {
+      "ref": "org.jetbrains.kotlinx:kotlinx-serialization-core:1.13.0",
+      "dependsOn": [
+        "org.jetbrains.kotlinx:kotlinx-serialization-core-jvm:1.13.0"
+      ]
+    },
+    {
+      "ref": "org.jetbrains.kotlinx:kotlinx-serialization-json-jvm:1.13.0",
+      "dependsOn": [
+        "org.jetbrains.kotlin:kotlin-stdlib:2.4.21",
+        "org.jetbrains.kotlinx:kotlinx-serialization-bom:1.13.0",
+        "org.jetbrains.kotlinx:kotlinx-serialization-core:1.13.0"
+      ]
+    },
+    {
+      "ref": "org.jetbrains.kotlinx:kotlinx-serialization-json:1.13.0",
+      "dependsOn": [
+        "org.jetbrains.kotlinx:kotlinx-serialization-json-jvm:1.13.0"
+      ]
+    },
+    {
+      "ref": "org.jetbrains:annotations:23.0.0",
+      "dependsOn": []
+    },
+    {
+      "ref": "org.slf4j:slf4j-api:2.0.20",
+      "dependsOn": []
+    },
+    {
+      "ref": "org.slf4j:slf4j-jdk14:2.0.20",
+      "dependsOn": [
+        "org.slf4j:slf4j-api:2.0.20"
+      ]
+    },
+    {
+      "ref": "part:GWT",
+      "dependsOn": []
+    },
+    {
+      "ref": "part:Guava",
+      "dependsOn": []
+    },
+    {
+      "ref": "part:ThreeTenBP",
+      "dependsOn": []
+    },
+    {
+      "ref": "part:BoostMath",
+      "dependsOn": []
+    },
+    {
+      "ref": "part:ProtocolBuffers",
+      "dependsOn": []
+    },
+    {
+      "ref": "leaflet",
+      "dependsOn": []
+    },
+    {
+      "ref": "geo",
+      "dependsOn": []
+    },
+    {
+      "ref": "asset:ico",
+      "dependsOn": []
+    },
+    {
+      "ref": "asset:branding/runlevel-labs-logo.png",
+      "dependsOn": []
+    },
+    {
+      "ref": "asset:navigation.svg",
+      "dependsOn": []
+    },
+    {
+      "ref": "asset:symbols/aircraft.svg",
+      "dependsOn": []
+    },
+    {
+      "ref": "asset:symbols/boat.svg",
+      "dependsOn": []
+    },
+    {
+      "ref": "asset:symbols/computer.svg",
+      "dependsOn": []
+    },
+    {
+      "ref": "asset:symbols/digipeater.svg",
+      "dependsOn": []
+    },
+    {
+      "ref": "asset:symbols/item.svg",
+      "dependsOn": []
+    },
+    {
+      "ref": "asset:symbols/object.svg",
+      "dependsOn": []
+    },
+    {
+      "ref": "asset:symbols/portable.svg",
+      "dependsOn": []
+    },
+    {
+      "ref": "asset:symbols/station.svg",
+      "dependsOn": []
+    },
+    {
+      "ref": "asset:symbols/vehicle.svg",
+      "dependsOn": []
+    },
+    {
+      "ref": "asset:symbols/weather.svg",
+      "dependsOn": []
+    },
+    {
+      "ref": "runtime",
+      "dependsOn": [
+        "jdk:java.base",
+        "jdk:java.compiler",
+        "jdk:java.datatransfer",
+        "jdk:java.desktop",
+        "jdk:java.instrument",
+        "jdk:java.logging",
+        "jdk:java.management",
+        "jdk:java.management.rmi",
+        "jdk:java.naming",
+        "jdk:java.net.http",
+        "jdk:java.prefs",
+        "jdk:java.rmi",
+        "jdk:java.scripting",
+        "jdk:java.security.jgss",
+        "jdk:java.security.sasl",
+        "jdk:java.smartcardio",
+        "jdk:java.sql",
+        "jdk:java.sql.rowset",
+        "jdk:java.transaction.xa",
+        "jdk:java.xml",
+        "jdk:java.xml.crypto",
+        "jdk:jdk.accessibility",
+        "jdk:jdk.attach",
+        "jdk:jdk.charsets",
+        "jdk:jdk.compiler",
+        "jdk:jdk.crypto.cryptoki",
+        "jdk:jdk.crypto.ec",
+        "jdk:jdk.crypto.mscapi",
+        "jdk:jdk.dynalink",
+        "jdk:jdk.editpad",
+        "jdk:jdk.httpserver",
+        "jdk:jdk.incubator.vector",
+        "jdk:jdk.internal.ed",
+        "jdk:jdk.internal.jvmstat",
+        "jdk:jdk.internal.le",
+        "jdk:jdk.internal.opt",
+        "jdk:jdk.jartool",
+        "jdk:jdk.javadoc",
+        "jdk:jdk.jconsole",
+        "jdk:jdk.jdeps",
+        "jdk:jdk.jdi",
+        "jdk:jdk.jdwp.agent",
+        "jdk:jdk.jfr",
+        "jdk:jdk.jlink",
+        "jdk:jdk.jpackage",
+        "jdk:jdk.jshell",
+        "jdk:jdk.jsobject",
+        "jdk:jdk.jstatd",
+        "jdk:jdk.localedata",
+        "jdk:jdk.management",
+        "jdk:jdk.management.agent",
+        "jdk:jdk.management.jfr",
+        "jdk:jdk.naming.dns",
+        "jdk:jdk.naming.rmi",
+        "jdk:jdk.net",
+        "jdk:jdk.nio.mapmode",
+        "jdk:jdk.random",
+        "jdk:jdk.sctp",
+        "jdk:jdk.security.auth",
+        "jdk:jdk.security.jgss",
+        "jdk:jdk.unsupported",
+        "jdk:jdk.unsupported.desktop",
+        "jdk:jdk.xml.dom",
+        "jdk:jdk.zipfs",
+        "jrt-fs"
+      ]
+    },
+    {
+      "ref": "launcher",
+      "dependsOn": [
+        "asset:ico",
+        "runtime"
+      ]
+    },
+    {
+      "ref": "jrt-fs",
+      "dependsOn": []
+    },
+    {
+      "ref": "jdk:java.base",
+      "dependsOn": [
+        "legal:aes.md",
+        "legal:asm.md",
+        "legal:c-libutl.md",
+        "legal:cldr.md",
+        "legal:icu.md",
+        "legal:public_suffix.md",
+        "legal:siphash.md",
+        "legal:unicode.md",
+        "legal:wepoll.md",
+        "legal:zlib.md"
+      ]
+    },
+    {
+      "ref": "jdk:java.compiler",
+      "dependsOn": []
+    },
+    {
+      "ref": "jdk:java.datatransfer",
+      "dependsOn": []
+    },
+    {
+      "ref": "jdk:java.xml",
+      "dependsOn": [
+        "legal:bcel.md",
+        "legal:dom.md",
+        "legal:jcup.md",
+        "legal:xalan.md",
+        "legal:xerces.md"
+      ]
+    },
+    {
+      "ref": "jdk:java.prefs",
+      "dependsOn": []
+    },
+    {
+      "ref": "jdk:java.desktop",
+      "dependsOn": [
+        "legal:colorimaging.md",
+        "legal:freetype.md",
+        "legal:giflib.md",
+        "legal:harfbuzz.md",
+        "legal:jpeg.md",
+        "legal:lcms.md",
+        "legal:libpng.md",
+        "legal:mesa3d.md"
+      ]
+    },
+    {
+      "ref": "jdk:java.instrument",
+      "dependsOn": []
+    },
+    {
+      "ref": "jdk:java.logging",
+      "dependsOn": []
+    },
+    {
+      "ref": "jdk:java.management",
+      "dependsOn": []
+    },
+    {
+      "ref": "jdk:java.security.sasl",
+      "dependsOn": []
+    },
+    {
+      "ref": "jdk:java.naming",
+      "dependsOn": []
+    },
+    {
+      "ref": "jdk:java.rmi",
+      "dependsOn": []
+    },
+    {
+      "ref": "jdk:java.management.rmi",
+      "dependsOn": []
+    },
+    {
+      "ref": "jdk:java.net.http",
+      "dependsOn": []
+    },
+    {
+      "ref": "jdk:java.scripting",
+      "dependsOn": []
+    },
+    {
+      "ref": "jdk:java.security.jgss",
+      "dependsOn": []
+    },
+    {
+      "ref": "jdk:java.smartcardio",
+      "dependsOn": []
+    },
+    {
+      "ref": "jdk:java.transaction.xa",
+      "dependsOn": []
+    },
+    {
+      "ref": "jdk:java.sql",
+      "dependsOn": []
+    },
+    {
+      "ref": "jdk:java.sql.rowset",
+      "dependsOn": []
+    },
+    {
+      "ref": "jdk:java.xml.crypto",
+      "dependsOn": [
+        "legal:santuario.md"
+      ]
+    },
+    {
+      "ref": "jdk:jdk.accessibility",
+      "dependsOn": []
+    },
+    {
+      "ref": "jdk:jdk.internal.jvmstat",
+      "dependsOn": []
+    },
+    {
+      "ref": "jdk:jdk.attach",
+      "dependsOn": []
+    },
+    {
+      "ref": "jdk:jdk.charsets",
+      "dependsOn": []
+    },
+    {
+      "ref": "jdk:jdk.internal.opt",
+      "dependsOn": [
+        "legal:jopt-simple.md"
+      ]
+    },
+    {
+      "ref": "jdk:jdk.zipfs",
+      "dependsOn": []
+    },
+    {
+      "ref": "jdk:jdk.compiler",
+      "dependsOn": []
+    },
+    {
+      "ref": "jdk:jdk.crypto.ec",
+      "dependsOn": []
+    },
+    {
+      "ref": "jdk:jdk.crypto.cryptoki",
+      "dependsOn": [
+        "legal:pkcs11cryptotoken.md",
+        "legal:pkcs11wrapper.md"
+      ]
+    },
+    {
+      "ref": "jdk:jdk.crypto.mscapi",
+      "dependsOn": []
+    },
+    {
+      "ref": "jdk:jdk.dynalink",
+      "dependsOn": [
+        "legal:dynalink.md"
+      ]
+    },
+    {
+      "ref": "jdk:jdk.internal.ed",
+      "dependsOn": []
+    },
+    {
+      "ref": "jdk:jdk.editpad",
+      "dependsOn": []
+    },
+    {
+      "ref": "jdk:jdk.httpserver",
+      "dependsOn": []
+    },
+    {
+      "ref": "jdk:jdk.incubator.vector",
+      "dependsOn": []
+    },
+    {
+      "ref": "jdk:jdk.internal.le",
+      "dependsOn": [
+        "legal:jline.md"
+      ]
+    },
+    {
+      "ref": "jdk:jdk.jartool",
+      "dependsOn": []
+    },
+    {
+      "ref": "jdk:jdk.javadoc",
+      "dependsOn": [
+        "legal:jquery.md",
+        "legal:jqueryUI.md"
+      ]
+    },
+    {
+      "ref": "jdk:jdk.management",
+      "dependsOn": []
+    },
+    {
+      "ref": "jdk:jdk.management.agent",
+      "dependsOn": []
+    },
+    {
+      "ref": "jdk:jdk.jconsole",
+      "dependsOn": []
+    },
+    {
+      "ref": "jdk:jdk.jdeps",
+      "dependsOn": []
+    },
+    {
+      "ref": "jdk:jdk.jdwp.agent",
+      "dependsOn": []
+    },
+    {
+      "ref": "jdk:jdk.jdi",
+      "dependsOn": []
+    },
+    {
+      "ref": "jdk:jdk.jfr",
+      "dependsOn": []
+    },
+    {
+      "ref": "jdk:jdk.jlink",
+      "dependsOn": []
+    },
+    {
+      "ref": "jdk:jdk.jpackage",
+      "dependsOn": []
+    },
+    {
+      "ref": "jdk:jdk.jshell",
+      "dependsOn": []
+    },
+    {
+      "ref": "jdk:jdk.jsobject",
+      "dependsOn": []
+    },
+    {
+      "ref": "jdk:jdk.jstatd",
+      "dependsOn": []
+    },
+    {
+      "ref": "jdk:jdk.localedata",
+      "dependsOn": [
+        "legal:cldr.md",
+        "legal:thaidict.md"
+      ]
+    },
+    {
+      "ref": "jdk:jdk.management.jfr",
+      "dependsOn": []
+    },
+    {
+      "ref": "jdk:jdk.naming.dns",
+      "dependsOn": []
+    },
+    {
+      "ref": "jdk:jdk.naming.rmi",
+      "dependsOn": []
+    },
+    {
+      "ref": "jdk:jdk.net",
+      "dependsOn": []
+    },
+    {
+      "ref": "jdk:jdk.nio.mapmode",
+      "dependsOn": []
+    },
+    {
+      "ref": "jdk:jdk.random",
+      "dependsOn": []
+    },
+    {
+      "ref": "jdk:jdk.sctp",
+      "dependsOn": []
+    },
+    {
+      "ref": "jdk:jdk.security.auth",
+      "dependsOn": []
+    },
+    {
+      "ref": "jdk:jdk.security.jgss",
+      "dependsOn": []
+    },
+    {
+      "ref": "jdk:jdk.unsupported",
+      "dependsOn": []
+    },
+    {
+      "ref": "jdk:jdk.unsupported.desktop",
+      "dependsOn": []
+    },
+    {
+      "ref": "jdk:jdk.xml.dom",
+      "dependsOn": []
+    },
+    {
+      "ref": "legal:aes.md",
+      "dependsOn": []
+    },
+    {
+      "ref": "legal:asm.md",
+      "dependsOn": []
+    },
+    {
+      "ref": "legal:bcel.md",
+      "dependsOn": []
+    },
+    {
+      "ref": "legal:c-libutl.md",
+      "dependsOn": []
+    },
+    {
+      "ref": "legal:cldr.md",
+      "dependsOn": []
+    },
+    {
+      "ref": "legal:colorimaging.md",
+      "dependsOn": []
+    },
+    {
+      "ref": "legal:dom.md",
+      "dependsOn": []
+    },
+    {
+      "ref": "legal:dynalink.md",
+      "dependsOn": []
+    },
+    {
+      "ref": "legal:freetype.md",
+      "dependsOn": []
+    },
+    {
+      "ref": "legal:giflib.md",
+      "dependsOn": []
+    },
+    {
+      "ref": "legal:harfbuzz.md",
+      "dependsOn": []
+    },
+    {
+      "ref": "legal:icu.md",
+      "dependsOn": []
+    },
+    {
+      "ref": "legal:jcup.md",
+      "dependsOn": []
+    },
+    {
+      "ref": "legal:jline.md",
+      "dependsOn": []
+    },
+    {
+      "ref": "legal:jopt-simple.md",
+      "dependsOn": []
+    },
+    {
+      "ref": "legal:jpeg.md",
+      "dependsOn": []
+    },
+    {
+      "ref": "legal:jquery.md",
+      "dependsOn": []
+    },
+    {
+      "ref": "legal:jqueryUI.md",
+      "dependsOn": []
+    },
+    {
+      "ref": "legal:lcms.md",
+      "dependsOn": []
+    },
+    {
+      "ref": "legal:libpng.md",
+      "dependsOn": []
+    },
+    {
+      "ref": "legal:mesa3d.md",
+      "dependsOn": []
+    },
+    {
+      "ref": "legal:pkcs11cryptotoken.md",
+      "dependsOn": []
+    },
+    {
+      "ref": "legal:pkcs11wrapper.md",
+      "dependsOn": []
+    },
+    {
+      "ref": "legal:public_suffix.md",
+      "dependsOn": []
+    },
+    {
+      "ref": "legal:santuario.md",
+      "dependsOn": []
+    },
+    {
+      "ref": "legal:siphash.md",
+      "dependsOn": []
+    },
+    {
+      "ref": "legal:thaidict.md",
+      "dependsOn": []
+    },
+    {
+      "ref": "legal:unicode.md",
+      "dependsOn": []
+    },
+    {
+      "ref": "legal:wepoll.md",
+      "dependsOn": []
+    },
+    {
+      "ref": "legal:xalan.md",
+      "dependsOn": []
+    },
+    {
+      "ref": "legal:xerces.md",
+      "dependsOn": []
+    },
+    {
+      "ref": "legal:zlib.md",
+      "dependsOn": []
+    },
+    {
+      "ref": "asset:sonde-map.js",
+      "dependsOn": []
+    },
+    {
+      "ref": "asset:sonde-charts.js",
+      "dependsOn": []
+    },
+    {
+      "ref": "asset:style.css",
+      "dependsOn": []
+    }
+  ],
+  "serialNumber": "urn:uuid:a060cbd2-07ff-450f-a5e6-12c3160b633b"
+}

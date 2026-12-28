@@ -19,7 +19,7 @@
         </div>
         <div class="app-meta">
             <a class="brand-link" href="https://www.runlevel-labs.com" target="_blank" rel="noopener">RUNLEVEL LABS</a>
-            <span class="version">v0.9.1</span>
+            <span class="version">v@APP_VERSION@</span>
         </div>
     </header>
     <div class="desktop-shell" id="desktop-shell">
@@ -31,9 +31,11 @@
             <button type="button" data-view="details" data-label="stationDetails" data-title="stationDetails" aria-controls="station-details-view"><svg width="24" height="24" aria-hidden="true"><use href="/navigation.svg#station-details"></use></svg><span data-i18n="stationDetailsNav">Stations­details</span></button>
             <button type="button" data-view="tracking" data-label="nav.tracking" data-title="nav.tracking"><svg width="24" height="24" aria-hidden="true"><use href="/navigation.svg#tracking"></use></svg><span data-i18n="nav.tracking">Tracking</span></button>
             <button type="button" data-view="favorites" data-label="nav.favorites" data-title="nav.favorites"><svg width="24" height="24" aria-hidden="true"><use href="/navigation.svg#favorites"></use></svg><span data-i18n="nav.favorites">Favoriten</span></button>
-            <button type="button" id="messages-nav" data-view="messages" data-title="messages.title" aria-label="Meldungen" aria-controls="messages-panel"><svg width="24" height="24" aria-hidden="true"><use href="/navigation.svg#messages"></use></svg><span data-i18n="messages.title">Meldungen</span><small id="messages-unread" class="messages-unread" aria-hidden="true" hidden></small></button>
+            <button type="button" id="messages-nav" data-view="messages" data-title="messages.title" aria-label="Nachrichten"><svg width="24" height="24" aria-hidden="true"><use href="/navigation.svg#messages"></use></svg><span data-i18n="messages.title">Nachrichten</span><small id="messages-unread" class="messages-unread" aria-hidden="true" hidden></small></button>
+            <button type="button" data-view="sondes" data-label="sondes.title" data-title="sondes.title"><svg width="24" height="24" aria-hidden="true"><use href="/navigation.svg#sondes"></use></svg><span data-i18n="sondes.title">Radiosonden</span></button>
             <button type="button" data-view="settings" data-label="nav.settings" data-title="nav.settings"><svg width="24" height="24" aria-hidden="true"><use href="/navigation.svg#settings"></use></svg><span data-i18n="nav.settings">Einstellungen</span></button>
-            <button type="button" data-view="diagnosis" data-label="nav.diagnosis" data-title="nav.diagnosis"><svg width="24" height="24" aria-hidden="true"><use href="/navigation.svg#diagnosis"></use></svg><span data-i18n="nav.diagnosis">Diagnose</span></button>
+            <button type="button" data-view="packets" data-label="rawMonitor" data-title="rawMonitor"><svg width="24" height="24" aria-hidden="true"><use href="/navigation.svg#packets"></use></svg><span data-i18n="nav.packets">Rohpaketmonitor</span></button>
+            <button type="button" data-view="diagnosis" data-label="diagnostics" data-title="diagnostics"><svg width="24" height="24" aria-hidden="true"><use href="/navigation.svg#diagnosis"></use></svg><span data-i18n="nav.diagnosis">Diagnose</span></button>
             <button type="button" data-view="info" data-label="nav.info" data-title="nav.info"><svg width="24" height="24" aria-hidden="true"><use href="/navigation.svg#info"></use></svg><span data-i18n="nav.info">Info</span></button>
             <button type="button" data-view="quit" data-label="nav.quit" data-title="nav.quit"><svg width="24" height="24" aria-hidden="true"><use href="/navigation.svg#quit"></use></svg><span data-i18n="nav.quit">Beenden</span></button>
             </div>
@@ -57,7 +59,44 @@
         <p id="warning" class="notice warning" role="alert" hidden></p>
         <section class="connection" id="reception-settings" aria-labelledby="connection-title" hidden>
             <div class="connection-setup">
-                <h2 id="connection-title" data-i18n="connection">APRS-IS-Verbindung</h2>
+                <div id="own-settings-entry">
+                    <div class="connection-heading">
+                        <h2 id="connection-title" data-i18n="connection">APRS-IS-Verbindung</h2>
+                        <button id="own-settings-toggle" type="button" aria-expanded="false" aria-controls="own-station-settings" data-i18n="own.title">Eigene Station</button>
+                    </div>
+                    <section id="own-station-settings" class="own-station-settings" aria-labelledby="own-settings-toggle" hidden>
+                        <form id="own-station-form" novalidate>
+                            <fieldset id="own-station-fields" disabled>
+                                <label class="checkbox"><input id="own-station-visible" type="checkbox"><span data-i18n="own.show">Eigene Station auf Karte anzeigen</span></label>
+                                <p class="hint"><span data-i18n="own.callsign">Eigenes Rufzeichen (inkl. SSID)</span> · <output id="own-station-callsign">–</output></p>
+                                <div class="own-station-coordinates">
+                                    <div class="field"><label for="own-latitude" data-i18n="latitude">Breitengrad</label><input id="own-latitude" type="text" inputmode="decimal" maxlength="20" autocomplete="off" required></div>
+                                    <div class="field"><label for="own-longitude" data-i18n="longitude">Längengrad</label><input id="own-longitude" type="text" inputmode="decimal" maxlength="20" autocomplete="off" required></div>
+                                </div>
+                                <div class="actions">
+                                    <button id="own-copy-reception" type="button" data-i18n="own.copy">Empfangsort übernehmen</button>
+                                    <button id="own-pick-start" type="button" data-i18n="own.pick">Position auf Karte auswählen</button>
+                                </div>
+                                <div class="field"><label for="own-symbol" data-i18n="own.symbol">Stationssymbol</label>
+                                    <select id="own-symbol">
+                                        <option value="station" data-i18n="own.symbol.station">Feststation</option>
+                                        <option value="vehicle" data-i18n="own.symbol.vehicle">Mobilstation</option>
+                                        <option value="portable" data-i18n="own.symbol.portable">Portable Station</option>
+                                        <option value="weather" data-i18n="own.symbol.weather">Wetterstation</option>
+                                        <option value="computer" data-i18n="own.symbol.computer">Computerstation</option>
+                                    </select>
+                                </div>
+                                <div class="field"><label for="own-comment" data-i18n="own.comment">Stationskommentar (optional)</label><input id="own-comment" type="text" maxlength="120" autocomplete="off"></div>
+                                <div class="actions">
+                                    <button class="primary" type="submit" data-i18n="own.save">Stationsstandort speichern</button>
+                                    <button id="own-reset" type="button" data-i18n="own.reset">Stationsstandort zurücksetzen</button>
+                                </div>
+                            </fieldset>
+                            <p id="own-feedback" class="hint" role="status" hidden></p>
+                            <p id="own-error" class="error" role="alert" hidden></p>
+                        </form>
+                    </section>
+                </div>
                 <form id="connection-form" novalidate>
                     <div class="fields">
                         <div class="field">
@@ -89,6 +128,7 @@
                                     <option value="100">100 km</option>
                                     <option value="250">250 km</option>
                                     <option value="500">500 km</option>
+                                    <option value="1000" data-i18n="radius1000">1.000 km</option>
                                 </select>
                             </div>
                             <div class="field" id="latitude-field" hidden>
@@ -130,7 +170,12 @@
                         <select id="ui-language"><option value="de" lang="de">Deutsch</option><option value="en" lang="en">English</option></select>
                     </div>
                     <div class="field"><label for="ui-font" data-i18n="fontSize">Schriftgröße</label>
-                        <select id="ui-font"><option value="normal" data-i18n="fontNormal">Normal</option><option value="large" data-i18n="fontLarge">Groß</option><option value="largest" data-i18n="fontLargest">Sehr groß</option></select>
+                        <select id="ui-font">
+                            <option value="small" data-i18n="fontSmall">Klein</option>
+                            <option value="normal" data-i18n="fontNormal" selected>Normal</option>
+                            <option value="large" data-i18n="fontLarge">Groß</option>
+                            <option value="largest" data-i18n="fontLargest">Sehr groß</option>
+                        </select>
                     </div>
                     <label class="checkbox"><input type="checkbox" id="ui-marker-labels"><span data-i18n="markerLabels">Rufzeichen an Kartenmarkern</span></label>
                 </div>
@@ -146,14 +191,29 @@
                 <header class="panel-header map-toolbar">
                     <h2 id="map-title" data-i18n="liveMap">Live-Karte</h2>
                     <div class="map-actions">
+                        <label class="checkbox sonde-toggle"><input id="aprs-layer" type="checkbox" autocomplete="off" checked><span data-i18n="map.aprsStations">APRS-Stationen</span></label>
+                        <label class="checkbox sonde-toggle"><input id="sonde-layer" type="checkbox" autocomplete="off"><span data-i18n="sondes.title">Radiosonden</span></label>
                         <button id="stop-follow" type="button" hidden data-i18n="stopFollow">Verfolgung beenden</button>
+                        <button id="own-center" type="button" hidden disabled data-i18n="own.center">Eigene Station zentrieren</button>
                         <button id="show-area" type="button" disabled data-i18n="area">Empfangsgebiet</button>
                         <button id="fullscreen" type="button" aria-pressed="false" data-i18n="fullscreen">Vollbild</button>
                     </div>
                 </header>
                 <p id="follow-status" class="follow-status" role="status" hidden></p>
+                <div id="own-picker" class="own-picker" aria-labelledby="own-picker-title" hidden>
+                    <p id="own-picker-title" class="hint" role="status" data-i18n="own.pickHelp">Standortauswahl aktiv. Klicke einen Punkt auf der Karte an.</p>
+                    <output id="own-picker-point" hidden></output>
+                    <div class="actions">
+                        <button id="own-pick-confirm" class="primary" type="button" disabled data-i18n="own.confirm">Position bestätigen</button>
+                        <button id="own-pick-cancel" type="button" data-i18n="own.cancel">Auswahl abbrechen</button>
+                    </div>
+                </div>
                 <div class="map-surface">
                     <div id="map" aria-label="Interaktive APRS-Karte" data-label="mapLabel"></div>
+                    <aside id="sonde-info" class="panel" aria-labelledby="sonde-info-name" hidden>
+                        <header><h3 id="sonde-info-name"></h3><button type="button" data-label="close">×</button></header>
+                        <dl></dl>
+                    </aside>
                     <p id="map-message" class="map-message" role="status" data-i18n="mapLoading">Die Karte wird geladen.</p>
                     <div class="map-source" id="map-source" hidden>
                         <a id="attribution" target="_blank" rel="noopener"></a>
@@ -187,42 +247,6 @@
                     </div>
                 </div>
             </section>
-            <section id="messages-panel" class="panel messages-panel" aria-labelledby="messages-heading" hidden>
-                <header class="panel-header">
-                    <h2 id="messages-heading" tabindex="-1" data-i18n="messages.title">Meldungen</h2>
-                    <div class="messages-tools">
-                        <label class="sr-only" for="messages-filter" data-i18n="messages.filter">Meldungen filtern</label>
-                        <select id="messages-filter">
-                            <option value="all" data-i18n="messages.all">Alle</option>
-                            <option value="personal" data-i18n="messages.personal">Persönlich</option>
-                            <option value="public" data-i18n="messages.public">Öffentlich / Status</option>
-                        </select>
-                        <button id="messages-clear" type="button" data-i18n="messages.clear" disabled>Meldungsliste leeren</button>
-                    </div>
-                </header>
-                <div id="messages-confirm" class="messages-confirm" role="group" aria-labelledby="messages-confirm-question" hidden>
-                    <p id="messages-confirm-question" data-i18n="messages.confirm">Alle bisherigen Meldungen leeren?</p>
-                    <div class="actions">
-                        <button id="messages-cancel" type="button" data-i18n="cancel">Abbrechen</button>
-                        <button id="messages-clear-confirm" type="button" data-i18n="messages.clearConfirm">Jetzt leeren</button>
-                    </div>
-                    <p id="messages-error" class="error" role="alert" hidden></p>
-                </div>
-                <p id="messages-empty" class="empty" data-i18n="messages.empty" role="status">Noch keine Meldungen empfangen.</p>
-                <div id="messages-scroll" class="messages-scroll" tabindex="0" role="group" aria-labelledby="messages-heading" hidden>
-                    <table class="messages-table" role="table" aria-labelledby="messages-heading">
-                        <thead role="rowgroup">
-                            <tr role="row">
-                                <th scope="col" role="columnheader" data-i18n="messages.received">Empfangszeit</th>
-                                <th scope="col" role="columnheader" data-i18n="messages.sender">Absender</th>
-                                <th scope="col" role="columnheader" data-i18n="messages.type">Typ</th>
-                                <th scope="col" role="columnheader" data-i18n="messages.text">Meldung</th>
-                            </tr>
-                        </thead>
-                        <tbody id="messages-rows" role="rowgroup"></tbody>
-                    </table>
-                </div>
-            </section>
             <aside id="station-sidebar" class="station-sidebar" aria-label="Stationen und Details" data-label="sidebar">
                 <section class="panel station-panel" aria-labelledby="station-title">
                     <header class="panel-header">
@@ -235,7 +259,7 @@
                         <summary data-i18n="filterLegend">Filter und Legende</summary>
                         <div class="filter-content">
                             <label for="station-category" data-i18n="stationCategory">Stationsart</label>
-                            <select id="station-category"><option value="" data-i18n="allStations">Alle anzeigen</option></select>
+                            <select id="station-category"><option value="" data-i18n="allStations">Alle Stationsarten</option></select>
                             <ul id="symbol-legend" aria-label="Symbollegende" data-label="symbolLegend"></ul>
                         </div>
                     </details>
@@ -263,12 +287,39 @@
             </aside>
         </div>
         <p id="map-save-warning" class="notice warning" role="status" hidden></p>
-        <div class="tools-shelf">
-        <details class="panel packet-monitor" id="packet-monitor">
-            <summary class="panel-header">
-                <span data-i18n="rawMonitor">Rohpaketmonitor</span>
+        <p id="window-warning" class="notice warning" role="alert" data-i18n="windowBlocked" hidden></p>
+        <footer><span id="operating-mode" role="status" data-mode="DISCONNECTED">Nicht verbunden</span><span>© 2026 Runlevel Labs · DH9RAM · Apache-2.0</span></footer>
+        </main>
+    </div>
+    <div id="tool-panels" hidden>
+        <section id="sondes-panel" class="panel sondes-panel" aria-labelledby="sondes-heading">
+            <div class="sondes-sidebar">
+                <div class="panel-header">
+                    <h2 id="sondes-heading" data-i18n="sondes.title">Radiosonden</h2>
+                    <span class="muted" id="sondes-count"></span>
+                </div>
+                <div id="sondes-list" role="group" data-label="sondes.title"></div>
+            </div>
+            <p id="sondes-state" role="status"></p>
+            <section id="sondes-detail" aria-labelledby="sonde-name" tabindex="0" hidden>
+                <div class="panel-header">
+                    <h2 id="sonde-name"></h2>
+                    <strong id="sonde-freshness"></strong>
+                    <button id="sonde-show-map" type="button" data-i18n="sondes.showMap" disabled>Auf Karte anzeigen</button>
+                </div>
+                <div class="sonde-tabs" role="tablist" aria-labelledby="sonde-name">
+                    <button id="sonde-telemetry-tab" type="button" role="tab" aria-selected="true" aria-controls="sonde-fields" data-i18n="sondes.telemetry">Telemetrie</button>
+                    <button id="sonde-history-tab" type="button" role="tab" aria-selected="false" aria-controls="sonde-history" tabindex="-1" data-i18n="sondes.history">Verlauf</button>
+                </div>
+                <div id="sonde-fields" role="tabpanel" aria-labelledby="sonde-telemetry-tab" tabindex="0"></div>
+                <div id="sonde-history" role="tabpanel" aria-labelledby="sonde-history-tab" tabindex="0" hidden></div>
+            </section>
+        </section>
+        <section class="panel packet-monitor" id="packet-monitor">
+            <header class="panel-header">
+                <h2 data-i18n="rawMonitor">Rohpaketmonitor</h2>
                 <span id="count"></span>
-            </summary>
+            </header>
             <p id="empty" class="empty" data-i18n="packetsEmpty">Hier erscheinen die empfangenen APRS-Rohpakete.</p>
             <div class="packet-scroll" id="packet-scroll" role="region" aria-label="Empfangene APRS-Rohpakete" data-label="packetList" tabindex="0" hidden>
                 <table>
@@ -278,12 +329,14 @@
                     <tbody id="packets"></tbody>
                 </table>
             </div>
-        </details>
-        <details class="panel packet-monitor" id="reception-diagnostics">
-            <summary class="panel-header" data-i18n="diagnostics">Empfangsdiagnose</summary>
+        </section>
+        <section class="panel packet-monitor" id="reception-diagnostics">
+            <header class="panel-header"><h2 data-i18n="diagnostics">Empfangsdiagnose</h2></header>
             <dl class="diagnostics">
                 <div><dt data-i18n="tcp">TCP-Verbindung</dt><dd id="diag-tcp">–</dd></div>
                 <div><dt data-i18n="server">Server</dt><dd id="diag-server">–</dd></div>
+                <div><dt data-i18n="failover">Serverwechsel</dt><dd id="diag-failover">–</dd></div>
+                <div><dt data-i18n="connectionError">Letzter Verbindungsfehler</dt><dd id="diag-error">–</dd></div>
                 <div><dt data-i18n="login">APRS-IS-Login</dt><dd id="diag-login">–</dd></div>
                 <div><dt data-i18n="loginLine">Gesendete Loginzeile</dt><dd id="diag-login-line">–</dd></div>
                 <div><dt data-i18n="loginResponse">Loginantwort</dt><dd id="diag-login-response">–</dd></div>
@@ -294,10 +347,53 @@
                 <div><dt data-i18n="lastResponse">Letzte Serverantwort</dt><dd id="diag-response">–</dd></div>
                 <div><dt data-i18n="reconnects">Wiederverbindungsversuche</dt><dd id="diag-reconnects">–</dd></div>
             </dl>
-        </details>
-        </div>
-        <footer><span data-i18n="rxOnly">Nur Empfang</span><span>© 2026 Runlevel Labs · DH9RAM · Apache-2.0</span></footer>
-        </main>
+        </section>
+        <section id="messages-panel" class="panel messages-panel" aria-labelledby="messages-heading">
+            <section class="messages-conversations" aria-labelledby="messages-heading">
+                <header class="panel-header">
+                    <h2 id="messages-heading" tabindex="-1" data-i18n="messages.title">Nachrichten</h2>
+                </header>
+                <div class="messages-tools">
+                    <label class="sr-only" for="messages-search" data-i18n="messages.search">Rufzeichen suchen</label>
+                    <input id="messages-search" type="search" placeholder="Rufzeichen suchen" data-placeholder="messages.search" autocomplete="off" spellcheck="false">
+                    <label class="sr-only" for="messages-filter" data-i18n="messages.filter">Nachrichten filtern</label>
+                    <select id="messages-filter">
+                        <option value="all" data-i18n="messages.all">Alle</option>
+                        <option value="personal" data-i18n="messages.personal">Eigene Nachrichten</option>
+                        <option value="foreign" data-i18n="messages.foreign">Fremdadressiert</option>
+                        <option value="public" data-i18n="messages.public">Öffentlich / Status</option>
+                    </select>
+                    <label class="messages-monitor-toggle">
+                        <input id="messages-worldwide" type="checkbox" aria-describedby="messages-worldwide-status" disabled>
+                        <span data-i18n="messages.worldwide">Weltweiter APRS-Nachrichtenmonitor</span>
+                    </label>
+                    <span id="messages-worldwide-status" class="muted" role="status"></span>
+                </div>
+                <p id="messages-load" class="empty" role="status"></p>
+                <ul id="messages-conversation-list" class="messages-conversation-list" aria-label="Konversationen" data-label="messages.conversations"></ul>
+                <div class="messages-management">
+                    <button id="messages-clear" type="button" data-i18n="messages.clear" disabled>Nachrichtenliste leeren</button>
+                    <div id="messages-confirm" class="messages-confirm" role="group" aria-labelledby="messages-confirm-question" hidden>
+                        <p id="messages-confirm-question" data-i18n="messages.confirm">Alle bisherigen Nachrichten leeren?</p>
+                        <div class="actions">
+                            <button id="messages-cancel" type="button" data-i18n="cancel">Abbrechen</button>
+                            <button id="messages-clear-confirm" type="button" data-i18n="messages.clearConfirm">Jetzt leeren</button>
+                        </div>
+                        <p id="messages-error" class="error" role="alert" hidden></p>
+                    </div>
+                </div>
+            </section>
+            <section class="messages-thread" aria-labelledby="messages-partner">
+                <header class="panel-header">
+                    <h3 id="messages-partner" tabindex="-1" data-i18n="messages.history">Nachrichtenverlauf</h3>
+                    <span id="messages-connection" class="muted" role="status"></span>
+                </header>
+                <p id="messages-no-selection" class="empty" data-i18n="messages.select">Wähle eine Konversation aus.</p>
+                <div id="messages-scroll" class="messages-scroll" tabindex="0" role="group" aria-labelledby="messages-partner" hidden>
+                    <ol id="messages-rows" class="messages-history"></ol>
+                </div>
+            </section>
+        </section>
     </div>
     <dialog id="info-dialog" aria-labelledby="info-title">
         <span class="sr-only" id="info-title" data-i18n="nav.info">Info</span>
@@ -306,7 +402,7 @@
                 <img src="/branding/runlevel-labs-logo.png" width="360" height="332" alt="">
             </a>
             <h2 tabindex="-1" autofocus><span>RUNLEVEL LABS</span> Packet Monitor</h2>
-            <p id="info-version">v0.9.1</p>
+            <p id="info-version">v@APP_VERSION@</p>
             <p class="info-edition" data-i18n="infoEdition">Weihnachtsedition 2026</p>
         </header>
         <div class="info-summary">

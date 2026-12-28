@@ -1,4 +1,5 @@
 import org.gradle.api.artifacts.component.ModuleComponentIdentifier
+import java.util.Properties
 
 plugins {
     kotlin("jvm") version "2.4.21"
@@ -6,7 +7,22 @@ plugins {
 }
 
 group = "runlevel.aprs"
-version = "0.9.1"
+val versionFile = layout.projectDirectory.file("gradle/version.properties")
+val applicationVersion = Properties().apply {
+    versionFile.asFile.inputStream().use(::load)
+}.getProperty("version")
+version = applicationVersion
+
+tasks.distZip { archiveClassifier.set("Public") }
+tasks.distTar { archiveClassifier.set("Public") }
+
+tasks.processResources {
+    inputs.property("applicationVersion", applicationVersion)
+    from(versionFile)
+    filesMatching("web/index.html") {
+        filter { line -> line.replace("@APP_VERSION@", applicationVersion) }
+    }
+}
 
 kotlin {
     jvmToolchain(21)

@@ -2,7 +2,7 @@ package runlevel.aprs
 
 import java.time.Instant
 
-internal data class ReceivedPacket(val receivedAt: Instant, val raw: String)
+internal data class ReceivedPacket(val receivedAt: Instant, val raw: String, val receivedTick: Long = System.nanoTime())
 
 internal data class PacketSnapshot(val packets: List<ReceivedPacket>, val packetsLastMinute: Long)
 
@@ -23,9 +23,14 @@ internal class PacketStore(private val monotonicMillis: () -> Long = {
         if (latest?.millis == now) latest.count++ else arrivals.addLast(Arrival(now))
         recentCount++
         val packet = ReceivedPacket(Instant.now(), raw)
+        addTechnical(packet)
+        return packet
+    }
+
+    @Synchronized
+    fun addTechnical(packet: ReceivedPacket) {
         if (packets.size == CAPACITY) packets.removeFirst()
         packets.addLast(packet)
-        return packet
     }
 
     @Synchronized

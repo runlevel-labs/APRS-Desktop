@@ -29,9 +29,14 @@ The default map displays OpenStreetMap data © OpenStreetMap contributors
 under ODbL 1.0. See https://www.openstreetmap.org/copyright and the attribution
 on the map. The public tile service has a separate usage policy.
 
-The 0.9.1 product PDF embeds Lato Regular and Bold 2.015.
+The German and English Public 1.0.0 manuals embed Lato Regular and Bold 2.015.
 Copyright (c) 2011-2015 by tyPoland Lukasz Dziedzic, with Reserved Font Name
 "Lato". See licenses/lato-OFL.txt for the SIL Open Font License 1.1.
+
+The RUNLEVEL LABS logo is an original design by RUNLEVEL LABS.
+The Windows icon is derived from the project logo.
+
+Third-party APRS-IS traffic is outside the project code license.
 
 The historical project concept PDF used Lato and DejaVu Sans Mono subsets.
 The DejaVu font project provides its license and upstream notices at
@@ -40,3 +45,19 @@ https://dejavu-fonts.github.io/License.html.
 APRS is a U.S. registered trademark of Tucson Amateur Packet Radio
 Corporation (registration 2,058,846). Trademark rights are separate
 from the project's software license.
+
+The Windows portable edition includes Eclipse Temurin 21.0.13.1+2.
+See runtime/legal/ and licenses/TEMURIN-RUNTIME.md for the runtime terms
+and corresponding sources. The Apache license covers the project code.
+
+Windows portable runtime acknowledgments
+
+This software is based in part on the work of the Independent JPEG Group.
+This software is based in part on the work of the FreeType Team.
+Portions of this software are copyright © 2026 The FreeType Project (https://freetype.org). All rights reserved.
+This product includes software developed by IAIK of Graz University of Technology.
+
+Original terms in the Windows package
+  runtime/legal/java.desktop/jpeg.md
+  runtime/legal/java.desktop/freetype.md
+  runtime/legal/jdk.crypto.cryptoki/pkcs11wrapper.md

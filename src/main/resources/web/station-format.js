@@ -50,7 +50,7 @@ export function reportAge(receivedAt, now) {
     return { label, stale: minutes >= 30 };
 }
 
-const mercatorLimit = 85.0511287798066;
+export const mercatorLimit = 85.0511287798066;
 
 export function coordinates(latitude, longitude) {
     if (!Number.isFinite(latitude) || !Number.isFinite(longitude) ||

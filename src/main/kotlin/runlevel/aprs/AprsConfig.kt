@@ -1,15 +1,18 @@
 package runlevel.aprs
 
 import java.util.Locale
+import java.util.Properties
 
-internal const val APP_CLIENT_VERSION = "0.9.1"
+internal val APP_CLIENT_VERSION = Properties().apply {
+    requireNotNull(AprsConfig::class.java.getResourceAsStream("/version.properties")).use(::load)
+}.getProperty("version")
 
 internal class AprsConfig(
     callsign: String = "",
     watch: String = "",
     filter: String = "",
-    val host: String = "euro.aprs2.net",
-    val port: Int = 14580,
+    val host: String = DEFAULT_HOST,
+    val port: Int = DEFAULT_PORT,
     val area: ReceptionArea? = null,
 ) {
     val callsign = normalizeCallsign(callsign, OWN_CALLSIGN, OWN_CALLSIGN_ERROR).removeSuffix("-0")
@@ -36,6 +39,8 @@ internal class AprsConfig(
     }
 
     companion object {
+        const val DEFAULT_HOST = "euro.aprs2.net"
+        const val DEFAULT_PORT = 14580
         private val OWN_CALLSIGN = Regex("[A-Za-z0-9]{3,6}(?:-(?:[0-9]|1[0-5]))?")
         private val TARGET_CALLSIGN = Regex("[A-Za-z0-9]{1,6}(?:-(?:[0-9]|1[0-5]))?")
         private const val OWN_CALLSIGN_ERROR =

@@ -54,6 +54,8 @@ edge-profile*/
 .env.*
 .envrc
 settings.json
+message-ids/
+beacon-cooldown/
 map-provider.json
 local.properties
 /gradle.properties

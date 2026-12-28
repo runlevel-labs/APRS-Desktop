@@ -1,6 +1,6 @@
-# Fremdlizenzinventar für RUNLEVEL LABS Packet Monitor 0.9.1
+# Fremdlizenzinventar für RUNLEVEL LABS Packet Monitor 1.0.0
 
-Lizenzprüfung vom 4. Dezember 2026, Abgleich mit dem fertigen Portable-ZIP und der Produkt-PDF am 9. Dezember 2026. Der eigene Projektcode einschließlich `aprs-decoder` verwendet Apache-2.0. Der Lizenzbericht dokumentiert die geprüften Artefakte und offenen Freigabepunkte. [Lizenzbericht](docs/lizenzbericht-0.9.1.md) · [Apache-2.0](LICENSE) · [NOTICE](NOTICE)
+Public 1.0.0 · Windows x64. Grundlage ist das Inventar vom 16.12.2026. Anwendung und Decoder stehen unter [Apache-2.0](LICENSE). Für Fremdanteile gelten die jeweiligen Bedingungen. [NOTICE](NOTICE) · [Übersicht](THIRD-PARTY.md)
 
 ## Mitgelieferte Originalhinweise und Fremddaten
 
@@ -12,19 +12,23 @@ Lizenzprüfung vom 4. Dezember 2026, Abgleich mit dem fertigen Portable-ZIP und 
 | Ktor CIO | 3.6.2 | Apache-2.0. [Ktor-Originalhinweise](licenses/ktor-THIRDPARTY.md) |
 | Typesafe Config und JetBrains Annotations | 1.4.10 und 23.0.0 | Apache-2.0. [Lizenztext](LICENSE) |
 | SLF4J API und JDK14-Binding | 2.0.20 | MIT. Der vollständige Originaltext ist in beiden JARs gleich. [Lizenztext](licenses/slf4j-LICENSE.txt) |
-| Leaflet JavaScript, CSS und fünf PNGs | 1.9.4 | BSD-2-Clause. Der JavaScript-Datei wurde der Verweis auf die ausgelassene Debug-Source-Map entnommen. [Original-Lizenz](src/main/resources/web/vendor/leaflet/LICENSE) · [Paketmetadaten und Tarball-Integrität](https://registry.npmjs.org/leaflet/1.9.4) |
+| Leaflet JavaScript, CSS und fünf PNGs | 1.9.4 | BSD-2-Clause. Der JavaScript-Datei wurde der Verweis auf die ausgelassene Debug-Source-Map entnommen. [Original-Lizenz](https://github.com/Leaflet/Leaflet/blob/v1.9.4/LICENSE) · [Paketmetadaten und Tarball-Integrität](https://registry.npmjs.org/leaflet/1.9.4) |
 | Bearbeitetes GeoNames-Ortsverzeichnis | 01.12.2026 | CC BY 4.0. [Attribution, Importänderungen und Prüfsummen](licenses/geonames-NOTICE.md) |
-| Lato Regular und Bold 2.015 | Eingebettete TrueType-Teilmengen in der separaten Produkt-PDF 0.9.1 | SIL OFL 1.1. Die eingebetteten Namensfelder nennen © 2011–2015 tyPoland/Łukasz Dziedzic und den Reserved Font Name „Lato“. [OFL-Originaltext](licenses/lato-OFL.txt) · [Upstream-Metadaten](https://github.com/google/fonts/blob/main/ofl/lato/METADATA.pb) |
+| Lato Regular und Bold 2.015 | Eingebettete TrueType-Teilmengen in den beiden Public-Handbüchern für 1.0.0 | SIL OFL 1.1. Die eingebetteten Namensfelder nennen © 2011–2015 tyPoland/Łukasz Dziedzic und den Reserved Font Name „Lato“. [OFL-Originaltext](licenses/lato-OFL.txt) · [Upstream-Metadaten](https://github.com/google/fonts/blob/main/ofl/lato/METADATA.pb) |
 | OpenStreetMap | Laufender Datenstand, historische Kartenbilder | ODbL 1.0. Der Kartenservice hat eigene Nutzungsbedingungen. [Copyright und Datenlizenz](https://www.openstreetmap.org/copyright) · [Tile Usage Policy](https://operations.osmfoundation.org/policies/tiles/) |
 | APRS-IS | Live-Feed | Technische Betriebsbedingungen des Anbieters. Empfangsinhalte fallen nicht unter die Projektlizenz. [APRS-IS](https://www.aprs-is.net/Connecting.aspx) · [Tier 2](https://aprs2.net/) |
 
-Das geprüfte Portable-ZIP enthält den Apache-Lizenztext und die zum Build gehörenden Fassungen von `NOTICE`, Inventar und Lizenzübersicht. Die Leaflet-Lizenz liegt unter `licenses/leaflet-LICENSE.txt`, die Originalhinweise der Java-Laufzeit stehen in `runtime/legal/`. Die Original-Lizenztexte sind in den Fremd-JARs enthalten. [ZIP-Prüfstand](docs/windows-packaging.md#portable-paket-091)
+Unter `app/` liegen zwei Projekt-JARs und 21 externe JARs. Nur die beiden SLF4J-JARs enthalten im Dateinamensabgleich eigene LICENSE-, COPYING- oder NOTICE-Einträge. Beide enthalten denselben MIT-Text in `META-INF/LICENSE.txt`. Die 19 weiteren externen JARs sind über Apache-2.0 und die zugeordneten Fremdhinweise dokumentiert. [LICENSE](LICENSE), [NOTICE](NOTICE), die separaten Texte unter `licenses/` und alle eingebetteten Hinweise gemeinsam erhalten. Die Laufzeit bringt zusätzlich `runtime/lib/jrt-fs.jar` mit.
 
-Die portable Browseroberfläche verwendet die auf dem Rechner verfügbaren Systemschriften. Die Dateiprüfung des ZIPs, seiner JARs und der Java-Module ergab keine Schriftdateien. Die Produkt-PDF wird separat bereitgestellt. Der im historischen `NOTICE` genannte DejaVu Sans Mono betrifft den früheren Konzept-PDF-Entwurf. Für dessen gesonderte Weitergabe sind die zugehörigen DejaVu-Hinweise maßgeblich. [Schriftenprüfung](docs/lizenzbericht-0.9.1.md#javascript-icons-grafiken-und-schriften) · [DejaVu-Projektlizenz](https://dejavu-fonts.github.io/License.html)
+Das RUNLEVEL-LABS-Logo ist eine eigene Gestaltung von RUNLEVEL LABS. Das Windows-ICO leitet sich daraus ab. Die zehn Stations-SVGs, das Navigations-Sprite und die im Projektcode gezeichneten Radiosondengrafiken sind separat erfasst. Die Bestätigung zum Logo gilt ausschließlich für dessen Gestaltung. Die abschließende Rechtebestätigung für die übrigen Symbole bleibt offen. Leaflet-Bilder unterliegen der eigenen BSD-Lizenz.
+
+Public meldet sich bei APRS-IS ausschließlich mit pass -1 an. Die Ausgabe hat keine Funktion zur Einspeisung von APRS-Paketen. Vor einer Weitergabe sind die Dienstbedingungen für die Kachelnutzung zu berücksichtigen. Es liegt keine allgemeine Betreiberfreigabe vor.
+
+Die portable Oberfläche nutzt Systemschriften. DejaVu Sans Mono betrifft ausschließlich den früheren Konzeptentwurf. Bei dessen Verteilung die [DejaVu-Hinweise](https://dejavu-fonts.github.io/License.html) beachten.
 
 ## Aufgelöster Gradle-Graph
 
-Laufzeit und Test beziehen sich auf die Vereinigungsmenge aus jeweiligem Compile- und Runtime-Classpath des Hauptprojekts. Build umfasst die Plugin- und Kotlin-Compiler-Konfigurationen. **Direkt** bezeichnet eine Deklaration im Projekt oder die vom Kotlin-Plugin automatisch hinzugefügte Standardbibliothek. Die übrigen Einträge sind transitiv oder Varianten-/Plattformmetadaten. Die Zuordnung von BOMs und plattformneutralen Kotlin-Metadaten führt keine zusätzlichen JARs in das Windows-Paket ein.
+Laufzeit und Test beziehen sich auf die Vereinigungsmenge aus jeweiligem Compile- und Runtime-Classpath von Hauptprojekt und Decoder. Build umfasst die Plugin- und Kotlin-Compiler-Konfigurationen. **Direkt** bezeichnet eine Deklaration im Projekt oder eine vom Kotlin-Plugin automatisch hinzugefügte direkte Abhängigkeit. Die übrigen Einträge sind transitiv oder Varianten-/Plattformmetadaten. Annotations 13.0 gehört u. a. zum isolierten Decoder-Klassenpfad. Im Windows-Paket liegt nur 23.0.0. Die Zuordnung von BOMs und plattformneutralen Kotlin-Metadaten führt keine zusätzlichen JARs in das Windows-Paket ein.
 
 | Maven-Koordinate mit Version | Verwendung | Auflösung | Lizenz | Nachweis |
 | --- | --- | --- | --- | --- | --- |
@@ -55,9 +59,9 @@ Laufzeit und Test beziehen sich auf die Vereinigungsmenge aus jeweiligem Compile
 | `org.jetbrains.kotlin:fus-statistics-gradle-plugin:2.4.21` | Build | Transitiv | Apache-2.0 | [POM](https://repo.maven.apache.org/maven2/org/jetbrains/kotlin/fus-statistics-gradle-plugin/2.4.21/fus-statistics-gradle-plugin-2.4.21.pom) |
 | `org.jetbrains.kotlin:kotlin-build-statistics:2.4.21` | Build | Transitiv | Apache-2.0 | [POM](https://repo.maven.apache.org/maven2/org/jetbrains/kotlin/kotlin-build-statistics/2.4.21/kotlin-build-statistics-2.4.21.pom) |
 | `org.jetbrains.kotlin:kotlin-build-tools-api:2.4.21` | Build | Transitiv | Apache-2.0 | [POM](https://repo.maven.apache.org/maven2/org/jetbrains/kotlin/kotlin-build-tools-api/2.4.21/kotlin-build-tools-api-2.4.21.pom) |
-| `org.jetbrains.kotlin:kotlin-build-tools-compat:2.4.21` | Build | Transitiv | Apache-2.0 | [POM](https://repo.maven.apache.org/maven2/org/jetbrains/kotlin/kotlin-build-tools-compat/2.4.21/kotlin-build-tools-compat-2.4.21.pom) |
+| `org.jetbrains.kotlin:kotlin-build-tools-compat:2.4.21` | Build | Automatisch direkt | Apache-2.0 | [POM](https://repo.maven.apache.org/maven2/org/jetbrains/kotlin/kotlin-build-tools-compat/2.4.21/kotlin-build-tools-compat-2.4.21.pom) |
 | `org.jetbrains.kotlin:kotlin-build-tools-cri-impl:2.4.21` | Build | Transitiv | Apache-2.0 | [POM](https://repo.maven.apache.org/maven2/org/jetbrains/kotlin/kotlin-build-tools-cri-impl/2.4.21/kotlin-build-tools-cri-impl-2.4.21.pom) |
-| `org.jetbrains.kotlin:kotlin-build-tools-impl:2.4.21` | Build | Transitiv | Apache-2.0 | [POM](https://repo.maven.apache.org/maven2/org/jetbrains/kotlin/kotlin-build-tools-impl/2.4.21/kotlin-build-tools-impl-2.4.21.pom) |
+| `org.jetbrains.kotlin:kotlin-build-tools-impl:2.4.21` | Build | Automatisch direkt | Apache-2.0 | [POM](https://repo.maven.apache.org/maven2/org/jetbrains/kotlin/kotlin-build-tools-impl/2.4.21/kotlin-build-tools-impl-2.4.21.pom) |
 | `org.jetbrains.kotlin:kotlin-compiler-embeddable:2.4.21` | Build | Transitiv | Apache-2.0 | [POM](https://repo.maven.apache.org/maven2/org/jetbrains/kotlin/kotlin-compiler-embeddable/2.4.21/kotlin-compiler-embeddable-2.4.21.pom) |
 | `org.jetbrains.kotlin:kotlin-compiler-runner:2.4.21` | Build | Transitiv | Apache-2.0 | [POM](https://repo.maven.apache.org/maven2/org/jetbrains/kotlin/kotlin-compiler-runner/2.4.21/kotlin-compiler-runner-2.4.21.pom) |
 | `org.jetbrains.kotlin:kotlin-daemon-client:2.4.21` | Build | Transitiv | Apache-2.0 | [POM](https://repo.maven.apache.org/maven2/org/jetbrains/kotlin/kotlin-daemon-client/2.4.21/kotlin-daemon-client-2.4.21.pom) |
@@ -74,7 +78,7 @@ Laufzeit und Test beziehen sich auf die Vereinigungsmenge aus jeweiligem Compile
 | `org.jetbrains.kotlin:kotlin-reflect:2.3.21` | Laufzeit, Test | Transitiv | Apache-2.0 plus BSD-3-Clause für Protobuf-Anteile | [POM](https://repo.maven.apache.org/maven2/org/jetbrains/kotlin/kotlin-reflect/2.3.21/kotlin-reflect-2.3.21.pom) |
 | `org.jetbrains.kotlin:kotlin-script-runtime:2.4.21` | Build | Transitiv | Apache-2.0 | [POM](https://repo.maven.apache.org/maven2/org/jetbrains/kotlin/kotlin-script-runtime/2.4.21/kotlin-script-runtime-2.4.21.pom) |
 | `org.jetbrains.kotlin:kotlin-scripting-common:2.4.21` | Build | Transitiv | Apache-2.0 | [POM](https://repo.maven.apache.org/maven2/org/jetbrains/kotlin/kotlin-scripting-common/2.4.21/kotlin-scripting-common-2.4.21.pom) |
-| `org.jetbrains.kotlin:kotlin-scripting-compiler-embeddable:2.4.21` | Build | Transitiv | Apache-2.0 | [POM](https://repo.maven.apache.org/maven2/org/jetbrains/kotlin/kotlin-scripting-compiler-embeddable/2.4.21/kotlin-scripting-compiler-embeddable-2.4.21.pom) |
+| `org.jetbrains.kotlin:kotlin-scripting-compiler-embeddable:2.4.21` | Build | Automatisch direkt | Apache-2.0 | [POM](https://repo.maven.apache.org/maven2/org/jetbrains/kotlin/kotlin-scripting-compiler-embeddable/2.4.21/kotlin-scripting-compiler-embeddable-2.4.21.pom) |
 | `org.jetbrains.kotlin:kotlin-scripting-compiler-impl-embeddable:2.4.21` | Build | Transitiv | Apache-2.0 | [POM](https://repo.maven.apache.org/maven2/org/jetbrains/kotlin/kotlin-scripting-compiler-impl-embeddable/2.4.21/kotlin-scripting-compiler-impl-embeddable-2.4.21.pom) |
 | `org.jetbrains.kotlin:kotlin-scripting-jvm:2.4.21` | Build | Transitiv | Apache-2.0 | [POM](https://repo.maven.apache.org/maven2/org/jetbrains/kotlin/kotlin-scripting-jvm/2.4.21/kotlin-scripting-jvm-2.4.21.pom) |
 | `org.jetbrains.kotlin:kotlin-stdlib:2.4.21` | Laufzeit, Test, Build | Automatisch direkt | Apache-2.0 plus BSD-3-Clause und BSL-1.0 für Teile | [POM](https://repo.maven.apache.org/maven2/org/jetbrains/kotlin/kotlin-stdlib/2.4.21/kotlin-stdlib-2.4.21.pom) |
@@ -95,7 +99,7 @@ Laufzeit und Test beziehen sich auf die Vereinigungsmenge aus jeweiligem Compile
 | `org.jetbrains.kotlinx:kotlinx-serialization-core:1.13.0` | Laufzeit, Test | Transitiv | Apache-2.0 | [POM](https://repo.maven.apache.org/maven2/org/jetbrains/kotlinx/kotlinx-serialization-core/1.13.0/kotlinx-serialization-core-1.13.0.pom) |
 | `org.jetbrains.kotlinx:kotlinx-serialization-json-jvm:1.13.0` | Laufzeit, Test | Transitiv | Apache-2.0 | [POM](https://repo.maven.apache.org/maven2/org/jetbrains/kotlinx/kotlinx-serialization-json-jvm/1.13.0/kotlinx-serialization-json-jvm-1.13.0.pom) |
 | `org.jetbrains.kotlinx:kotlinx-serialization-json:1.13.0` | Laufzeit, Test | Direkt | Apache-2.0 | [POM](https://repo.maven.apache.org/maven2/org/jetbrains/kotlinx/kotlinx-serialization-json/1.13.0/kotlinx-serialization-json-1.13.0.pom) |
-| `org.jetbrains:annotations:13.0` | Build | Transitiv | Apache-2.0 | [POM](https://repo.maven.apache.org/maven2/org/jetbrains/annotations/13.0/annotations-13.0.pom) |
+| `org.jetbrains:annotations:13.0` | Laufzeit, Test, Build | Transitiv | Apache-2.0 | [POM](https://repo.maven.apache.org/maven2/org/jetbrains/annotations/13.0/annotations-13.0.pom) |
 | `org.jetbrains:annotations:23.0.0` | Laufzeit, Test | Transitiv | Apache-2.0 | [POM](https://repo.maven.apache.org/maven2/org/jetbrains/annotations/23.0.0/annotations-23.0.0.pom) |
 | `org.junit.jupiter:junit-jupiter-api:5.14.4` | Test | Direkt | EPL-2.0 | [POM](https://repo.maven.apache.org/maven2/org/junit/jupiter/junit-jupiter-api/5.14.4/junit-jupiter-api-5.14.4.pom) |
 | `org.junit.jupiter:junit-jupiter-engine:5.14.4` | Test | Direkt | EPL-2.0 | [POM](https://repo.maven.apache.org/maven2/org/junit/jupiter/junit-jupiter-engine/5.14.4/junit-jupiter-engine-5.14.4.pom) |
@@ -275,9 +279,13 @@ Die folgende Liste stammt aus den kompilierten NPM-Sidecars der beiden untersuch
 
 Beim lokalen Testwerkzeug fehlt der vollständige Lizenztext zu `proxy-agent-negotiate@1.1.0` im Playwright-Sidecar. Das Paketmanifest nennt MIT. Vor einer eigenständigen Weitergabe dieses Testwerkzeugs den ursprünglichen Copyright- und Lizenztext ermitteln und ergänzen. Das APRS-Paket enthält dieses Tool nicht. [NPM-Metadaten](https://registry.npmjs.org/proxy-agent-negotiate/1.1.0)
 
+Playwright Core 1.62.1 enthält außerdem `webp_codec.LICENSE` mit Hinweisen zu libwebp (BSD-3-Clause), Emscripten (MIT oder NCSA), Node.js-Anteilen und musl (MIT). Diese Werkzeuge werden nicht mit der Anwendung ausgeliefert.
+
 ## Windows-Portable-Paket und Java-Bestandteile
 
-Das Portable-ZIP enthält Eclipse Temurin 21.0.13.1+2 x64 für Windows. Die 225 Originaldateien unter `runtime/legal/` stimmen bytegenau mit der dokumentierten Referenz überein. Komponentendateien ohne separate Versionsangabe werden durch die Temurin-Version identifiziert. Der native Launcher stammt aus der Temurin-`jpackage`-Vorlage. Für die entsprechend gekennzeichneten Teile gilt GPL-2.0-only mit Classpath Exception. [Temurin-Release](https://github.com/adoptium/temurin21-binaries/releases/tag/jdk-21.0.13.1%2B2) · [Runtime-Quellnachweis](packaging/windows/TEMURIN-RUNTIME.md) · [OpenJDK](https://openjdk.org/legal/)
+Das Portable-ZIP enthält Eclipse Temurin 21.0.13.1+2 x64 für Windows. Die 225 Originaldateien unter `runtime/legal/` stimmen bytegenau mit der dokumentierten Referenz überein. Komponentendateien ohne separate Versionsangabe werden durch die Temurin-Version identifiziert. Der native Launcher stammt aus der Temurin-`jpackage`-Vorlage. Für die entsprechend gekennzeichneten Teile gilt GPL-2.0-only mit Classpath Exception. [Temurin-Release](https://github.com/adoptium/temurin21-binaries/releases/tag/jdk-21.0.13.1%2B2) · [OpenJDK](https://openjdk.org/legal/)
+
+Im Windows-Prüfpaket liegen die OpenJDK-Texte unter `runtime/legal/`, die Quellenübersicht unter `licenses/TEMURIN-RUNTIME.md`. Die Angaben zu IJG, FreeType und IAIK stehen in [NOTICE](NOTICE) und der Windows-README. Die vollständigen Herstellertexte bleiben maßgeblich.
 
 | Herstellerdatei | Bestandteil und Version | Eigene Lizenz bzw. Anbieterhinweis |
 | --- | --- | --- |
@@ -289,21 +297,21 @@ Das Portable-ZIP enthält Eclipse Temurin 21.0.13.1+2 x64 für Windows. Die 225 
 | `colorimaging.md` | Eastman Kodak Farbmanagement-Anteile 1991–2003 | Kodak-Copyrightnachweis in OpenJDK |
 | `dom.md` | DOM Level 3 Core 1.0 | W3C Software Notice and License |
 | `dynalink.md` | Dynalink 5 | BSD-3-Clause |
-| `freetype.md` | FreeType 2.15.0 | FreeType License oder GPL-2.0 gemäß Herstellerhinweis |
+| `freetype.md` | FreeType 2.15.0 | FTL oder GPL-2.0-only gemäß Herstellertext. FreeType-Team in der Dokumentation genannt |
 | `giflib.md` | GIFLIB 6.1.3 | MIT |
 | `harfbuzz.md` | HarfBuzz 14.2.0 | Old MIT und MIT-Varianten gemäß Teilkomponente |
 | `icu.md` | ICU4J 72.1 | Unicode/ICU-Permission-Notice und benannte Drittanteile |
 | `jcup.md` | CUP Parser Generator 0.11b | CUP-Permission-Notice |
 | `jline.md` | JLine 3.29.0 | BSD-3-Clause |
 | `jopt-simple.md` | jopt-simple 5.0.4 | MIT |
-| `jpeg.md` | Independent JPEG Group 6b | IJG-Lizenz mit Attributionsbedingungen |
+| `jpeg.md` | Independent JPEG Group 6b | IJG, Anerkennung gemäß Ziffer 2 |
 | `jquery.md` | jQuery 3.7.1 | MIT |
 | `jqueryUI.md` | jQuery UI 1.14.1 | MIT und vermerkte Ausnahmen |
 | `lcms.md` | Little CMS 2.19.1 | MIT |
 | `libpng.md` | libpng 1.6.59 | PNG Reference Library License Version 2 |
 | `mesa3d.md` | Mesa 3-D 21.0.3 | MIT gemäß Herstellertext |
 | `pkcs11cryptotoken.md` | OASIS PKCS #11 3.1 | OASIS-Spezifikationsbedingungen gemäß Herstellertext |
-| `pkcs11wrapper.md` | IAIK PKCS #11 Wrapper 1 | IAIK BSD-artige Lizenz |
+| `pkcs11wrapper.md` | IAIK PKCS #11 Wrapper 1 | IAIK-Bedingungen einschließlich Anerkennung gemäß Ziffer 3 |
 | `public_suffix.md` | Mozilla Public Suffix List, Revision `823beb1425def931c8b0b170a6bc33b424c3f9b0` | MPL-2.0. [Passende Quelle laut OpenJDK](https://raw.githubusercontent.com/publicsuffix/list/823beb1425def931c8b0b170a6bc33b424c3f9b0/public_suffix_list.dat) |
 | `santuario.md` | Apache Santuario 3.0.5 | Apache-2.0 |
 | `siphash.md` | SipHash 1.0-68c8a7c | CC0-1.0 |
@@ -316,7 +324,7 @@ Das Portable-ZIP enthält Eclipse Temurin 21.0.13.1+2 x64 für Windows. Die 225 
 
 ### Microsoft-Dateien im 0.9.0-Referenzpaket
 
-Alle folgenden Dateinamen bezeichnen Pfade unter `runtime/bin/`. Windows SDK und Microsoft Visual Studio haben eigene Weitergabebedingungen. Der [Lizenzbericht](docs/lizenzbericht-0.9.1.md#windows-launcher-und-java-runtime) dokumentiert die fehlenden Nachweise. [Microsoft REDIST](https://learn.microsoft.com/en-us/visualstudio/releases/2022/redistribution) · [Universal CRT](https://learn.microsoft.com/en-us/cpp/windows/universal-crt-deployment)
+Alle folgenden Dateinamen bezeichnen Pfade unter `runtime/bin/`. Windows SDK und Microsoft Visual Studio haben eigene Weitergabebedingungen. [Microsoft REDIST](https://learn.microsoft.com/en-us/visualstudio/releases/2022/redistribution) · [Universal CRT](https://learn.microsoft.com/en-us/cpp/windows/universal-crt-deployment)
 
 Die Tabelle beschreibt den **historischen Referenzinhalt**. Der Abgleich des fertigen 0.9.1-ZIPs bestätigte, dass sämtliche aufgeführten App-local-Dateien aus der Paketierung ausgeschlossen sind. Die drei benötigten MSVC-Bibliotheken stammen aus der systemweit installierten Visual C++ v14-Laufzeit für x64. Nutzer beziehen sie bei Bedarf direkt bei Microsoft. [Offizieller VC++-Download](https://learn.microsoft.com/en-us/cpp/windows/latest-supported-vc-redist)
 

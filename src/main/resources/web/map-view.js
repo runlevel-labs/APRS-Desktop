@@ -13,6 +13,12 @@ export class MapView {
         this.attribution = document.getElementById("attribution");
         this.report = document.getElementById("map-report");
         this.areaButton = document.getElementById("show-area");
+        this.aprsToggle = document.getElementById("aprs-layer");
+        this.aprsToggle.checked = true;
+        this.aprsToggle.disabled = !window.L;
+        this.aprsToggle.addEventListener("change", () => {
+            this.container.classList.toggle("hide-aprs", !this.aprsToggle.checked);
+        });
         this.fullscreenButton = document.getElementById("fullscreen");
         this.markers = new Map();
         this.icons = new Map();
@@ -52,7 +58,7 @@ export class MapView {
         this.fullscreenButton.addEventListener("click", () => this.toggleFullscreen());
         document.addEventListener("fullscreenchange", () => this.syncFullscreen());
         document.addEventListener("keydown", (event) => {
-            if (event.key === "Escape" && this.panel.classList.contains("expanded")) {
+            if (event.key === "Escape" && !event.defaultPrevented && this.panel.classList.contains("expanded")) {
                 this.setExpanded(false);
                 this.fullscreenButton.focus();
             }
@@ -121,6 +127,8 @@ export class MapView {
         this.tileLayer?.remove();
         this.tileLayer = null;
         this.source.hidden = !provider;
+        this.attribution.hidden = !provider;
+        this.report.hidden = !provider?.reportUrl;
         if (!provider) {
             this.showMessage(warning ? "" : "noBasemap", warning);
             return;
@@ -128,7 +136,6 @@ export class MapView {
 
         this.labelAttribution();
         this.attribution.href = provider.attributionUrl;
-        this.report.hidden = !provider.reportUrl;
         if (provider.reportUrl) this.report.href = provider.reportUrl;
         this.map.setMaxZoom(provider.maxZoom);
         this.showMessage("basemapLoading");
@@ -292,7 +299,7 @@ export class MapView {
 
     bindLabel(marker, label, key) {
         marker.unbindTooltip().bindTooltip(label, {
-            direction: "right", offset: [18, 0], className: "station-tooltip", opacity: 1,
+            direction: "right", offset: [18, 0], className: "station-tooltip aprs-tooltip", opacity: 1,
             permanent: Boolean(this.labelsVisible),
         });
         if (this.labelsVisible || this.selectedKey === key) marker.openTooltip();

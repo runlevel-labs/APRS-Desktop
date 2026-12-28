@@ -1,10 +1,14 @@
+import { ToolWindows } from "./tool-windows.js";
 import { DesktopControls } from "./desktop-controls.js";
 import { applyLanguage, errorText, locale, numeric, serverText, t, time } from "./i18n.js";
 import { MapView } from "./map-view.js";
 import { MessagesView } from "./messages-view.js";
+import { SondesView } from "./sondes-view.js";
+import { SondeMap } from "./sonde-map.js";
 import { favoriteKey, MapPreferences, StationFollow } from "./map-preferences.js";
+import { OwnStationView } from "./own-station.js";
 import { PlaceSearch } from "./place-search.js";
-import { coordinates, stationCategories, stationIcon, stationName } from "./station-format.js";
+import { coordinates, stationCategories, stationCoordinates, stationIcon, stationName } from "./station-format.js";
 import { StationSidebar } from "./station-sidebar.js";
 
 const statusCopy = {
@@ -28,15 +32,42 @@ const elements = Object.fromEntries(
 );
 const fields = [elements.callsign, elements.watch, elements["custom-filter"], elements.latitude, elements.longitude];
 const diagnosticFields = Object.fromEntries(
-    ["tcp", "server", "login", "login-line", "login-response", "filter", "data", "bytes", "packets", "response", "reconnects"]
+    ["tcp", "server", "failover", "error", "login", "login-line", "login-response", "filter", "data", "bytes", "packets", "response", "reconnects"]
         .map((key) => [key, document.getElementById(`diag-${key}`)]),
 );
 const callsignPattern = /^ *[A-Za-z0-9]{3,6}(?:-(?:[0-9]|1[0-5]))? *$/;
 const preferences = new MapPreferences(() => showMessage(elements["map-save-warning"], t("mapSaveWarning")));
 const follow = new StationFollow();
 const map = new MapView(selectStation, preferences);
-const sidebar = new StationSidebar(selectStation, (key) => map.center(key), changeFollow, toggleFavorite, preferences.favorites);
-const messages = new MessagesView(request);
+const ownStation = new OwnStationView(map, {
+    save: saveOwnStation, showMap: () => navigate("map"), showSettings: () => navigate("settings"), stopFollowing,
+});
+const sidebar = new StationSidebar(selectStation, centerStation, changeFollow, toggleFavorite, preferences.favorites);
+const messages = new MessagesView(request, changeWorldwideMessages);
+const flights = new SondeMap(map, () => {
+    navigate("map");
+    if (follow.key) stopFollowing();
+    window.focus();
+    map.panel.scrollIntoView({ block: "nearest" });
+}, renderStations);
+const sondes = new SondesView(document.getElementById("sondes-panel"), request, flights, () => latestMonitor?.sessionId);
+const tools = new ToolWindows({
+    sondes: {
+        title: "sondes.title", nodes: [sondes.panel], width: 1120, height: 780,
+        onOpen: () => sondes.open(latestMonitor?.sessionId), onClose: () => sondes.close(),
+    },
+    packets: {
+        title: "rawMonitor", nodes: [elements["packet-monitor"]], width: 940, height: 520,
+        onOpen: () => showPackets(latestPackets),
+    },
+    diagnosis: {
+        title: "diagnostics", nodes: [elements["reception-diagnostics"]], width: 780, height: 540,
+    },
+    messages: {
+        title: "messages.title", nodes: [elements["messages-panel"]], width: 1120, height: 760,
+        onOpen: (doc) => messages.opened(doc), onClose: (doc) => messages.closed(doc),
+    },
+});
 const placeSearch = new PlaceSearch(request, (place) => {
     elements.radius.value ||= "50";
     elements.latitude.value = displayCoordinate(place.latitude);
@@ -61,9 +92,14 @@ let stopped = false;
 let fetchingTimer;
 let formError;
 let formFeedback;
+let modeWatch;
 const desktop = new DesktopControls({
     onLanguage: updateLanguage,
-    onMarkerLabels: (visible) => map.setLabelsVisible(visible),
+    onFont: () => tools.updateFont(),
+    onMarkerLabels: (visible) => {
+        map.setLabelsVisible(visible);
+        ownStation.renderMarker();
+    },
     onNavigate: navigate,
 });
 map.setLabelsVisible(desktop.labels.checked);
@@ -77,7 +113,16 @@ function showMessage(element, message) {
     element.hidden = !message;
 }
 
+function centerStation(key) {
+    // The APRS list retains its original centering target even when the sonde layer covers that report.
+    const row = flights.enabled && latestMonitor?.stations.find(station => station.key === key);
+    const point = row && flights.represents(row) && stationCoordinates(row);
+    if (point) map.map.panTo(point, { animate: false });
+    else map.center(key);
+}
+
 function selectStation(key, fromList = false) {
+    if (ownStation.selecting) return;
     sidebar.select(key);
     map.select(key);
     showTrackingHint();
@@ -113,22 +158,21 @@ function renderStations() {
     const { stations, point } = follow.update(latestMonitor.stations);
     const category = elements["station-category"].value;
     const favorites = new Set(preferences.favorites);
-    const visible = [];
+    const entries = [];
     for (const station of stations) {
         const favorite = favorites.delete(station.key);
-        const kind = stationIcon(station);
-        if (!category || category === kind || kind === "station" || station.key === follow.key) {
-            visible.push(favorite ? { ...station, favorite } : station);
-        }
+        entries.push(favorite ? { ...station, favorite } : station);
     }
     for (const key of favorites) {
         const [callsign, ssid] = key.slice(8).split("-");
-        visible.push({ key, callsign, ssid, type: "FAVORITE", favorite: true });
+        entries.push({ key, callsign, ssid, type: "FAVORITE", favorite: true });
     }
+    const visible = category ? entries.filter(station => stationIcon(station) === category) : entries;
     visible.sort((a, b) => Number(Boolean(b.favorite)) - Number(Boolean(a.favorite)));
     const now = Date.now();
-    map.update({ ...latestMonitor, stations: visible }, now);
-    map.follow(point);
+    map.update({ ...latestMonitor, stations: flights.enabled ? visible.filter(row => !flights.represents(row)) : visible }, now);
+    if (!ownStation.selecting && point && visible.some(station => station.key === follow.key)) map.follow(point);
+    updateOwnStation();
     const origin = latestMonitor.radiusKm && latestMonitor.latitude !== "" && latestMonitor.longitude !== ""
         ? coordinates(Number(latestMonitor.latitude), Number(latestMonitor.longitude)) : null;
     sidebar.update(visible, follow.key, now, origin);
@@ -140,11 +184,23 @@ function renderStations() {
         : "");
 }
 
+function updateOwnStation() {
+    const callsign = callsignPattern.test(elements.callsign.value) ? elements.callsign.value.trim().toUpperCase().replace(/-0$/, "") : "";
+    const reception = latestMonitor?.radiusKm ? { latitude: latestMonitor.latitude, longitude: latestMonitor.longitude } : null;
+    ownStation.update(latestMonitor?.ownStation, callsign, reception, ownStationAvailable());
+}
+
+function ownStationAvailable() {
+    return Boolean(latestMonitor?.sessionId && !pending && state !== "UNAVAILABLE");
+}
+
 function showSettings(show) {
     elements["reception-settings"].hidden = !show;
     elements["settings-toggle"].setAttribute("aria-expanded", String(show));
     setText(elements["settings-toggle"], t(show ? "settingsClose" : "settingsOpen"));
-    if (!show && view === "settings") activateView("map");
+    if (!show) {
+        if (view === "settings") activateView("map");
+    }
 }
 
 function syncControls() {
@@ -160,6 +216,8 @@ function syncControls() {
         field.readOnly = active;
         field.disabled = pending || unavailable;
     });
+    ownStation.setReady(ownStationAvailable());
+    renderOperatingMode();
 }
 
 function showReceptionArea() {
@@ -210,10 +268,16 @@ function renderDiagnostics(diagnostics) {
     const filterValue = filterState === "CONFIRMED" ? diagnostics.activeFilter
         : filterState === "REJECTED" && filter ? filter + " · " : filter;
     const filterLabel = filterState ? t("filter." + filterState, { filter: filterValue }) : "";
-    const peer = [diagnostics?.serverName, diagnostics?.remoteEndpoint].filter(Boolean).join(" · ");
+    const peer = [diagnostics?.tcpConnected && diagnostics.targetEndpoint, diagnostics?.serverName,
+        diagnostics?.remoteEndpoint].filter(Boolean).join(" · ");
+    const role = diagnostics?.serverRole ? t("serverRole." + diagnostics.serverRole) : "";
     const values = {
         tcp: t(diagnostics?.tcpConnected ? "statusConnected" : "statusDisconnected"),
         server: peer && !diagnostics?.tcpConnected ? t("previousServer", { value: peer }) : peer,
+        failover: role && !diagnostics.tcpConnected
+            ? t("serverTarget", { role, endpoint: diagnostics.targetEndpoint }) : role,
+        error: diagnostics?.lastError
+            ? [diagnostics.failedEndpoint, t("connectionError." + diagnostics.lastError)].join(" · ") : "",
         login: diagnostics?.loginState ? t("login." + diagnostics.loginState) : "",
         "login-line": diagnostics?.loginLine?.replace(/\r\n$/, " [CRLF]"),
         "login-response": diagnostics?.loginResponse,
@@ -265,10 +329,45 @@ function render(monitor) {
 
     latestPackets = monitor.packets;
     setText(elements.count, t("packetCount", { count: numeric(latestPackets.length), capacity: numeric(monitor.capacity) }));
-    if (elements["packet-monitor"].open) showPackets(latestPackets);
+    if (elements["packet-monitor"].isConnected) showPackets(latestPackets);
     latestMonitor = monitor;
-    messages.update(monitor.messageInbox, monitor.sessionId);
+    sondes.refresh(monitor.sessionId);
+    if (monitor.sessionId && monitor.operatingMode && modeWatch?.session !== monitor.sessionId) {
+        modeWatch = { session: monitor.sessionId, mode: monitor.operatingMode };
+        watchOperatingMode(modeWatch);
+    }
+    renderOperatingMode();
+    messages.update(monitor.messageInbox, monitor.sessionId, monitor.callsign, monitor.status, monitor.worldwideMessages);
     renderStations();
+}
+
+function renderOperatingMode() {
+    const mode = state === "UNAVAILABLE" ? "DISCONNECTED" : modeWatch?.mode ?? latestMonitor?.operatingMode ?? "DISCONNECTED";
+    const label = document.getElementById("operating-mode");
+    label.dataset.mode = mode;
+    setText(label, t("operating." + mode));
+}
+
+async function watchOperatingMode(watch) {
+    while (!stopped && modeWatch === watch) {
+        try {
+            const response = await fetch("/api/operating-mode?after=" + watch.mode, {
+                headers: { "X-APRS-Session": watch.session }, signal: AbortSignal.timeout(25000), cache: "no-store",
+            });
+            if (!response.ok) throw new Error();
+            const { operatingMode } = await response.json();
+            if (modeWatch !== watch || stopped) return;
+            if (watch.mode !== operatingMode) {
+                watch.mode = operatingMode;
+                renderOperatingMode();
+            }
+        } catch {
+            if (modeWatch !== watch || stopped) return;
+            watch.mode = "DISCONNECTED";
+            renderOperatingMode();
+            await new Promise((resolve) => setTimeout(resolve, 1000));
+        }
+    }
 }
 
 function showPackets(packets) {
@@ -300,6 +399,9 @@ async function refresh() {
         if (!stopped && requestedRevision === revision) {
             showStatus("UNAVAILABLE");
             renderDiagnostics();
+            messages.loadFailed();
+            sondes.failed();
+            updateOwnStation();
         }
     } finally {
         if (!stopped) fetchingTimer = window.setTimeout(refresh, 2000);
@@ -322,6 +424,42 @@ async function request(path, options) {
     return data;
 }
 
+async function changeWorldwideMessages(enabled, session) {
+    revision += 1;
+    try {
+        return await request("/api/messages/worldwide?enabled=" + enabled, {
+            method: "POST",
+            headers: { "X-APRS-Session": session },
+        });
+    } finally {
+        revision += 1;
+    }
+}
+
+async function saveOwnStation(draft) {
+    if (pending) throw Object.assign(new Error(), { labelKey: "requestUnavailable" });
+    const session = latestMonitor?.sessionId;
+    pending = true;
+    revision++;
+    syncControls();
+    try {
+        const headers = { "X-APRS-Session": session || "" };
+        if (draft) headers["Content-Type"] = "application/json";
+        const result = await request("/api/own-station", {
+            method: draft ? "POST" : "DELETE", headers, body: draft ? JSON.stringify(draft) : undefined,
+        });
+        if (latestMonitor?.sessionId !== session) throw Object.assign(new Error(), { labelKey: "requestUnavailable" });
+        latestMonitor.ownStation = result.ownStation;
+        // A saved change can revoke consent before the next monitor poll.
+        renderOperatingMode();
+        return result.ownStation;
+    } finally {
+        pending = false;
+        revision++;
+        syncControls();
+    }
+}
+
 function clearFormError() {
     formError = undefined;
     formFeedback = undefined;
@@ -342,7 +480,8 @@ async function perform(path, options, nextControl) {
     syncControls();
     let invalidField;
     try {
-        const monitor = await request(path, options);
+        const headers = { ...options.headers, "X-APRS-Session": latestMonitor?.sessionId || "" };
+        const monitor = await request(path, { ...options, headers });
         if (path === "/api/reset-filters") {
             elements.watch.value = "";
             elements["custom-filter"].value = "";
@@ -394,14 +533,14 @@ elements["connection-form"].addEventListener("input", (event) => {
         showReceptionArea();
     }
     clearFormError();
-    if (event.target === elements.callsign) syncControls();
+    if (event.target === elements.callsign) {
+        syncControls();
+        updateOwnStation();
+    }
 });
 elements["settings-toggle"].addEventListener("click", () => {
     if (elements["reception-settings"].hidden) navigate("settings");
     else showSettings(false);
-});
-elements["packet-monitor"].addEventListener("toggle", () => {
-    if (elements["packet-monitor"].open) showPackets(latestPackets);
 });
 elements.radius.addEventListener("change", () => {
     showReceptionArea();
@@ -413,7 +552,6 @@ elements["connection-form"].addEventListener("submit", (event) => {
     event.preventDefault();
     if (elements.connect.disabled) return;
     const headers = { "Content-Type": "application/json" };
-    if (latestMonitor?.sessionId) headers["X-APRS-Session"] = latestMonitor.sessionId;
     perform("/api/connect", {
         method: "POST",
         headers,
@@ -444,7 +582,7 @@ function renderLegend() {
     category.replaceChildren(new Option(t("allStations"), ""));
     for (const kind of stationCategories) {
         const label = t("kind." + kind);
-        if (kind !== "station") category.add(new Option(label, kind));
+        category.add(new Option(label, kind));
         const row = document.createElement("li");
         const icon = document.createElement("img");
         icon.src = `/symbols/${kind}.svg`;
@@ -457,10 +595,14 @@ function renderLegend() {
 
 function updateLanguage(language) {
     applyLanguage(language);
+    tools.updateLanguage();
+    sondes.render();
+    syncControls();
     messages.render();
     desktop.renderNavigation();
     renderLegend();
     map.relabel();
+    ownStation.relabel();
     placeSearch.relabel();
     sidebar.renderList();
     showSettings(!elements["reception-settings"].hidden);
@@ -485,15 +627,10 @@ function activateView(next) {
     const wasMapHidden = map.panel.hidden;
     view = next;
     const details = view === "details";
-    const showMessages = view === "messages";
     elements.desk.classList.toggle("show-station-details", details);
-    elements.desk.classList.toggle("show-messages", showMessages);
     elements["station-details-view"].hidden = !details;
     elements["station-summary"].hidden = details;
-    elements["station-sidebar"].hidden = showMessages;
-    elements["messages-panel"].hidden = !showMessages;
-    map.panel.hidden = details || showMessages;
-    messages.setActive(showMessages);
+    map.panel.hidden = details;
     if (wasMapHidden && !map.panel.hidden) renderStations();
     desktop.select(view);
     sidebar.showFavorites(view === "favorites");
@@ -501,6 +638,11 @@ function activateView(next) {
 }
 
 function navigate(next) {
+    if (next === "packets" || next === "diagnosis" || next === "messages" || next === "sondes") {
+        tools.open(next);
+        return;
+    }
+    if (ownStation.selecting) ownStation.endPick();
     if (next === "info" || next === "quit") {
         const dialog = elements[next + "-dialog"];
         desktop.select(next);
@@ -509,17 +651,11 @@ function navigate(next) {
     }
     activateView(next);
     showSettings(next === "settings");
-    const diagnostic = elements["reception-diagnostics"];
-    diagnostic.open = next === "diagnosis";
-    if (next === "diagnosis") {
-        diagnostic.querySelector("summary").focus();
-    } else if (next === "stations" || next === "favorites") {
+    if (next === "stations" || next === "favorites") {
         sidebar.search.focus();
     } else if (next === "details") {
         elements["station-details-body"].scrollTop = 0;
         elements["station-details-heading"].focus();
-    } else if (next === "messages") {
-        messages.heading.focus();
     } else if (next === "tracking") {
         const focus = follow.key ? elements["stop-follow"] : !sidebar.followButton.hidden
             ? sidebar.followButton : document.getElementById("station-detail-title");
@@ -554,6 +690,7 @@ elements["quit-confirm"].addEventListener("click", async () => {
             headers: { "X-APRS-Session": latestMonitor?.sessionId || "" },
         });
         stopped = true;
+        tools.closeAll();
         window.clearTimeout(fetchingTimer);
         elements["quit-dialog"].close();
         desktop.shell.hidden = true;

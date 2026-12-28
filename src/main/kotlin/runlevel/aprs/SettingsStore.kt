@@ -8,6 +8,7 @@ import kotlinx.serialization.json.JsonObjectBuilder
 import kotlinx.serialization.json.JsonPrimitive
 import kotlinx.serialization.json.buildJsonObject
 import kotlinx.serialization.json.put
+import java.io.IOException
 import java.nio.file.AtomicMoveNotSupportedException
 import java.nio.file.Files
 import java.nio.file.NoSuchFileException
@@ -16,19 +17,34 @@ import java.nio.file.StandardCopyOption.ATOMIC_MOVE
 import java.nio.file.StandardCopyOption.REPLACE_EXISTING
 
 internal class SettingsStore(private val file: Path) {
-    fun load(defaults: AprsConfig): AprsConfig? {
+    private fun read(): JsonObject? {
         val saved = try {
             Files.readString(file)
         } catch (_: NoSuchFileException) {
             return null
         }
-        val settings = readSettings(saved)
+        return readSettings(saved)
+    }
+
+    fun load(defaults: AprsConfig): AprsConfig? {
+        val settings = read() ?: return null
         if ("callsign" in settings) write(JsonObject(settings - "callsign"))
         return settings.toConfig(defaults, "")
     }
 
-    fun save(config: AprsConfig) {
-        write(buildJsonObject { putReceptionSettings(config) })
+    fun loadOwnStation(): OwnStation? = try {
+        (read()?.get("ownStation") as? JsonObject)?.let(OwnStation::parse)
+    } catch (_: IllegalArgumentException) {
+        null
+    } catch (_: IOException) {
+        null
+    }
+
+    fun save(config: AprsConfig, ownStation: OwnStation? = null) {
+        write(buildJsonObject {
+            putReceptionSettings(config)
+            ownStation?.let { put("ownStation", it.snapshot()) }
+        })
     }
 
     private fun write(settings: JsonObject) {
@@ -58,11 +74,11 @@ internal class SettingsStore(private val file: Path) {
             val directory = if (System.getProperty("os.name").startsWith("Windows", ignoreCase = true)) {
                 val local = System.getenv("LOCALAPPDATA")?.takeIf { it.isNotBlank() }?.let(Path::of)
                     ?: home.resolve("AppData/Local")
-                local.resolve("Runlevel/APRS Desktop")
+                local.resolve("Runlevel/APRS Desktop Public")
             } else {
                 val local = System.getenv("XDG_CONFIG_HOME")?.takeIf { it.isNotBlank() }?.let(Path::of)
                     ?: home.resolve(".config")
-                local.resolve("runlevel-aprs-desktop")
+                local.resolve("runlevel-aprs-desktop-public")
             }
             return directory
         }
@@ -72,8 +88,8 @@ internal class SettingsStore(private val file: Path) {
 private fun readSettings(text: String): JsonObject {
     val parsed = try {
         Json.parseToJsonElement(text)
-    } catch (failure: SerializationException) {
-        throw IllegalArgumentException("Die Verbindungseinstellungen haben ein ungültiges Format.", failure)
+    } catch (_: SerializationException) {
+        throw IllegalArgumentException("Die Verbindungseinstellungen haben ein ungültiges Format.")
     }
     return parsed as? JsonObject
         ?: throw IllegalArgumentException("Die Verbindungseinstellungen haben ein ungültiges Format.")
@@ -81,6 +97,8 @@ private fun readSettings(text: String): JsonObject {
 
 internal fun parseConnectionSettings(text: String, endpoint: AprsConfig): AprsConfig {
     val settings = readSettings(text)
+    val fields = setOf("callsign", "watch", "customFilter", "latitude", "longitude", "radiusKm", "placeName", "postalCode")
+    require(settings.keys.all { it in fields }) { "Die Verbindungseinstellungen haben ein ungültiges Format." }
     return settings.toConfig(endpoint, settings.read("callsign"))
 }
 
